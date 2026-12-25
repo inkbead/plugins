@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "generated_at": "2026-12-25T17:46:57Z",
+  "generated_at": "2026-12-25T18:19:52Z",
   "categories": [
     "Deliveries",
     "Developer tools",
@@ -16,18 +16,22 @@
       "id": "inkbead.anthropic-usage",
       "name": "Token spend",
       "author": "Inkbead",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "licence": "MIT",
       "description": "The Claude API by Anthropic: what your team spent today and in the last 7 days, and today's tokens.",
       "readme": "What your team spent on the Claude API today and in the last 7 days, and today's tokens. It counts the API only, not a Claude subscription such as Pro, Max or Team.\n\n## What you see\n\nThe widget \"Spend and tokens\": today's spend, today's tokens, and a bar for each of the last 7 days. The largest size adds their total, and the smallest shows the spend alone.\n\n- **Anthropic's figures run behind**, usually by up to 4 hours and at worst by 24. The widget says how far: \"Claude · 3 h behind\", or \"3 h behind\" at the smallest size. \"–\" means that nothing of today is counted yet.\n- A day runs from midnight to midnight UTC, because that is how Anthropic counts.\n- Tokens under a Priority Tier commitment count as $0, because the commitment is billed separately.\n\n## What to enter\n\nA normal API key cannot read usage, so the plugin needs an **admin key**.\n\n> **Careful: an admin key is powerful.** It can manage your team's members, workspaces and API keys, and it cannot be limited to usage. Make one for this plugin only, with an expiry date, and keep it nowhere else.\n\n1. On platform.claude.com open **Admin keys** and create one. Only an admin can. An account of one person has to set up a team first, under Settings → Organization.\n2. Paste it into **Admin key** in the plugin's settings. It starts with `sk-ant-admin`.\n\nWith Claude Enterprise you can use a safer key: one made in claude.ai with only the permission `read:analytics`.\n\nIf you ever doubt who has it, delete the key where you made it. It stops working and nothing else is affected.\n\n## What it contacts\n\n`api.anthropic.com`, about every 15 minutes, up to three requests: two for costs, one for token counts. All only read. The key stays in your Mac's Keychain and is sent to `api.anthropic.com` only.\n\nNot made or approved by Anthropic.",
       "versions": [
         {
+          "version": "1.0.2",
+          "changes": "The settings say what an account of one person has to do first."
+        },
+        {
           "version": "1.0.1",
           "changes": "Shows today's spend and tokens and the last 7 days on a widget, and how far behind the figures are."
         }
       ],
-      "url": "https://inkbead.app/bundles/inkbead.anthropic-usage-1.0.1.zip",
-      "size": 6437,
+      "url": "https://inkbead.app/bundles/inkbead.anthropic-usage-1.0.2.zip",
+      "size": 6599,
       "source": "plugins/inkbead.anthropic-usage",
       "tier": "js",
       "categories": [
@@ -92,7 +96,7 @@
         {
           "label": "Admin key",
           "required": true,
-          "help": "Careful: an admin key can manage your team's members, workspaces and API keys, and that cannot be limited. Make one for this plugin only, with an expiry date: platform.claude.com → Admin keys. Only an admin can make one. It starts with sk-ant-admin; a normal API key does not work."
+          "help": "Careful: an admin key can manage your team's members, workspaces and API keys, and that cannot be limited. Make one for this plugin only, with an expiry date: platform.claude.com → Admin keys. Only an admin can make one, and an account of one person must first set up a team under Settings → Organization. It starts with sk-ant-admin; a normal API key does not work."
         }
       ],
       "widgets": [
@@ -232,7 +236,7 @@
       "files": [
         {
           "path": "CHANGELOG.md",
-          "size": 125
+          "size": 200
         },
         {
           "path": "README.md",
@@ -244,7 +248,7 @@
         },
         {
           "path": "manifest.json",
-          "size": 988
+          "size": 1075
         }
       ],
       "install": "inkbead://install?plugin=inkbead.anthropic-usage"
@@ -253,18 +257,22 @@
       "id": "inkbead.github-actions",
       "name": "Workflow runs",
       "author": "Inkbead",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "licence": "MIT",
       "description": "GitHub Actions in your repositories: a card while a workflow runs, and whether it passed.",
       "readme": "Shows the GitHub Actions runs of your repositories: a card while one runs, and whether it passed.\n\n## What you see\n\n- **A card for each run** that is queued, running or waiting for approval. When the run ends the card says Passed, Failed, Timed out or Did not start, and then goes away. A cancelled or skipped run goes away at once. A press opens the run on github.com.\n- **The widget \"Latest runs\"** with the newest run of each repository. \"Not found\" means that the name is wrong, or that the token may not see the repository.\n\n## What to enter\n\n- **Access token:** a token that may read Actions. Make a fine-grained one: github.com → Settings → Developer settings → Personal access tokens → Fine-grained tokens. Choose only the repositories you want to watch, and the repository permission Actions with read-only access.\n- **Repositories:** each one as `owner/name`. The first six are watched.\n- **Only runs started by:** optional. A user name, to leave out everybody else's runs.\n\n## What it contacts\n\n`api.github.com`, about every 30 seconds, one request for each repository. It asks less often while no run is on show and Home stays closed. The token stays in your Mac's Keychain and is sent to `api.github.com` only.\n\nNot made or approved by GitHub.",
       "versions": [
         {
+          "version": "1.0.2",
+          "changes": "Takes names with an underscore, as company accounts have them, and the settings say what \"Not found\" means."
+        },
+        {
           "version": "1.0.1",
           "changes": "Shows running workflows as cards and the newest run of up to six repositories on a widget."
         }
       ],
-      "url": "https://inkbead.app/bundles/inkbead.github-actions-1.0.1.zip",
-      "size": 6897,
+      "url": "https://inkbead.app/bundles/inkbead.github-actions-1.0.2.zip",
+      "size": 7148,
       "source": "plugins/inkbead.github-actions",
       "tier": "js",
       "categories": [
@@ -329,13 +337,14 @@
           "label": "Repositories",
           "type": "list",
           "required": true,
-          "help": "Write each one as owner/name. The first six are shown.",
+          "help": "Write each one as owner/name. The first six are shown. \"Not found\" means a wrong name, or a repository that your token may not see.",
           "placeholder": "owner/name"
         },
         {
           "label": "Only runs started by",
           "type": "text",
           "required": false,
+          "help": "The user name on GitHub, without the @.",
           "placeholder": "your-user-name"
         }
       ],
@@ -605,7 +614,7 @@
       "files": [
         {
           "path": "CHANGELOG.md",
-          "size": 118
+          "size": 237
         },
         {
           "path": "README.md",
@@ -617,7 +626,7 @@
         },
         {
           "path": "manifest.json",
-          "size": 1209
+          "size": 1341
         }
       ],
       "install": "inkbead://install?plugin=inkbead.github-actions"
@@ -626,18 +635,22 @@
       "id": "inkbead.home-assistant",
       "name": "Home Assistant",
       "author": "Inkbead",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "licence": "MIT",
       "description": "One entity of your Home Assistant as a widget, with a switch if it has one, and a card while it is in a state you choose.",
-      "readme": "One entity of your Home Assistant as a widget, with a switch if it has one, and a card while it is in a state you choose.\n\n## What you see\n\n- **The widget \"Entity\"** with the entity's name and state, such as \"21.5 °C\" or \"On\".\n- **A button** for lights, switches, fans, toggle helpers, blinds and media players. What Home Assistant knows as a lock, an alarm, a door, a garage door or a gate gets none, so nothing that keeps the house shut is one press away. A garage door that is set up as a plain switch does count as a switch.\n- **A card**, if you ask for one, for as long as the entity is in the state you name. A washing machine that is \"on\" is a good use.\n\n## What to enter\n\n- **Address:** host and port without `http://`, such as `homeassistant.local:8123`.\n- **Use https:** switch it on if your Home Assistant has a certificate. Without it the token crosses your network unprotected.\n- **Long-lived access token:** Home Assistant → your profile → Security → Long-lived access tokens → Create token.\n- **Entity:** its ID, such as `light.kitchen`. Home Assistant → Settings → Devices and services → Entities.\n- **Show a card while it is:** optional. The state, such as `on`, `open` or `playing`.\n\nmacOS may ask whether the app is allowed to find devices on your network. It has to be, or the plugin cannot reach Home Assistant.\n\nFor a second entity, use Home Assistant's own groups or templates to combine them.\n\n## What it contacts\n\nOnly the address you typed, about every 30 seconds, and when you press the button. The token stays in your Mac's Keychain and is sent to that address only.\n\nNot an official Home Assistant product. Not made or approved by its makers.",
+      "readme": "One entity of your Home Assistant as a widget, with a switch if it has one, and a card while it is in a state you choose.\n\n## What you see\n\n- **The widget \"Entity\"** with the entity's name and state, such as \"21.5 °C\" or \"On\".\n- **A button** for lights, switches, fans, toggle helpers, blinds and media players. What Home Assistant knows as a lock, an alarm, a door, a garage door or a gate gets none, so nothing that keeps the house shut is one press away. A garage door that is set up as a plain switch does count as a switch.\n- **A card**, if you ask for one, for as long as the entity is in the state you name. A washing machine that is \"on\" is a good use.\n\n## What to enter\n\n- **Address:** host and port without `http://`, such as `homeassistant.local:8123`.\n- **Use https:** switch it on if your Home Assistant has a certificate. Without it the token crosses your network unprotected.\n- **Long-lived access token:** Home Assistant → your profile → Security → Long-lived access tokens → Create token.\n- **Entity:** its ID, such as `light.kitchen`. Home Assistant → Settings → Devices and services → Entities.\n- **Show a card while it is:** optional. The state as Home Assistant stores it, such as `on`, `playing` or `not_home`. A door or motion sensor is `on` or `off`, even where Home Assistant shows Open or Detected.\n\nmacOS may ask whether the app is allowed to find devices on your network. It has to be, or the plugin cannot reach Home Assistant.\n\nFor a second entity, use Home Assistant's own groups or templates to combine them.\n\n## What it contacts\n\nOnly the address you typed, about every 30 seconds, and when you press the button. The token stays in your Mac's Keychain and is sent to that address only.\n\nNot an official Home Assistant product. Not made or approved by its makers.",
       "versions": [
+        {
+          "version": "1.0.2",
+          "changes": "The settings say which word to enter for a door or a motion sensor."
+        },
         {
           "version": "1.0.1",
           "changes": "One entity as a widget, with a switch and a card for a state you choose."
         }
       ],
-      "url": "https://inkbead.app/bundles/inkbead.home-assistant-1.0.1.zip",
-      "size": 6269,
+      "url": "https://inkbead.app/bundles/inkbead.home-assistant-1.0.2.zip",
+      "size": 6643,
       "source": "plugins/inkbead.home-assistant",
       "tier": "js",
       "categories": [
@@ -722,6 +735,7 @@
           "label": "Show a card while it is",
           "type": "text",
           "required": false,
+          "help": "The state as Home Assistant stores it, such as on, playing or not_home. A door or motion sensor is on or off, even where Home Assistant shows Open or Detected.",
           "placeholder": "on"
         }
       ],
@@ -854,11 +868,11 @@
       "files": [
         {
           "path": "CHANGELOG.md",
-          "size": 101
+          "size": 180
         },
         {
           "path": "README.md",
-          "size": 1705
+          "size": 1829
         },
         {
           "path": "main.js",
@@ -866,7 +880,7 @@
         },
         {
           "path": "manifest.json",
-          "size": 1501
+          "size": 1672
         }
       ],
       "install": "inkbead://install?plugin=inkbead.home-assistant"
@@ -1185,18 +1199,22 @@
       "id": "inkbead.roblox-events",
       "name": "In-game events",
       "author": "Inkbead",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "licence": "MIT",
       "description": "Your Roblox game tells you about joins and purchases as they happen. Comes with the module to put in it.",
       "readme": "Your Roblox game tells you about joins and purchases as they happen. It is for people who can edit the game: a small module goes into it. If you only want to know how many people are playing, the recipe for player counts is simpler.\n\n**Send no user names and no user IDs**, and nothing else about a single player, such as a message. What happened is enough, and how often.\n\n## What you see\n\n- **A card for purchases:** \"Sale\" with the Robux and the item, or \"3 sales\" when several arrive together.\n- **The widgets \"Joins today\" and \"Robux today\".** Both start again with the first event of a new day.\n\nEach game server sends what happened every 30 seconds, so events are at most about half a minute late.\n\n## What to enter\n\nIn the app:\n\n1. Settings → Cloud, and switch it on. Press **Add Webhook…**, name it Roblox, choose **Its own format** and type the plugin `inkbead.roblox-events`. Press **Create and Copy URL**.\n2. The last part of that URL, from `ink_wh_` on, is the secret. Anyone who has it can post to your Mac, so it belongs in the next step and nowhere else.\n\nOn create.roblox.com (only the owner of the game or its group can do this):\n\n3. Creations → your game → **Secrets** → **Create Secret**. Name: `inkbead_webhook`. Secret: the `ink_wh_…` part. Domain: the host in the URL you copied.\n\nIn Roblox Studio:\n\n4. File → Experience Settings → Security: switch on **Allow HTTP Requests**.\n5. Put a ModuleScript named `Inkbead` into ServerScriptService and paste the text of `roblox/Inkbead.luau` into it, a file in this plugin's folder. `URL` at the top has to be the URL you copied, without its last part.\n6. Call it from a server script:\n\n```lua\nlocal Inkbead = require(game.ServerScriptService.Inkbead)\n\ngame.Players.PlayerAdded:Connect(function()\n\tInkbead.track(\"join\")\nend)\n\n-- Where you grant a purchase:\nInkbead.track(\"purchase\", { robux = 99, item = \"Gold sword\" })\n```\n\n7. Publish the game and join it on roblox.com. Studio does not know the secret from step 3, so test in the published game.\n\n**Show a card for purchases** in the plugin's settings is on by default. The widgets count either way.\n\n## If nothing arrives\n\nOpen the server log of the running game (press F9, then choose Server).\n\n| The log says | Do this |\n|---|---|\n| Http requests are not enabled | Step 4 |\n| Can't find secret with given key | The name in step 3 is not `inkbead_webhook`, or you are testing in Studio |\n| `Inkbead: HTTP 401` | The secret is wrong, or you made a new URL. Paste the current secret |\n| `Inkbead: HTTP 429` | More than 60 posts a minute from all servers together. Raise `FLUSH_EVERY` in the module |\n\n## What it contacts\n\nNothing. Your game's servers post to your webhook URL, and the app's cloud passes each post on to your Mac, or keeps it for up to 24 hours while the Mac is offline. The module sends what you pass to `track` and the server's job ID.\n\nNot made or approved by Roblox.",
       "versions": [
         {
+          "version": "1.0.2",
+          "changes": "The settings lead to the steps and to the module that your game needs."
+        },
+        {
           "version": "1.0.1",
           "changes": "Joins and purchases of the day, and a card for purchases. Includes the module for your game."
         }
       ],
-      "url": "https://inkbead.app/bundles/inkbead.roblox-events-1.0.1.zip",
-      "size": 8242,
+      "url": "https://inkbead.app/bundles/inkbead.roblox-events-1.0.2.zip",
+      "size": 8531,
       "source": "plugins/inkbead.roblox-events",
       "tier": "js",
       "categories": [
@@ -1397,7 +1415,7 @@
       "files": [
         {
           "path": "CHANGELOG.md",
-          "size": 121
+          "size": 203
         },
         {
           "path": "README.md",
@@ -1409,7 +1427,7 @@
         },
         {
           "path": "manifest.json",
-          "size": 656
+          "size": 863
         },
         {
           "path": "roblox/Inkbead.luau",
@@ -1422,18 +1440,22 @@
       "id": "inkbead.steam-games",
       "name": "Steam games",
       "author": "Inkbead",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "licence": "MIT",
       "description": "How many people are playing each of up to six games on Steam, the busiest first.",
-      "readme": "How many people are playing each of up to six games on Steam, the busiest first.\n\n## What you see\n\nThe widget \"Players\" with a line for each game: its name, how many are playing now, and an arrow that says whether that is more or fewer than last time. \"Not found\" means that the number is not a game. A press opens the busiest one's page in the Steam store.\n\n## What to enter\n\n**Games:** the number from the game's address on store.steampowered.com, then a name of your choice. For `store.steampowered.com/app/480/Spacewar/` that is:\n\n```\n480 Spacewar\n```\n\nThe first six are shown. There is no key and no account.\n\n## What it contacts\n\n`api.steampowered.com`, about once a minute, one request for each game. It asks less often while Home stays closed. Steam sees which games you ask about. Your Steam account has no part in it.\n\nNot made or approved by Valve.",
+      "readme": "How many people are playing each of up to six games on Steam, the busiest first.\n\n## What you see\n\nThe widget \"Players\" with a line for each game: its name, how many are playing now, and an arrow that says whether that is more or fewer than last time. \"Not found\" means that Steam has no player count for that number. A press opens the busiest one's page in the Steam store.\n\n## What to enter\n\n**Games:** the number from the game's address on store.steampowered.com, then a name of your choice. Its first 40 characters are shown. For `store.steampowered.com/app/480/Spacewar/` that is:\n\n```\n480 Spacewar\n```\n\nThe first six are shown. There is no key and no account.\n\n## What it contacts\n\n`api.steampowered.com`, about once a minute, one request for each game. It asks less often while Home stays closed. Steam sees which games you ask about. Your Steam account has no part in it.\n\nNot made or approved by Valve.",
       "versions": [
+        {
+          "version": "1.0.2",
+          "changes": "Takes game names of any length, and says what \"Not found\" means."
+        },
         {
           "version": "1.0.1",
           "changes": "Player counts of up to six games on one widget, the busiest first."
         }
       ],
-      "url": "https://inkbead.app/bundles/inkbead.steam-games-1.0.1.zip",
-      "size": 4305,
+      "url": "https://inkbead.app/bundles/inkbead.steam-games-1.0.2.zip",
+      "size": 4558,
       "source": "plugins/inkbead.steam-games",
       "tier": "js",
       "categories": [
@@ -1704,6 +1726,12 @@
             "bad": false
           },
           {
+            "words": "a game has a long name",
+            "fixture": "game-with-a-long-name",
+            "step": 0,
+            "bad": false
+          },
+          {
             "words": "Steam does not answer",
             "fixture": "steam-is-down",
             "step": 0,
@@ -1714,19 +1742,19 @@
       "files": [
         {
           "path": "CHANGELOG.md",
-          "size": 92
+          "size": 168
         },
         {
           "path": "README.md",
-          "size": 875
+          "size": 927
         },
         {
           "path": "main.js",
-          "size": 2096
+          "size": 2226
         },
         {
           "path": "manifest.json",
-          "size": 834
+          "size": 829
         }
       ],
       "install": "inkbead://install?plugin=inkbead.steam-games"
@@ -1735,18 +1763,22 @@
       "id": "inkbead.stripe-sales",
       "name": "Payments received",
       "author": "Inkbead",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "licence": "MIT",
       "description": "Your Stripe account: a card for each successful payment, and today's total.",
-      "readme": "A card for each successful payment in your Stripe account, and today's total.\n\n## What you see\n\n- **A card for each payment**, for 20 seconds: the amount and what it was for. Payments made in test mode or a sandbox say \"Test sale\". A press opens the payment on dashboard.stripe.com.\n- **The widget \"Sales today\"** with the total and the number of sales. It starts again with the first sale of a new day. Test sales do not count, refunds are not subtracted, and other currencies are listed separately rather than converted.\n\nThe closed island shows a dot in place of the amount. Open it to read the amount.\n\n## What to enter\n\n1. In the app: Settings → Cloud, and switch it on. Press **Add Webhook…**, name it Stripe, choose **Its own format** and type the plugin `inkbead.stripe-sales`. Press **Create and Copy URL**.\n2. On dashboard.stripe.com open Workbench → **Webhooks** → **Create an event destination** → **Your account**.\n3. Choose the payload **Snapshot**, tick the event `payment_intent.succeeded` and nothing else, and go on to **Webhook endpoint**. Paste the URL.\n4. Press **Reveal secret** and copy it. It starts with `whsec_`. Paste it into **Signing secret** in the plugin's settings.\n\n**Restricted key** can stay empty. It is only for the payload **Thin**, where Stripe sends a payment's number without its details: make a restricted key that may read PaymentIntents and nothing else.\n\nTo try it, make a payment in a Stripe sandbox that has its own event destination. Its signing secret is a different one, so change it back afterwards.\n\n## What it contacts\n\nNothing with **Snapshot**. Stripe posts to your webhook URL, the app's cloud passes the post on to your Mac, or keeps it for up to 24 hours while the Mac is offline, and the app checks Stripe's signature before the plugin sees it. With **Thin** it also asks `api.stripe.com` once for each payment. Both keys stay in your Mac's Keychain.\n\nNot made or approved by Stripe.",
+      "readme": "A card for each successful payment in your Stripe account, and today's total.\n\n## What you see\n\n- **A card for each payment**, for 20 seconds: the amount and what it was for. Payments made in test mode or a sandbox say \"Test sale\". A press opens the payment on dashboard.stripe.com.\n- **The widget \"Sales today\"** with the total and the number of sales. It names the day that the total is for, and starts again with the first sale of a new day. Test sales do not count, refunds are not subtracted, and other currencies are listed separately rather than converted.\n\nThe closed island shows a dot in place of the amount. Open it to read the amount.\n\n## What to enter\n\n1. In the app: Settings → Cloud, and switch it on. Press **Add Webhook…**, name it Stripe, choose **Its own format** and type the plugin `inkbead.stripe-sales`. Press **Create and Copy URL**.\n2. On dashboard.stripe.com open Workbench → **Webhooks** → **Create an event destination** → **Your account**.\n3. Choose the payload **Snapshot**, tick the event `payment_intent.succeeded` and nothing else, and go on to **Webhook endpoint**. Paste the URL.\n4. Press **Reveal secret** and copy it. It starts with `whsec_`. Paste it into **Signing secret** in the plugin's settings.\n\n**Restricted key** can stay empty. It is only for the payload **Thin**, where Stripe sends a payment's number without its details: make a restricted key that may read PaymentIntents and nothing else.\n\nTo try it, make a payment in a Stripe sandbox that has its own event destination. Its signing secret is a different one, so change it back afterwards.\n\n## What it contacts\n\nNothing with **Snapshot**. Stripe posts to your webhook URL, the app's cloud passes the post on to your Mac, or keeps it for up to 24 hours while the Mac is offline, and the app checks Stripe's signature before the plugin sees it. With **Thin** it also asks `api.stripe.com` once for each payment. Both keys stay in your Mac's Keychain.\n\nNot made or approved by Stripe.",
       "versions": [
+        {
+          "version": "1.0.2",
+          "changes": "The widget names the day that its total is for, so it stays right after midnight."
+        },
         {
           "version": "1.0.1",
           "changes": "A card for each successful payment and a total for the day."
         }
       ],
-      "url": "https://inkbead.app/bundles/inkbead.stripe-sales-1.0.1.zip",
-      "size": 6478,
+      "url": "https://inkbead.app/bundles/inkbead.stripe-sales-1.0.2.zip",
+      "size": 6677,
       "source": "plugins/inkbead.stripe-sales",
       "tier": "js",
       "categories": [
@@ -1859,7 +1891,7 @@
               "id": "today",
               "layout": [
                 {
-                  "label": "Sales today",
+                  "label": "Sales on Dec 22",
                   "type": "stat",
                   "value": "$49.00"
                 },
@@ -1871,7 +1903,7 @@
               "refresh": 86400,
               "sensitive": true,
               "tint": "green",
-              "title": "Sales today"
+              "title": "Sales"
             }
           },
           {
@@ -1881,7 +1913,7 @@
               "id": "today",
               "layout": [
                 {
-                  "label": "Sales today",
+                  "label": "Sales on Dec 22",
                   "type": "stat",
                   "value": "¥1,500"
                 },
@@ -1893,7 +1925,7 @@
               "refresh": 86400,
               "sensitive": true,
               "tint": "green",
-              "title": "Sales today"
+              "title": "Sales"
             }
           }
         ],
@@ -1916,15 +1948,15 @@
       "files": [
         {
           "path": "CHANGELOG.md",
-          "size": 91
+          "size": 184
         },
         {
           "path": "README.md",
-          "size": 1974
+          "size": 2015
         },
         {
           "path": "main.js",
-          "size": 2981
+          "size": 3046
         },
         {
           "path": "manifest.json",
@@ -2792,18 +2824,22 @@
       "id": "inkbead.air-sensor",
       "name": "Air quality nearby",
       "author": "Inkbead",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "licence": "MIT",
       "description": "Fine dust in the air, from one of the sensors that people run for Sensor.Community.",
-      "readme": "Fine dust in the air near you, from one of the sensors that people run for Sensor.Community.\n\n## What you see\n\n- **The widget:** PM2.5, the finest dust, and PM10, both in micrograms in a cubic metre, and on the larger size a chart of the last day. The chart is green, and orange above what the World Health Organization advises as the average of a day: 15 for PM2.5 or 45 for PM10.\n- **An alert** when PM2.5 passes a number you choose.\n\nThese are cheap sensors on balconies, not official stations. Fog and damp air make them read too high.\n\n## What to enter\n\n- **Sensor number:** on [maps.sensor.community](https://maps.sensor.community/) click a hexagon near you; the list names its sensors by number. Choose one that measures dust. If the widget says that nothing was found, that sensor has been silent for five minutes: try another.\n- **Alert when PM2.5 passes:** optional.\n\nThere is no key and no account.\n\n## What it contacts\n\n`data.sensor.community`, about every 10 minutes. It sees which sensor you ask about, which says roughly where you are. While the screen is locked or off it does not ask, so an alert may wait until you are back.\n\nData by the contributors of [Sensor.Community](https://sensor.community/en/), under the [Database Contents License 1.0](https://opendatacommons.org/licenses/dbcl/1-0/).\n\nNot made or approved by Sensor.Community.",
+      "readme": "Fine dust in the air near you, from one of the sensors that people run for Sensor.Community.\n\n## What you see\n\n- **The widget:** PM2.5, the finest dust, and PM10, both in micrograms in a cubic metre, and on the larger size a chart of the last day. The chart is green, and orange above what the World Health Organization advises as the average of a day: 15 for PM2.5 or 45 for PM10.\n- **An alert** when PM2.5 passes a number you choose.\n\nThese are cheap sensors on balconies, not official stations. Fog and damp air make them read too high.\n\n## What to enter\n\n- **Sensor number:** on [maps.sensor.community](https://maps.sensor.community/) click a hexagon near you; the list names its sensors by number. Choose one that measures dust. \"Nothing found\" means that this one has sent no dust values in the last five minutes: try another.\n- **Alert when PM2.5 passes:** optional.\n\nThere is no key and no account.\n\n## What it contacts\n\n`data.sensor.community`, about every 10 minutes. It sees which sensor you ask about, which says roughly where you are. While the screen is locked or off it does not ask, so an alert may wait until you are back.\n\nData by the contributors of [Sensor.Community](https://sensor.community/en/), under the [Database Contents License 1.0](https://opendatacommons.org/licenses/dbcl/1-0/).\n\nNot made or approved by Sensor.Community.",
       "versions": [
+        {
+          "version": "1.0.2",
+          "changes": "The settings say what to do when a sensor has sent no dust values."
+        },
         {
           "version": "1.0.1",
           "changes": "Fine dust from one Sensor.Community sensor, with a day's chart and an alert at a level you choose."
         }
       ],
-      "url": "https://inkbead.app/bundles/inkbead.air-sensor-1.0.1.zip",
-      "size": 4554,
+      "url": "https://inkbead.app/bundles/inkbead.air-sensor-1.0.2.zip",
+      "size": 4730,
       "source": "recipes/inkbead.air-sensor",
       "tier": "recipe",
       "categories": [
@@ -2866,7 +2902,7 @@
           "label": "Sensor number",
           "type": "text",
           "required": true,
-          "help": "On maps.sensor.community, click a hexagon near you: the list names its sensors by number.",
+          "help": "On maps.sensor.community, click a hexagon near you: the list names its sensors by number. \"Nothing found\" means that this one has sent no dust values in the last five minutes: try another.",
           "placeholder": "12345"
         },
         {
@@ -3114,15 +3150,15 @@
       "files": [
         {
           "path": "CHANGELOG.md",
-          "size": 131
+          "size": 209
         },
         {
           "path": "README.md",
-          "size": 1378
+          "size": 1375
         },
         {
           "path": "inkbead.air-sensor.recipe.json",
-          "size": 2693
+          "size": 2794
         }
       ],
       "install": "inkbead://install?plugin=inkbead.air-sensor"
@@ -3131,18 +3167,22 @@
       "id": "inkbead.any-webhook",
       "name": "Any webhook",
       "author": "Inkbead",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "licence": "MIT",
       "description": "A card for every webhook of a service that has no plugin of its own.",
       "readme": "A card for every webhook of a service that has no plugin of its own.\n\n## What you see\n\n**A card** with the title, the text and the value that you picked. It goes away after 20 seconds. Closed, the island shows the value, or \"New\" if you picked none.\n\n## What to enter\n\n1. In the app: Settings → Cloud, and switch it on. Press **Add Webhook…**, name it after the service, choose **Its own format** and type the plugin `inkbead.any-webhook`. Press **Create and Copy URL**.\n2. Paste the URL where the service asks for a webhook, and let it send JSON.\n3. In the plugin's settings say where in that JSON the words for the card are. The service's documentation shows an example. If it looks like this:\n\n```json\n{ \"id\": 77, \"event\": { \"name\": \"Order paid\" }, \"total\": { \"amount\": \"$31.50\" } }\n```\n\nthen the title is at `$.event.name`, the value at `$.total.amount` and the ID at `$.id`. In a list, `$.items[0].name` is the name of the first one. Only the title is needed.\n\nWhoever knows the URL can send you a card, because the plugin cannot check who sent it. Keep it to yourself.\n\n## If nothing arrives\n\n\"Nothing found. Check: Title\" means that there is nothing at that place in the JSON, or that the service does not send JSON.\n\n## What it contacts\n\nNothing. The service posts to your webhook URL, and the app's cloud passes the post on to your Mac, or keeps it for up to 24 hours while the Mac is offline.",
       "versions": [
         {
+          "version": "1.0.1",
+          "changes": "The settings show how to write a place in the JSON, starting with $."
+        },
+        {
           "version": "1.0.0",
           "changes": "A card for every webhook that a service sends as JSON."
         }
       ],
-      "url": "https://inkbead.app/bundles/inkbead.any-webhook-1.0.0.zip",
-      "size": 3474,
+      "url": "https://inkbead.app/bundles/inkbead.any-webhook-1.0.1.zip",
+      "size": 3689,
       "source": "recipes/inkbead.any-webhook",
       "tier": "recipe",
       "categories": [
@@ -3205,27 +3245,28 @@
           "label": "Title",
           "type": "text",
           "required": true,
-          "help": "Where the title is in the JSON that the service sends.",
+          "help": "Where the title is in the JSON that the service sends, such as $.event.name.",
           "placeholder": "$.event.name"
         },
         {
           "label": "Text",
           "type": "text",
           "required": false,
+          "help": "Where the text is, such as $.message.",
           "placeholder": "$.message"
         },
         {
           "label": "Value",
           "type": "text",
           "required": false,
-          "help": "One number or short word for the closed island. Without one it says New.",
+          "help": "Where a number or a short word for the closed island is, such as $.total.amount. Without one it says New.",
           "placeholder": "$.total.amount"
         },
         {
           "label": "ID",
           "type": "text",
           "required": false,
-          "help": "Webhooks with the same ID change the same card. Without one there is a single card.",
+          "help": "Where the ID is, such as $.id. Webhooks with the same ID change the same card. Without one there is a single card.",
           "placeholder": "$.id"
         }
       ],
@@ -3275,7 +3316,7 @@
       "files": [
         {
           "path": "CHANGELOG.md",
-          "size": 80
+          "size": 160
         },
         {
           "path": "README.md",
@@ -3283,7 +3324,7 @@
         },
         {
           "path": "inkbead.any-webhook.recipe.json",
-          "size": 1618
+          "size": 1753
         }
       ],
       "install": "inkbead://install?plugin=inkbead.any-webhook"
@@ -3292,18 +3333,22 @@
       "id": "inkbead.bluesky-followers",
       "name": "Follower count for Bluesky",
       "author": "Inkbead",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "licence": "MIT",
       "description": "A Bluesky account: its followers and posts, and a card at a number you choose.",
       "readme": "Followers and posts of one Bluesky account.\n\n## What you see\n\n- **The widget:** the followers, and on the larger size the posts and a chart of the last week. A press opens the profile.\n- **A card at a number you choose.**\n\n## What to enter\n\n- **Handle:** the whole handle without the @, such as `yourname.bsky.social`.\n- **Celebrate at:** optional.\n\nAny public account works, not only your own. There is no key and no sign-in.\n\n## What it contacts\n\n`public.api.bsky.app`, Bluesky's public address for reading profiles, about every 10 minutes, and every 15 while Home stays closed.\n\nNot made or approved by Bluesky.",
       "versions": [
         {
+          "version": "1.0.2",
+          "changes": "The settings say what to do when a pasted handle is refused."
+        },
+        {
           "version": "1.0.1",
           "changes": "Followers and posts of one Bluesky account, with a week's chart and a card at a number you choose."
         }
       ],
-      "url": "https://inkbead.app/bundles/inkbead.bluesky-followers-1.0.1.zip",
-      "size": 4168,
+      "url": "https://inkbead.app/bundles/inkbead.bluesky-followers-1.0.2.zip",
+      "size": 4285,
       "source": "recipes/inkbead.bluesky-followers",
       "tier": "recipe",
       "categories": [
@@ -3366,7 +3411,7 @@
           "label": "Handle",
           "type": "text",
           "required": true,
-          "help": "The whole handle without the @, such as yourname.bsky.social.",
+          "help": "The whole handle without the @, such as yourname.bsky.social. If a pasted one is refused, type it by hand.",
           "placeholder": "yourname.bsky.social"
         },
         {
@@ -3508,7 +3553,7 @@
       "files": [
         {
           "path": "CHANGELOG.md",
-          "size": 139
+          "size": 211
         },
         {
           "path": "README.md",
@@ -3516,7 +3561,7 @@
         },
         {
           "path": "inkbead.bluesky-followers.recipe.json",
-          "size": 3018
+          "size": 3063
         }
       ],
       "install": "inkbead://install?plugin=inkbead.bluesky-followers"
@@ -3792,18 +3837,22 @@
       "id": "inkbead.chess-com",
       "name": "Chess rating",
       "author": "Inkbead",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "licence": "MIT",
       "description": "Chess.com: the ratings of one player, and a card when you reach your goal.",
-      "readme": "The ratings of one Chess.com player.\n\n## What you see\n\n- **The widget:** the rating you follow, and on the larger size all of them. A press opens the profile.\n- **A card when you reach your goal.**\n\n## What to enter\n\n- **Player:** the name in the address of the profile. Any player works, not only you.\n- **Rating to follow:** the one that the small widget and the goal are about.\n- **Celebrate at:** optional, a rating.\n\nThere is no key and no account.\n\nA dash means no rated games of that kind. Chess.com refreshes these numbers a few times a day at most, so a game you just finished shows up later.\n\n## What it contacts\n\n`api.chess.com`, its public address for data like this, about every hour.\n\nNot made or approved by Chess.com.",
+      "readme": "The ratings of one Chess.com player.\n\n## What you see\n\n- **The widget:** the rating you follow, and on the larger size all of them. A press opens the profile.\n- **A card when you reach your goal.**\n\n## What to enter\n\n- **Player:** the name in the address of the profile. Any player works, not only you.\n- **Rating to follow:** the one that the small widget and the goal are about. \"Nothing found\" means that the player has no rated games of this kind: choose another.\n- **Celebrate at:** optional, a rating.\n\nThere is no key and no account.\n\nOn the larger widget, a dash means no rated games of that kind. Chess.com refreshes these numbers a few times a day at most, so a game you just finished shows up later.\n\n## What it contacts\n\n`api.chess.com`, its public address for data like this, about every hour.\n\nNot made or approved by Chess.com.",
       "versions": [
+        {
+          "version": "1.0.2",
+          "changes": "The settings say what it means when the rating to follow is not found."
+        },
         {
           "version": "1.0.1",
           "changes": "The ratings of one Chess.com player on a widget, and a card when the one you follow reaches your goal."
         }
       ],
-      "url": "https://inkbead.app/bundles/inkbead.chess-com-1.0.1.zip",
-      "size": 5213,
+      "url": "https://inkbead.app/bundles/inkbead.chess-com-1.0.2.zip",
+      "size": 5493,
       "source": "recipes/inkbead.chess-com",
       "tier": "recipe",
       "categories": [
@@ -3873,7 +3922,7 @@
           "label": "Rating to follow",
           "type": "select",
           "required": false,
-          "help": "The one that the small widget and the goal are about.",
+          "help": "The one that the small widget and the goal are about. \"Nothing found\" means that the player has no rated games of this kind: choose another.",
           "default": "Rapid"
         },
         {
@@ -4086,15 +4135,15 @@
       "files": [
         {
           "path": "CHANGELOG.md",
-          "size": 129
+          "size": 211
         },
         {
           "path": "README.md",
-          "size": 750
+          "size": 859
         },
         {
           "path": "inkbead.chess-com.recipe.json",
-          "size": 3984
+          "size": 4073
         }
       ],
       "install": "inkbead://install?plugin=inkbead.chess-com"
@@ -5088,18 +5137,22 @@
       "id": "inkbead.github-releases",
       "name": "GitHub releases",
       "author": "Inkbead",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "licence": "MIT",
       "description": "The newest release of one public GitHub repository, and a card when the next one is out.",
-      "readme": "The newest release of one public repository, and a card when the next one is out.\n\n## What you see\n\n- **The widget:** the newest release and how long ago it came out. A press opens it on github.com.\n- **A card for a new release:** it opens by itself, stays for 10 minutes and links to the release notes.\n\nIt shows what GitHub calls the latest release: no drafts, no pre-releases, and nothing for a project that only makes tags.\n\n## What to enter\n\n- **Owner** and **Repository:** the two parts of the address. For github.com/swiftlang/swift they are `swiftlang` and `swift`.\n- **Show a card for a new release:** on by default.\n\nOnly public repositories work. There is no key and no account.\n\n## What it contacts\n\n`api.github.com`, about every 30 minutes. GitHub lets a network ask 60 times an hour without a key.\n\nNot made or approved by GitHub.",
+      "readme": "The newest release of one public repository, and a card when the next one is out.\n\n## What you see\n\n- **The widget:** the newest release and how long ago it came out. A press opens it on github.com.\n- **A card for a new release:** it opens by itself, stays for 10 minutes and links to the release notes.\n\nIt shows what GitHub calls the latest release: no drafts, no pre-releases, and nothing for a project that only makes tags.\n\n## What to enter\n\n- **Owner** and **Repository with a release:** the two parts of the address. For github.com/swiftlang/swift they are `swiftlang` and `swift`.\n- **Show a card for a new release:** on by default.\n\nA repository without a release, or with only tags or pre-releases, has nothing to show here yet, and GitHub then says \"Not Found\" although the name is right.\n\nOnly public repositories work. There is no key and no account.\n\n## What it contacts\n\n`api.github.com`, about every 30 minutes. GitHub lets a network ask 60 times an hour without a key.\n\nNot made or approved by GitHub.",
       "versions": [
+        {
+          "version": "1.0.2",
+          "changes": "The settings say that the repository needs a release before there is something to show. Until now a right name without one looked like a wrong one."
+        },
         {
           "version": "1.0.1",
           "changes": "The newest release of one public repository on a widget, and a card with a link when the next one is out."
         }
       ],
-      "url": "https://inkbead.app/bundles/inkbead.github-releases-1.0.1.zip",
-      "size": 3665,
+      "url": "https://inkbead.app/bundles/inkbead.github-releases-1.0.2.zip",
+      "size": 4132,
       "source": "recipes/inkbead.github-releases",
       "tier": "recipe",
       "categories": [
@@ -5166,10 +5219,10 @@
           "placeholder": "octocat"
         },
         {
-          "label": "Repository",
+          "label": "Repository with a release",
           "type": "text",
           "required": true,
-          "help": "The second part of the address.",
+          "help": "The second part of the address. Only public repositories work. One without a release, or with only tags or pre-releases, has nothing to show here yet.",
           "placeholder": "hello-world"
         },
         {
@@ -5304,15 +5357,15 @@
       "files": [
         {
           "path": "CHANGELOG.md",
-          "size": 135
+          "size": 294
         },
         {
           "path": "README.md",
-          "size": 864
+          "size": 1038
         },
         {
           "path": "inkbead.github-releases.recipe.json",
-          "size": 2304
+          "size": 2438
         }
       ],
       "install": "inkbead://install?plugin=inkbead.github-releases"
@@ -5321,18 +5374,22 @@
       "id": "inkbead.github-stars",
       "name": "GitHub stars",
       "author": "Inkbead",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "licence": "MIT",
       "description": "Stars, open issues and forks of one public GitHub repository.",
       "readme": "Stars, open issues and forks of one public repository.\n\n## What you see\n\n- **The widget:** the stars and the open issues, and on the larger size also the forks and a chart of the last week. GitHub counts open pull requests as issues, so the number can be higher than on the Issues tab. A press opens the repository.\n- **An alert for new stars**, if you switch it on, and **a card at a number you choose**.\n\n## What to enter\n\n- **Owner** and **Repository:** the two parts of the address. For github.com/swiftlang/swift they are `swiftlang` and `swift`.\n- **Alert on new stars:** off at first. It says how many came since the last check, so it suits a repository that gets a few a day.\n- **Celebrate at:** optional.\n\nOnly public repositories work. There is no key and no account.\n\n## What it contacts\n\n`api.github.com`, about every 10 minutes, and every 15 while Home stays closed. GitHub lets a network ask 60 times an hour without a key. If something else on yours uses them up, the widget keeps its last numbers and tries again later. While the screen is locked or off it does not ask, so an alert may wait until you are back.\n\nNot made or approved by GitHub.",
       "versions": [
         {
+          "version": "1.0.2",
+          "changes": "The settings say that only public repositories work."
+        },
+        {
           "version": "1.0.1",
           "changes": "Stars, open issues and forks of one public repository, with a week's chart, an optional alert for new stars and a card at a number you choose."
         }
       ],
-      "url": "https://inkbead.app/bundles/inkbead.github-stars-1.0.1.zip",
-      "size": 5356,
+      "url": "https://inkbead.app/bundles/inkbead.github-stars-1.0.2.zip",
+      "size": 5492,
       "source": "recipes/inkbead.github-stars",
       "tier": "recipe",
       "categories": [
@@ -5402,7 +5459,7 @@
           "label": "Repository",
           "type": "text",
           "required": true,
-          "help": "The second part of the address.",
+          "help": "The second part of the address. Only public repositories work: GitHub says Not Found for a private one.",
           "placeholder": "hello-world"
         },
         {
@@ -5620,7 +5677,7 @@
       "files": [
         {
           "path": "CHANGELOG.md",
-          "size": 169
+          "size": 233
         },
         {
           "path": "README.md",
@@ -5628,7 +5685,7 @@
         },
         {
           "path": "inkbead.github-stars.recipe.json",
-          "size": 3654
+          "size": 3726
         }
       ],
       "install": "inkbead://install?plugin=inkbead.github-stars"
@@ -6454,18 +6511,22 @@
       "id": "inkbead.mastodon-followers",
       "name": "Follower count for Mastodon",
       "author": "Inkbead",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "licence": "MIT",
       "description": "A Mastodon account, on any server: its followers and posts, and a card at a number you choose.",
-      "readme": "Followers and posts of one Mastodon account, on any server.\n\n## What you see\n\n- **The widget:** the followers, and on the larger size the posts and a chart of the last week.\n- **A card at a number you choose.**\n\n## What to enter\n\nAn account is written `@name@server`.\n\n- **User name:** the part between the two @ signs.\n- **Server:** the part after the second one, such as `mastodon.social`. Use the server where the account lives: others may show an old number. If it finds nothing, open the profile in a browser and take the host from its address.\n- **Celebrate at:** optional.\n\nAny public account works, not only your own. There is no key and no sign-in. A server can be set up to answer only its own members; the widget then shows what the server says.\n\n## What it contacts\n\nThe server you enter, about every 15 minutes. Every server has rules of its own, usually at `/about` on its website, and they count for this plugin too.\n\nNot made or approved by Mastodon.",
+      "readme": "Followers and posts of one Mastodon account, on any server.\n\n## What you see\n\n- **The widget:** the followers, and on the larger size the posts and a chart of the last week.\n- **A card at a number you choose.**\n\n## What to enter\n\nAn account is written `@name@server`.\n\n- **User name:** the part between the two @ signs.\n- **Server:** the part after the second one, such as `mastodon.social`. Use the server where the account lives: others may show an old number. If that does not work, open the profile on its own server in a browser and take the host from its address.\n- **Celebrate at:** optional.\n\nAny public account works, not only your own. There is no key and no sign-in. A server can be set up to answer only its own members; the widget then shows what the server says.\n\n## What it contacts\n\nThe server you enter, about every 15 minutes. Every server has rules of its own, usually at `/about` on its website, and they count for this plugin too.\n\nNot made or approved by Mastodon.",
       "versions": [
+        {
+          "version": "1.0.2",
+          "changes": "The settings say where to find the server when it has another address than the account's name."
+        },
         {
           "version": "1.0.1",
           "changes": "Followers and posts of one Mastodon account on any server, with a week's chart and a card at a number you choose."
         }
       ],
-      "url": "https://inkbead.app/bundles/inkbead.mastodon-followers-1.0.1.zip",
-      "size": 4645,
+      "url": "https://inkbead.app/bundles/inkbead.mastodon-followers-1.0.2.zip",
+      "size": 4861,
       "source": "recipes/inkbead.mastodon-followers",
       "tier": "recipe",
       "categories": [
@@ -6535,7 +6596,7 @@
           "label": "Server",
           "type": "host",
           "required": true,
-          "help": "The part after the second @, where the account lives.",
+          "help": "Usually the part after the second @. If that does not work, open the profile on its own server in a browser and take the host from its address.",
           "default": "mastodon.social"
         },
         {
@@ -6735,15 +6796,15 @@
       "files": [
         {
           "path": "CHANGELOG.md",
-          "size": 155
+          "size": 261
         },
         {
           "path": "README.md",
-          "size": 998
+          "size": 1018
         },
         {
           "path": "inkbead.mastodon-followers.recipe.json",
-          "size": 3124
+          "size": 3214
         }
       ],
       "install": "inkbead://install?plugin=inkbead.mastodon-followers"
@@ -6752,18 +6813,22 @@
       "id": "inkbead.minecraft-server",
       "name": "Players on a server",
       "author": "Inkbead",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "licence": "MIT",
       "description": "Your Minecraft server: how many people play now, and an alert when somebody comes online or the server goes down.",
-      "readme": "Who is on your Minecraft server, Java or Bedrock.\n\n## What you see\n\n- **The widget:** the players now and the places there are, and on the larger size a chart of the last day. It turns to \"Offline\" when the server does not answer.\n- **A card in the notch** with the number of players, if you switch it on.\n- **An alert** when the first player joins an empty server, or when the server goes down. Both are off at first.\n\n## What to enter\n\n- **Server address:** as you type it in the game, with its port if it has one, such as `play.example.com` or `play.example.com:25570`. The server must be reachable from the internet; one that only runs at home is not.\n- **Edition:** Java or Bedrock.\n\nThere is no key, no account and nothing to install on the server.\n\n## What it contacts\n\n`api.mcsrvstat.us`, about every 5 minutes, and every 15 while Home stays closed and no card is shown. That free service asks the server and keeps the answer for 5 minutes, so a new player can take up to 10 minutes to appear. It sees which server you ask about. While the screen is locked or off it asks only if its card is open, so an alert may wait until you are back.\n\nNot an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Not made or approved by mcsrvstat.us.",
+      "readme": "Who is on your Minecraft server, Java or Bedrock.\n\n## What you see\n\n- **The widget:** the players now and the places there are, and on the larger size a chart of the last day. It turns to \"Offline\" when the server does not answer.\n- **A card in the notch** with the number of players, if you switch it on.\n- **An alert** when the first player joins an empty server, or when the server goes down. Both are off at first.\n\n## What to enter\n\n- **Server address:** as you type it in the game, with its port if it has one, such as `play.example.com` or `play.example.com:25570`. The server must be reachable from the internet; one that only runs at home is not.\n- **Edition:** Java or Bedrock. With the wrong one, a server that is online can show as Offline.\n\nThere is no key, no account and nothing to install on the server.\n\n## What it contacts\n\n`api.mcsrvstat.us`, about every 5 minutes, and every 15 while Home stays closed and no card is shown. That free service asks the server and keeps the answer for 5 minutes, so a new player can take up to 10 minutes to appear. It sees which server you ask about. While the screen is locked or off it asks only if its card is open, so an alert may wait until you are back.\n\nNot an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Not made or approved by mcsrvstat.us.",
       "versions": [
+        {
+          "version": "1.0.2",
+          "changes": "The settings say that the wrong edition can show a server as offline."
+        },
         {
           "version": "1.0.1",
           "changes": "Players on one Java or Bedrock server, an optional card in the notch, and alerts when somebody comes online or the server goes down."
         }
       ],
-      "url": "https://inkbead.app/bundles/inkbead.minecraft-server-1.0.1.zip",
-      "size": 6119,
+      "url": "https://inkbead.app/bundles/inkbead.minecraft-server-1.0.2.zip",
+      "size": 6375,
       "source": "recipes/inkbead.minecraft-server",
       "tier": "recipe",
       "categories": [
@@ -6833,6 +6898,7 @@
           "label": "Edition",
           "type": "select",
           "required": false,
+          "help": "The one your server is for. With the wrong one, a server that is online can show as Offline.",
           "default": "Java"
         },
         {
@@ -7125,15 +7191,15 @@
       "files": [
         {
           "path": "CHANGELOG.md",
-          "size": 166
+          "size": 247
         },
         {
           "path": "README.md",
-          "size": 1300
+          "size": 1365
         },
         {
           "path": "inkbead.minecraft-server.recipe.json",
-          "size": 4289
+          "size": 4399
         }
       ],
       "install": "inkbead://install?plugin=inkbead.minecraft-server"
@@ -7142,18 +7208,22 @@
       "id": "inkbead.npm-downloads",
       "name": "Package downloads for npm",
       "author": "Inkbead",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "licence": "MIT",
       "description": "An npm package: how often it was downloaded in the last seven days.",
-      "readme": "How often one npm package was downloaded in the last seven days: the number that npmjs.com calls weekly downloads.\n\n## What you see\n\n- **The widget:** the downloads of the last seven days and, on the larger size, the last day that is counted and a chart that fills over a month. A press opens the package on npmjs.com.\n- **A card at a number you choose.**\n\nnpm counts a day once it is over, so the number changes once a day. Build machines and mirrors count as well as people.\n\n## What to enter\n\n- **Package:** the name as npm writes it, with its scope if it has one: `react` or `@types/node`.\n- **Celebrate at:** optional, in downloads a week.\n\nThere is no key and no account.\n\n## What it contacts\n\n`api.npmjs.org`, about every 3 hours. npm sees which package you ask about.\n\nNot made or approved by npm. npm is a registered trademark of npm, Inc.",
+      "readme": "How often one npm package was downloaded in the last seven days: the number that npmjs.com calls weekly downloads.\n\n## What you see\n\n- **The widget:** the downloads of the last seven days and, on the larger size, the last day that is counted and a chart that fills over a month. A press opens the package on npmjs.com.\n- **A card at a number you choose.**\n\nnpm counts a day once it is over, so the number changes once a day, and a new package has none until its first day is counted. Build machines and mirrors count as well as people.\n\n## What to enter\n\n- **Package:** the name as npm writes it, with its scope if it has one: `react` or `@types/node`.\n- **Celebrate at:** optional, in downloads a week.\n\nThere is no key and no account.\n\n## What it contacts\n\n`api.npmjs.org`, about every 3 hours. npm sees which package you ask about.\n\nNot made or approved by npm. npm is a registered trademark of npm, Inc.",
       "versions": [
+        {
+          "version": "1.0.2",
+          "changes": "The settings say that a new package has no number yet."
+        },
         {
           "version": "1.0.1",
           "changes": "The downloads of one npm package in the last seven days, with a month's chart and a card at a number you choose."
         }
       ],
-      "url": "https://inkbead.app/bundles/inkbead.npm-downloads-1.0.1.zip",
-      "size": 4263,
+      "url": "https://inkbead.app/bundles/inkbead.npm-downloads-1.0.2.zip",
+      "size": 4453,
       "source": "recipes/inkbead.npm-downloads",
       "tier": "recipe",
       "categories": [
@@ -7216,7 +7286,7 @@
           "label": "Package",
           "type": "text",
           "required": true,
-          "help": "The name as npm writes it, with its scope if it has one: react or @types/node.",
+          "help": "The name as npm writes it, with its scope if it has one: react or @types/node. A new package has no number until npm has counted its first day.",
           "placeholder": "react"
         },
         {
@@ -7364,15 +7434,15 @@
       "files": [
         {
           "path": "CHANGELOG.md",
-          "size": 152
+          "size": 218
         },
         {
           "path": "README.md",
-          "size": 878
+          "size": 937
         },
         {
           "path": "inkbead.npm-downloads.recipe.json",
-          "size": 2875
+          "size": 2940
         }
       ],
       "install": "inkbead://install?plugin=inkbead.npm-downloads"
@@ -7381,18 +7451,22 @@
       "id": "inkbead.pypi-downloads",
       "name": "PyPI downloads",
       "author": "Inkbead",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "licence": "MIT",
       "description": "How often one Python package was downloaded in the last day, week and month, from pypistats.org.",
-      "readme": "How often one Python package was downloaded in the last day, week and month.\n\n## What you see\n\n- **The widget:** the downloads of the last week and, on the larger size, those of the last day and month. A press opens the package on pypi.org.\n- **A card at a number you choose.**\n\nBuild machines count as well as people. Downloads by known mirrors are left out.\n\n## What to enter\n\n- **Package:** the last part of its address. For pypi.org/project/typing-extensions that is `typing-extensions`, with a hyphen.\n- **Celebrate at:** optional, in downloads a week.\n\nThere is no key and no account.\n\n## What it contacts\n\n`pypistats.org`, once a day, because its numbers change once a day and it asks for no more. After a failure the next try is a day later, unless you refresh the plugin yourself. The Python Software Foundation runs the site.\n\nNot made or approved by the Python Software Foundation.",
+      "readme": "How often one Python package was downloaded in the last day, week and month.\n\n## What you see\n\n- **The widget:** the downloads of the last week and, on the larger size, those of the last day and month. A press opens the package on pypi.org.\n- **A card at a number you choose.**\n\nBuild machines count as well as people. Downloads by known mirrors are left out.\n\n## What to enter\n\n- **Package:** the last part of its address. For pypi.org/project/typing-extensions that is `typing-extensions`. Write a dot or an underscore in the name as a hyphen. A new package has no number until its first day is counted.\n- **Celebrate at:** optional, in downloads a week.\n\nThere is no key and no account.\n\n## What it contacts\n\n`pypistats.org`, once a day, because its numbers change once a day and it asks for no more. After a failure the next try is a day later, unless you refresh the plugin yourself. The Python Software Foundation runs the site.\n\nNot made or approved by the Python Software Foundation.",
       "versions": [
+        {
+          "version": "1.0.2",
+          "changes": "The settings say how to write a name with a dot or an underscore, and that a new package has no number yet."
+        },
         {
           "version": "1.0.1",
           "changes": "The downloads of one Python package in the last day, week and month, and a card at a number you choose."
         }
       ],
-      "url": "https://inkbead.app/bundles/inkbead.pypi-downloads-1.0.1.zip",
-      "size": 4429,
+      "url": "https://inkbead.app/bundles/inkbead.pypi-downloads-1.0.2.zip",
+      "size": 4720,
       "source": "recipes/inkbead.pypi-downloads",
       "tier": "recipe",
       "categories": [
@@ -7455,7 +7529,7 @@
           "label": "Package",
           "type": "text",
           "required": true,
-          "help": "The last part of its address: pypi.org/project/requests. Write hyphens as they stand there.",
+          "help": "The last part of its address: pypi.org/project/requests. Write a dot or an underscore in it as a hyphen. A new package has no number until its first day is counted.",
           "placeholder": "requests"
         },
         {
@@ -7595,15 +7669,15 @@
       "files": [
         {
           "path": "CHANGELOG.md",
-          "size": 132
+          "size": 251
         },
         {
           "path": "README.md",
-          "size": 911
+          "size": 1010
         },
         {
           "path": "inkbead.pypi-downloads.recipe.json",
-          "size": 3026
+          "size": 3099
         }
       ],
       "install": "inkbead://install?plugin=inkbead.pypi-downloads"
@@ -7895,18 +7969,22 @@
       "id": "inkbead.roblox-favourites",
       "name": "Game favourites",
       "author": "Inkbead",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "licence": "MIT",
       "description": "Your Roblox game: how many players have made it a favourite.",
-      "readme": "How many players have made one Roblox experience a favourite.\n\n## What you see\n\n- **The widget:** the favourites, and on the larger size a chart of the last day.\n- **A card when a milestone is reached**, if you enter one.\n\n## What to enter\n\n- **Universe ID:** in the Creator Hub open your experience, then ⋯ → Copy Universe ID. It is not the number in the game's address.\n- **Name on the widget:** optional, over the number.\n- **Celebrate at:** optional. The card opens once, when the count passes this number.\n\nThere is no key and no account.\n\n## What it contacts\n\n`games.roblox.com`, about every 5 minutes while Home was open lately, and more slowly otherwise. Roblox makes no promise about this address, so it may stop working one day.\n\nNot made or approved by Roblox.",
+      "readme": "How many players have made one Roblox experience a favourite.\n\n## What you see\n\n- **The widget:** the favourites, and on the larger size a chart of the last day.\n- **A card when a milestone is reached**, if you enter one.\n\n## What to enter\n\n- **Universe ID:** in the Creator Hub, point at your experience's picture, then ⋯ → Copy Universe ID. It is not the number in the game's address.\n- **Name on the widget:** optional, over the number.\n- **Celebrate at:** optional. The card opens once, when the count passes this number.\n\nThere is no key and no account.\n\n## What it contacts\n\n`games.roblox.com`, about every 5 minutes while Home was open lately, and more slowly otherwise. Roblox makes no promise about this address, so it may stop working one day.\n\nNot made or approved by Roblox.",
       "versions": [
+        {
+          "version": "1.0.3",
+          "changes": "The settings say where the Creator Hub has Copy Universe ID."
+        },
         {
           "version": "1.0.2",
           "changes": "The favourites count of one Roblox experience, with a day's chart and an optional milestone."
         }
       ],
-      "url": "https://inkbead.app/bundles/inkbead.roblox-favourites-1.0.2.zip",
-      "size": 4173,
+      "url": "https://inkbead.app/bundles/inkbead.roblox-favourites-1.0.3.zip",
+      "size": 4283,
       "source": "recipes/inkbead.roblox-favourites",
       "tier": "recipe",
       "categories": [
@@ -7969,7 +8047,7 @@
           "label": "Universe ID",
           "type": "text",
           "required": true,
-          "help": "The universe ID, not the place ID in the game's address. Creator Hub → your experience → ⋯ → Copy Universe ID."
+          "help": "The universe ID, not the place ID in the game's address. In the Creator Hub, point at your experience's picture → ⋯ → Copy Universe ID."
         },
         {
           "label": "Name on the widget",
@@ -8161,15 +8239,15 @@
       "files": [
         {
           "path": "CHANGELOG.md",
-          "size": 122
+          "size": 194
         },
         {
           "path": "README.md",
-          "size": 795
+          "size": 810
         },
         {
           "path": "inkbead.roblox-favourites.recipe.json",
-          "size": 2890
+          "size": 2913
         }
       ],
       "install": "inkbead://install?plugin=inkbead.roblox-favourites"
@@ -8178,18 +8256,22 @@
       "id": "inkbead.roblox-players",
       "name": "Players in your game",
       "author": "Inkbead",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "licence": "MIT",
       "description": "Your Roblox game: how many people play right now, and its visits.",
-      "readme": "How many people are playing one Roblox experience right now, and its visits.\n\n## What you see\n\n- **The widget:** the players, the visits, and on the larger size a chart of the last hour. It turns grey when nobody is playing. A press opens the game's page.\n- **A card in the notch** with the same numbers, if you switch it on, or for as long as there are more players than your alert's number.\n- **An alert** when the players exceed a number you choose, at most once an hour.\n\n## What to enter\n\n- **Universe ID:** in the Creator Hub open your experience, then ⋯ → Copy Universe ID. It is not the number in the game's address.\n- **Keep the count in the notch:** off at first.\n- **Alert when players exceed:** optional.\n\nThere is no key and no account.\n\n## What it contacts\n\n`games.roblox.com`, about every minute while the count is in the notch or Home was open lately, and more slowly otherwise. Roblox makes no promise about this address, so it may stop working one day. While the screen is locked or off it asks only if its card is open, so an alert may wait until you are back.\n\nNot made or approved by Roblox.",
+      "readme": "How many people are playing one Roblox experience right now, and its visits.\n\n## What you see\n\n- **The widget:** the players, the visits, and on the larger size a chart of the last hour. It turns grey when nobody is playing. A press opens the game's page.\n- **A card in the notch** with the same numbers, if you switch it on, or for as long as there are more players than your alert's number.\n- **An alert** when the players exceed a number you choose, at most once an hour.\n\n## What to enter\n\n- **Universe ID:** in the Creator Hub, point at your experience's picture, then ⋯ → Copy Universe ID. It is not the number in the game's address.\n- **Keep the count in the notch:** off at first.\n- **Alert when players exceed:** optional.\n\nThere is no key and no account.\n\n## What it contacts\n\n`games.roblox.com`, about every minute while the count is in the notch or Home was open lately, and more slowly otherwise. Roblox makes no promise about this address, so it may stop working one day. While the screen is locked or off it asks only if its card is open, so an alert may wait until you are back.\n\nNot made or approved by Roblox.",
       "versions": [
+        {
+          "version": "1.0.2",
+          "changes": "The settings say where the Creator Hub has Copy Universe ID."
+        },
         {
           "version": "1.0.1",
           "changes": "Live players and visits for one Roblox experience, with an optional alert."
         }
       ],
-      "url": "https://inkbead.app/bundles/inkbead.roblox-players-1.0.1.zip",
-      "size": 4777,
+      "url": "https://inkbead.app/bundles/inkbead.roblox-players-1.0.2.zip",
+      "size": 4887,
       "source": "recipes/inkbead.roblox-players",
       "tier": "recipe",
       "categories": [
@@ -8252,7 +8334,7 @@
           "label": "Universe ID",
           "type": "text",
           "required": true,
-          "help": "The universe ID, not the place ID in the game's address. Creator Hub → your experience → ⋯ → Copy Universe ID."
+          "help": "The universe ID, not the place ID in the game's address. In the Creator Hub, point at your experience's picture → ⋯ → Copy Universe ID."
         },
         {
           "label": "Keep the count in the notch",
@@ -8548,15 +8630,15 @@
       "files": [
         {
           "path": "CHANGELOG.md",
-          "size": 109
+          "size": 181
         },
         {
           "path": "README.md",
-          "size": 1141
+          "size": 1156
         },
         {
           "path": "inkbead.roblox-players.recipe.json",
-          "size": 3167
+          "size": 3190
         }
       ],
       "install": "inkbead://install?plugin=inkbead.roblox-players"
@@ -8565,18 +8647,22 @@
       "id": "inkbead.rocket-launch",
       "name": "Next rocket launch",
       "author": "Inkbead",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "licence": "MIT",
       "description": "The next rocket launch anywhere, or of one company, and an alert when its time changes.",
-      "readme": "The next rocket launch anywhere, or of one company.\n\n## What you see\n\n- **The widget:** how long until the launch, the rocket and what it carries, the time of day on your clock, and how firm that time is: \"Go for Launch\" is confirmed, \"To Be Determined\" is a guess.\n- **A card in the notch**, if you switch it on, from the moment the time is confirmed.\n- **An alert when the time changes**, if you switch it on. Launches move often.\n\n## What to enter\n\n- **Company:** exactly as Launch Library writes it, such as `SpaceX`, `Rocket Lab` or `Arianespace`. Leave it empty for every launch.\n\nThere is no key and no account.\n\n## What it contacts\n\n`ll.thespacedevs.com`, about every 15 minutes. This is Launch Library 2, a free service by volunteers. It lets a network ask 15 times an hour, and this uses 4 of them. While the screen is locked or off it asks only if its card is open, so an alert may wait until you are back.\n\nNot made or approved by The Space Devs.",
+      "readme": "The next rocket launch anywhere, or of one company.\n\n## What you see\n\n- **The widget:** how long until the launch, the rocket and what it carries, the time of day on your clock, and how firm that time is: \"Go for Launch\" is confirmed, \"To Be Determined\" is a guess.\n- **A card in the notch**, if you switch it on, from the moment the time is confirmed.\n- **An alert when the time changes**, if you switch it on. Launches move often.\n\n## What to enter\n\n- **Company:** exactly as Launch Library writes it, such as `SpaceX`, `Rocket Lab` or `Arianespace`. Leave it empty for every launch. \"Nothing found\" can also mean that the company has no launch planned.\n\nThere is no key and no account.\n\n## What it contacts\n\n`ll.thespacedevs.com`, about every 15 minutes. This is Launch Library 2, a free service by volunteers. It lets a network ask 15 times an hour, and this uses 4 of them. While the screen is locked or off it asks only if its card is open, so an alert may wait until you are back.\n\nNot made or approved by The Space Devs.",
       "versions": [
+        {
+          "version": "1.0.2",
+          "changes": "The settings say that a company without a planned launch is not found either."
+        },
         {
           "version": "1.0.1",
           "changes": "The next rocket launch on a widget, an optional card in the notch, and an alert when the time changes."
         }
       ],
-      "url": "https://inkbead.app/bundles/inkbead.rocket-launch-1.0.1.zip",
-      "size": 4331,
+      "url": "https://inkbead.app/bundles/inkbead.rocket-launch-1.0.2.zip",
+      "size": 4562,
       "source": "recipes/inkbead.rocket-launch",
       "tier": "recipe",
       "categories": [
@@ -8639,7 +8725,7 @@
           "label": "Company",
           "type": "text",
           "required": false,
-          "help": "Exactly as Launch Library writes it, such as SpaceX, Rocket Lab or Arianespace. Empty means every launch.",
+          "help": "Exactly as Launch Library writes it, such as SpaceX, Rocket Lab or Arianespace. Empty means every launch. \"Nothing found\" can also mean that the company has no launch planned.",
           "placeholder": "SpaceX"
         },
         {
@@ -8779,15 +8865,15 @@
       "files": [
         {
           "path": "CHANGELOG.md",
-          "size": 135
+          "size": 224
         },
         {
           "path": "README.md",
-          "size": 981
+          "size": 1051
         },
         {
           "path": "inkbead.rocket-launch.recipe.json",
-          "size": 2857
+          "size": 2929
         }
       ],
       "install": "inkbead://install?plugin=inkbead.rocket-launch"
@@ -9292,18 +9378,22 @@
       "id": "inkbead.steam-players",
       "name": "Steam players",
       "author": "Inkbead",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "licence": "MIT",
       "description": "How many people are playing one game on Steam right now.",
-      "readme": "How many people are playing one game on Steam right now.\n\n## What you see\n\n- **The widget:** the players, and on the larger size a chart of the last day. A press opens the game on the Steam store.\n- **An alert** when the players exceed a number you choose, at most once an hour.\n\n## What to enter\n\n- **App ID:** the number in the game's address on store.steampowered.com. For `store.steampowered.com/app/730` it is `730`.\n- **Name on the widget:** optional, over the number.\n- **Alert when players exceed:** optional.\n\nThere is no key and no account.\n\n## What it contacts\n\n`api.steampowered.com`, about every minute while Home was open lately, and more slowly otherwise. While the screen is locked or off it does not ask, so an alert may wait until you are back.\n\nNot made or approved by Valve.",
+      "readme": "How many people are playing one game on Steam right now.\n\n## What you see\n\n- **The widget:** the players, and on the larger size a chart of the last day. A press opens the game on the Steam store.\n- **An alert** when the players exceed a number you choose, at most once an hour.\n\n## What to enter\n\n- **App ID:** the number in the game's address on store.steampowered.com. For `store.steampowered.com/app/730` it is `730`. \"Nothing found\" means that Steam has no player count for that number.\n- **Name on the widget:** optional, over the number.\n- **Alert when players exceed:** optional.\n\nThere is no key and no account.\n\n## What it contacts\n\n`api.steampowered.com`, about every minute while Home was open lately, and more slowly otherwise. While the screen is locked or off it does not ask, so an alert may wait until you are back.\n\nNot made or approved by Valve.",
       "versions": [
+        {
+          "version": "1.0.3",
+          "changes": "The settings say what it means when nothing is found."
+        },
         {
           "version": "1.0.2",
           "changes": "Current players of one game on Steam, with a day's chart and an optional alert."
         }
       ],
-      "url": "https://inkbead.app/bundles/inkbead.steam-players-1.0.2.zip",
-      "size": 3862,
+      "url": "https://inkbead.app/bundles/inkbead.steam-players-1.0.3.zip",
+      "size": 4060,
       "source": "recipes/inkbead.steam-players",
       "tier": "recipe",
       "categories": [
@@ -9366,7 +9456,7 @@
           "label": "App ID",
           "type": "text",
           "required": true,
-          "help": "The number in the game's address on store.steampowered.com."
+          "help": "The number in the game's address on store.steampowered.com. \"Nothing found\" means that Steam has no player count for it."
         },
         {
           "label": "Name on the widget",
@@ -9543,15 +9633,15 @@
       "files": [
         {
           "path": "CHANGELOG.md",
-          "size": 107
+          "size": 172
         },
         {
           "path": "README.md",
-          "size": 812
+          "size": 882
         },
         {
           "path": "inkbead.steam-players.recipe.json",
-          "size": 2585
+          "size": 2648
         }
       ],
       "install": "inkbead://install?plugin=inkbead.steam-players"
@@ -9560,18 +9650,22 @@
       "id": "inkbead.stock-price",
       "name": "Stock price",
       "author": "Inkbead",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "licence": "MIT",
       "description": "The price of one share and its change today, with your own free Finnhub key. Personal use only.",
-      "readme": "The price of one share and how it changed today, with your own free Finnhub key.\n\n## What you see\n\n- **The widget:** the price, the change since the last close, and on the larger size the lowest and highest price of the day and a chart of the last 8 hours. The chart is green while the price is up and red while it is down.\n- **An alert** when the price rises above or falls below a number you choose, at most once an hour.\n\n## What to enter\n\n- **Finnhub API key:** make a free account at [finnhub.io](https://finnhub.io/) and copy the key from its dashboard. The free key is for private use, not for a business or for people who work with securities: see [their terms](https://finnhub.io/terms-of-service).\n- **Symbol:** the ticker in capitals, such as `AAPL`. The free key knows shares on US exchanges.\n- **Currency:** the one the share trades in. The price is not converted.\n- **Alert when the price rises above** or **falls below:** optional.\n\n## What it contacts\n\n`finnhub.io`, about every minute while Home was open lately, and more slowly otherwise. The key stays in your Mac's Keychain. While the screen is locked or off it does not ask, so an alert may wait until you are back.\n\nNot made or approved by Finnhub.",
+      "readme": "The price of one share and how it changed today, with your own free Finnhub key.\n\n## What you see\n\n- **The widget:** the price, the change since the last close, and on the larger size the lowest and highest price of the day and a chart of the last 8 hours. The chart is green while the price is up and red while it is down.\n- **An alert** when the price rises above or falls below a number you choose, at most once an hour.\n\n## What to enter\n\n- **Finnhub API key:** make a free account at [finnhub.io](https://finnhub.io/) and copy the key from its dashboard. The free key is for private use, not for a business or for people who work with securities: see [their terms](https://finnhub.io/terms-of-service).\n- **Symbol:** the ticker in capitals, such as `AAPL`. A free key knows shares on US exchanges only.\n- **Currency:** the one the share trades in. The price is not converted.\n- **Alert when the price rises above** or **falls below:** optional.\n\n## What it contacts\n\n`finnhub.io`, about every minute while Home was open lately, and more slowly otherwise. The key stays in your Mac's Keychain. While the screen is locked or off it does not ask, so an alert may wait until you are back.\n\nNot made or approved by Finnhub.",
       "versions": [
+        {
+          "version": "1.0.2",
+          "changes": "The settings say which shares a free key knows."
+        },
         {
           "version": "1.0.1",
           "changes": "The price of one share with its change today, and optional alerts above or below a price."
         }
       ],
-      "url": "https://inkbead.app/bundles/inkbead.stock-price-1.0.1.zip",
-      "size": 6411,
+      "url": "https://inkbead.app/bundles/inkbead.stock-price-1.0.2.zip",
+      "size": 6519,
       "source": "recipes/inkbead.stock-price",
       "tier": "recipe",
       "categories": [
@@ -9635,7 +9729,7 @@
           "label": "Symbol",
           "type": "text",
           "required": true,
-          "help": "The ticker in capitals, such as AAPL.",
+          "help": "The ticker in capitals, such as AAPL. A free key knows shares on US exchanges only.",
           "placeholder": "AAPL"
         },
         {
@@ -9857,15 +9951,15 @@
       "files": [
         {
           "path": "CHANGELOG.md",
-          "size": 115
+          "size": 174
         },
         {
           "path": "README.md",
-          "size": 1236
+          "size": 1239
         },
         {
           "path": "inkbead.stock-price.recipe.json",
-          "size": 4706
+          "size": 4752
         }
       ],
       "install": "inkbead://install?plugin=inkbead.stock-price"
@@ -9874,18 +9968,22 @@
       "id": "inkbead.uptime",
       "name": "Uptime check",
       "author": "Inkbead",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "licence": "MIT",
       "description": "Watches one web address and tells you when it stops answering.",
-      "readme": "Watches one web address and tells you when it stops answering.\n\n## What you see\n\n- **The widget:** Up or Down, and the number the address answered with.\n- **An alert and a card in the notch** after two failed checks in a row, so one lost request does not wake you. The card goes away as soon as the address answers again.\n\nAn answer of 400 or more counts as down, and so does no answer.\n\n## What to enter\n\n- **Host:** only the host name, as your browser shows it once the page is open. If `example.com` sends you on to `www.example.com`, enter the second one: the app reaches no host but the one you enter.\n- **Path:** optional, the part after the slash, if you do not want to check the home page.\n\nThere is no key and no account.\n\n## What it contacts\n\nThe address you enter, about every minute while the card is shown or Home was open in the last ten minutes, and about every 4 minutes otherwise. It checks from your Mac, so nothing is checked while the Mac sleeps or has no network. While the screen is locked or off it asks only if its card is open, so an alert may wait until you are back.",
+      "readme": "Watches one web address and tells you when it stops answering.\n\n## What you see\n\n- **The widget:** Up or Down, and the number the address answered with.\n- **An alert and a card in the notch** after two failed checks in a row, so one lost request does not wake you. The card goes away as soon as the address answers again.\n\nAn answer of 400 or more counts as down, and so does no answer.\n\n## What to enter\n\n- **Host:** only the host name, as your browser shows it once the page is open. If `example.com` sends you on to `www.example.com`, enter the second one: the app reaches no host but the one you enter.\n- **Path:** optional, the part after the slash, without the slash: `health`, not `/health`. Leave it empty to check the home page.\n\nThere is no key and no account.\n\n## What it contacts\n\nThe address you enter, about every minute while the card is shown or Home was open in the last ten minutes, and about every 4 minutes otherwise. It checks from your Mac, so nothing is checked while the Mac sleeps or has no network. While the screen is locked or off it asks only if its card is open, so an alert may wait until you are back.",
       "versions": [
+        {
+          "version": "1.0.1",
+          "changes": "The settings say to write the path without the slash in front."
+        },
         {
           "version": "1.0.0",
           "changes": "Checks one address each minute and alerts after two failed checks in a row."
         }
       ],
-      "url": "https://inkbead.app/bundles/inkbead.uptime-1.0.0.zip",
-      "size": 4072,
+      "url": "https://inkbead.app/bundles/inkbead.uptime-1.0.1.zip",
+      "size": 4222,
       "source": "recipes/inkbead.uptime",
       "tier": "recipe",
       "categories": [
@@ -9955,7 +10053,7 @@
           "label": "Path",
           "type": "text",
           "required": false,
-          "help": "The part after the slash, if you do not want to check the home page.",
+          "help": "The part after the slash, without the slash: health, not /health. Leave it empty to check the home page.",
           "placeholder": "health"
         }
       ],
@@ -10100,15 +10198,15 @@
       "files": [
         {
           "path": "CHANGELOG.md",
-          "size": 102
+          "size": 176
         },
         {
           "path": "README.md",
-          "size": 1110
+          "size": 1150
         },
         {
           "path": "inkbead.uptime.recipe.json",
-          "size": 2516
+          "size": 2552
         }
       ],
       "install": "inkbead://install?plugin=inkbead.uptime"
@@ -10117,18 +10215,22 @@
       "id": "inkbead.weather-forecast",
       "name": "Weather forecast",
       "author": "Inkbead",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "licence": "MIT",
       "description": "Temperature, rain and wind now and over the next two days, from the Norwegian Meteorological Institute. In Celsius.",
-      "readme": "Temperature, rain and wind now and over the next two days, anywhere on Earth. In Celsius, millimetres and metres a second.\n\n## What you see\n\n- **The widget:** the temperature, the rain or snow of one hour in millimetres, the wind, and a line of the temperature over the next two days. The widest size adds the temperature 3, 6 and 12 hours later. A press opens the forecast on yr.no.\n- **An alert and a card before rain or snow**, if you switch them on. They look about four hours ahead, and say when it begins. The card goes at the first look after it is over.\n\nThe numbers are those of the hour that the widget names, and stay until the next look, about three and a half hours later.\n\n## What to enter\n\n- **Name of the place:** only a label.\n- **Latitude** and **Longitude:** on google.com/maps, right-click the place. The menu starts with these two numbers, and a click copies them. Only two decimals are sent, which is about a kilometre.\n- **Tell me before rain or snow:** off at first.\n\nThere is no key and no account.\n\n## What it contacts\n\n`api.met.no`, about every three and a half hours, with the coordinates you entered. MET Norway makes a new forecast every six hours for most of the world, and asks apps to wait at least half of that. That wait also holds when you start the app again. While the screen is locked or off it asks only if its card is open, so an alert may wait until you are back.\n\nData from [MET Norway](https://www.met.no/en), under the [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) licence. The recipe rounds the numbers. It is not made or approved by MET Norway.",
+      "readme": "Temperature, rain and wind now and over the next two days, anywhere on Earth. In Celsius, millimetres and metres a second.\n\n## What you see\n\n- **The widget:** the temperature, the rain or snow of one hour in millimetres, the wind, and a line of the temperature over the next two days. The widest size adds the temperature 3, 6 and 12 hours later. A press opens the forecast on yr.no.\n- **An alert and a card before rain or snow**, if you switch them on. They look about four hours ahead, and say when it begins. The card goes at the first look after it is over.\n\nThe numbers are those of the hour that the widget names, and stay until the next look, about three and a half hours later.\n\n## What to enter\n\n- **Name of the place:** only a label.\n- **Latitude** and **Longitude:** on google.com/maps, right-click the place. The menu starts with these two numbers, and a click copies both, so keep only the one that the field asks for. Only two decimals are sent, which is about a kilometre.\n- **Tell me before rain or snow:** off at first.\n\nThere is no key and no account.\n\n## What it contacts\n\n`api.met.no`, about every three and a half hours, with the coordinates you entered. MET Norway makes a new forecast every six hours for most of the world, and asks apps to wait at least half of that. That wait also holds when you start the app again. While the screen is locked or off it asks only if its card is open, so an alert may wait until you are back.\n\nData from [MET Norway](https://www.met.no/en), under the [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) licence. The recipe rounds the numbers. It is not made or approved by MET Norway.",
       "versions": [
+        {
+          "version": "1.1.1",
+          "changes": "The settings say that a click in Google Maps copies both numbers, and which one to keep for the longitude."
+        },
         {
           "version": "1.1.0",
           "changes": "Temperature, rain and wind now and over the next two days, and an optional card and alert before rain or snow."
         }
       ],
-      "url": "https://inkbead.app/bundles/inkbead.weather-forecast-1.1.0.zip",
-      "size": 8660,
+      "url": "https://inkbead.app/bundles/inkbead.weather-forecast-1.1.1.zip",
+      "size": 8902,
       "source": "recipes/inkbead.weather-forecast",
       "tier": "recipe",
       "categories": [
@@ -10205,7 +10307,7 @@
           "label": "Longitude",
           "type": "number",
           "required": true,
-          "help": "The second of the two numbers.",
+          "help": "Only the second of the two numbers. A click in that menu copies both, so delete the first one and the comma.",
           "placeholder": "10.75"
         },
         {
@@ -10552,15 +10654,15 @@
       "files": [
         {
           "path": "CHANGELOG.md",
-          "size": 141
+          "size": 259
         },
         {
           "path": "README.md",
-          "size": 1647
+          "size": 1693
         },
         {
           "path": "inkbead.weather-forecast.recipe.json",
-          "size": 6508
+          "size": 6586
         }
       ],
       "install": "inkbead://install?plugin=inkbead.weather-forecast"
@@ -10569,18 +10671,22 @@
       "id": "inkbead.wikipedia-views",
       "name": "Article views for Wikipedia",
       "author": "Inkbead",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "licence": "MIT",
       "description": "A Wikipedia article: how often it is read in a day, with every day since December 2026.",
-      "readme": "How often one Wikipedia article is read in a day.\n\n## What you see\n\n- **The widget:** the views of the last day that has been counted and, on the larger size, the day before and a chart of every day since 1 December 2026. A press opens Wikimedia's own page with more charts.\n- **An alert** when a day passes a number you choose.\n\nOnly people are counted, not search engines and other known robots. A day is counted some hours after it ends in UTC.\n\n## What to enter\n\n- **Article:** the title as it stands on top of the page, such as `Albert Einstein`. Write a slash in it as `%2F`.\n- **Language:** the letters before `.wikipedia.org`.\n- **Alert when a day passes:** optional.\n\nThere is no key and no account.\n\n## What it contacts\n\n`wikimedia.org`, about every 6 hours. The numbers are free for any use (CC0). While the screen is locked or off it does not ask, so an alert may wait until you are back.\n\nNot made or approved by the Wikimedia Foundation.",
+      "readme": "How often one Wikipedia article is read in a day.\n\n## What you see\n\n- **The widget:** the views of the last day that has been counted and, on the larger size, the day before and a chart of every day since 1 December 2026. A press opens Wikimedia's own page with more charts.\n- **An alert** when a day passes a number you choose.\n\nOnly people are counted, not search engines and other known robots. A day is counted some hours after it ends in UTC.\n\n## What to enter\n\n- **Article:** the title as it stands on top of the page, such as `Albert Einstein`. Write a slash in it as `%2F` and a question mark as `%3F`. \"Nothing found\" can also mean that no views have been counted yet, as for a new article.\n- **Language:** the letters before `.wikipedia.org`.\n- **Alert when a day passes:** optional.\n\nThere is no key and no account.\n\n## What it contacts\n\n`wikimedia.org`, about every 6 hours. The numbers are free for any use (CC0). While the screen is locked or off it does not ask, so an alert may wait until you are back.\n\nNot made or approved by the Wikimedia Foundation.",
       "versions": [
+        {
+          "version": "1.0.2",
+          "changes": "The settings say how to write a question mark in a title, and that a new article can have no views yet."
+        },
         {
           "version": "1.0.1",
           "changes": "The daily views of one Wikipedia article, a chart of every day since December 2026, and an alert when a day passes a number you choose."
         }
       ],
-      "url": "https://inkbead.app/bundles/inkbead.wikipedia-views-1.0.1.zip",
-      "size": 4505,
+      "url": "https://inkbead.app/bundles/inkbead.wikipedia-views-1.0.2.zip",
+      "size": 4856,
       "source": "recipes/inkbead.wikipedia-views",
       "tier": "recipe",
       "categories": [
@@ -10643,7 +10749,7 @@
           "label": "Article",
           "type": "text",
           "required": true,
-          "help": "The title as it stands on top of the page. Write a slash in it as %2F.",
+          "help": "The title as it stands on top of the page. Write a slash in it as %2F and a question mark as %3F. \"Nothing found\" can also mean that no views have been counted yet, as for a new article.",
           "placeholder": "Earth"
         },
         {
@@ -10809,15 +10915,15 @@
       "files": [
         {
           "path": "CHANGELOG.md",
-          "size": 177
+          "size": 292
         },
         {
           "path": "README.md",
-          "size": 983
+          "size": 1101
         },
         {
           "path": "inkbead.wikipedia-views.recipe.json",
-          "size": 2983
+          "size": 3101
         }
       ],
       "install": "inkbead://install?plugin=inkbead.wikipedia-views"

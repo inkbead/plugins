@@ -1,17 +1,17 @@
 {
   "v": 1,
-  "sequence": 1798220817,
-  "generated_at": "2026-12-25T17:46:57Z",
-  "expires_at": "2027-01-08T17:46:57Z",
+  "sequence": 1798222792,
+  "generated_at": "2026-12-25T18:19:52Z",
+  "expires_at": "2027-01-08T18:19:52Z",
   "plugins": [
     {
       "id": "inkbead.anthropic-usage",
       "tier": "js",
-      "version": "1.0.1",
-      "url": "https://inkbead.app/bundles/inkbead.anthropic-usage-1.0.1.zip",
-      "sha256": "5498390350d3e9839a072365ebbbdb02cc3e45ee31f10b973f085de1d8903635",
-      "size": 6437,
-      "changes": "Shows today's spend and tokens and the last 7 days on a widget, and how far behind the figures are.",
+      "version": "1.0.2",
+      "url": "https://inkbead.app/bundles/inkbead.anthropic-usage-1.0.2.zip",
+      "sha256": "e8c1a5df8c1591e96d67ff5ae260271f36a95d0494bf89ebb4be8bebdf5a1e78",
+      "size": 6599,
+      "changes": "The settings say what an account of one person has to do first.",
       "permissions": {
         "hosts": [
           "api.anthropic.com"
@@ -36,11 +36,11 @@
     {
       "id": "inkbead.github-actions",
       "tier": "js",
-      "version": "1.0.1",
-      "url": "https://inkbead.app/bundles/inkbead.github-actions-1.0.1.zip",
-      "sha256": "51621dc57cd0ba11a2e2f638abd8d12eb64a0592780c318094a57b6f06371a74",
-      "size": 6897,
-      "changes": "Shows running workflows as cards and the newest run of up to six repositories on a widget.",
+      "version": "1.0.2",
+      "url": "https://inkbead.app/bundles/inkbead.github-actions-1.0.2.zip",
+      "sha256": "99027127aa1e1847425ade7417bcc9bad8e56dba2d8576cfcf17962ded753e87",
+      "size": 7148,
+      "changes": "Takes names with an underscore, as company accounts have them, and the settings say what \"Not found\" means.",
       "permissions": {
         "hosts": [
           "api.github.com"
@@ -65,11 +65,11 @@
     {
       "id": "inkbead.home-assistant",
       "tier": "js",
-      "version": "1.0.1",
-      "url": "https://inkbead.app/bundles/inkbead.home-assistant-1.0.1.zip",
-      "sha256": "7983131eee0394d58676285da7f364ae8ae8fde6f4e93b1d82b9da4d6d510112",
-      "size": 6269,
-      "changes": "One entity as a widget, with a switch and a card for a state you choose.",
+      "version": "1.0.2",
+      "url": "https://inkbead.app/bundles/inkbead.home-assistant-1.0.2.zip",
+      "sha256": "9b6899fab957e36357db069d8375af2d30d556905c17cc0e5525c3dbcca2c371",
+      "size": 6643,
+      "changes": "The settings say which word to enter for a door or a motion sensor.",
       "permissions": {
         "hosts": [
           "{settings.host}"
@@ -121,11 +121,11 @@
     {
       "id": "inkbead.roblox-events",
       "tier": "js",
-      "version": "1.0.1",
-      "url": "https://inkbead.app/bundles/inkbead.roblox-events-1.0.1.zip",
-      "sha256": "c94af980a08fb100145a2bf6d91667b02cc1eec58060940dd7f93268f5270fd7",
-      "size": 8242,
-      "changes": "Joins and purchases of the day, and a card for purchases. Includes the module for your game.",
+      "version": "1.0.2",
+      "url": "https://inkbead.app/bundles/inkbead.roblox-events-1.0.2.zip",
+      "sha256": "7ac49c294d7f1b7ca19ea4626cd302f3f72213d9188cd25e5f43996bfde1caa6",
+      "size": 8531,
+      "changes": "The settings lead to the steps and to the module that your game needs.",
       "permissions": {
         "hosts": [],
         "openHosts": [],
@@ -144,11 +144,11 @@
     {
       "id": "inkbead.steam-games",
       "tier": "js",
-      "version": "1.0.1",
-      "url": "https://inkbead.app/bundles/inkbead.steam-games-1.0.1.zip",
-      "sha256": "9a934f2ab0b97d43f35f64d323932a6d3f746f0142faa0a3b2d0d397338c98d5",
-      "size": 4305,
-      "changes": "Player counts of up to six games on one widget, the busiest first.",
+      "version": "1.0.2",
+      "url": "https://inkbead.app/bundles/inkbead.steam-games-1.0.2.zip",
+      "sha256": "8fa48e9ceb6c2860836b1d00f59752f6898de9fc1560da16f2a63545a418d146",
+      "size": 4558,
+      "changes": "Takes game names of any length, and says what \"Not found\" means.",
       "permissions": {
         "hosts": [
           "api.steampowered.com"
@@ -171,11 +171,11 @@
     {
       "id": "inkbead.stripe-sales",
       "tier": "js",
-      "version": "1.0.1",
-      "url": "https://inkbead.app/bundles/inkbead.stripe-sales-1.0.1.zip",
-      "sha256": "aa9a5cb42bbdf921ed6b83b2d3d20ae3914aa6cb488869d1b4a3772a2041dda9",
-      "size": 6478,
-      "changes": "A card for each successful payment and a total for the day.",
+      "version": "1.0.2",
+      "url": "https://inkbead.app/bundles/inkbead.stripe-sales-1.0.2.zip",
+      "sha256": "e2e8f333fff7960e49721b5eeb341a03a4b1cfc474525e051c24d2fa53d6b569",
+      "size": 6677,
+      "changes": "The widget names the day that its total is for, so it stays right after midnight.",
       "permissions": {
         "hosts": [
           "api.stripe.com"
@@ -288,11 +288,11 @@
     {
       "id": "inkbead.air-sensor",
       "tier": "recipe",
-      "version": "1.0.1",
-      "url": "https://inkbead.app/bundles/inkbead.air-sensor-1.0.1.zip",
-      "sha256": "febfcc7e3c8e78f9352e80dd55d114ebfb3e47b9bb3cfe514bd8fc9a6b87407e",
-      "size": 4554,
-      "changes": "Fine dust from one Sensor.Community sensor, with a day's chart and an alert at a level you choose.",
+      "version": "1.0.2",
+      "url": "https://inkbead.app/bundles/inkbead.air-sensor-1.0.2.zip",
+      "sha256": "4cfd9afd0fc87a2134d0c7f77c7604dcb1d894d3929cfde6e926346bb2e319c1",
+      "size": 4730,
+      "changes": "The settings say what to do when a sensor has sent no dust values.",
       "permissions": {
         "hosts": [
           "data.sensor.community"
@@ -315,11 +315,11 @@
     {
       "id": "inkbead.any-webhook",
       "tier": "recipe",
-      "version": "1.0.0",
-      "url": "https://inkbead.app/bundles/inkbead.any-webhook-1.0.0.zip",
-      "sha256": "7b1f1b5d2692fbcbe91cac1024636c68dbe36b99fd7aa5698abac4da0af99b1b",
-      "size": 3474,
-      "changes": "A card for every webhook that a service sends as JSON.",
+      "version": "1.0.1",
+      "url": "https://inkbead.app/bundles/inkbead.any-webhook-1.0.1.zip",
+      "sha256": "003de5306b12b5f3a5db97c987c53fae3c297baedac4d84c0b82bb70c39a099c",
+      "size": 3689,
+      "changes": "The settings show how to write a place in the JSON, starting with $.",
       "permissions": {
         "hosts": [],
         "openHosts": [],
@@ -338,11 +338,11 @@
     {
       "id": "inkbead.bluesky-followers",
       "tier": "recipe",
-      "version": "1.0.1",
-      "url": "https://inkbead.app/bundles/inkbead.bluesky-followers-1.0.1.zip",
-      "sha256": "25c2f76b3ba9e7696b9632e775102165d19b5f12d6f6e278072013a72ad1f0da",
-      "size": 4168,
-      "changes": "Followers and posts of one Bluesky account, with a week's chart and a card at a number you choose.",
+      "version": "1.0.2",
+      "url": "https://inkbead.app/bundles/inkbead.bluesky-followers-1.0.2.zip",
+      "sha256": "8a2590547474fd810fc1816146ae06efc5367686b5c60fdc54c5d9ebe0724039",
+      "size": 4285,
+      "changes": "The settings say what to do when a pasted handle is refused.",
       "permissions": {
         "hosts": [
           "public.api.bsky.app"
@@ -390,11 +390,11 @@
     {
       "id": "inkbead.chess-com",
       "tier": "recipe",
-      "version": "1.0.1",
-      "url": "https://inkbead.app/bundles/inkbead.chess-com-1.0.1.zip",
-      "sha256": "abdd42006761ec6d29054388742820c5131463e625bfe1aa5cb03dedd1877bd2",
-      "size": 5213,
-      "changes": "The ratings of one Chess.com player on a widget, and a card when the one you follow reaches your goal.",
+      "version": "1.0.2",
+      "url": "https://inkbead.app/bundles/inkbead.chess-com-1.0.2.zip",
+      "sha256": "15618a621392f90b740d7afa17e151f236c502dbb446912d0c728ac36547323f",
+      "size": 5493,
+      "changes": "The settings say what it means when the rating to follow is not found.",
       "permissions": {
         "hosts": [
           "api.chess.com"
@@ -494,11 +494,11 @@
     {
       "id": "inkbead.github-releases",
       "tier": "recipe",
-      "version": "1.0.1",
-      "url": "https://inkbead.app/bundles/inkbead.github-releases-1.0.1.zip",
-      "sha256": "db67b95e92ac0f6ee986ea6d864234fcb069cce7b8b3bb958cdac973a32d6a96",
-      "size": 3665,
-      "changes": "The newest release of one public repository on a widget, and a card with a link when the next one is out.",
+      "version": "1.0.2",
+      "url": "https://inkbead.app/bundles/inkbead.github-releases-1.0.2.zip",
+      "sha256": "c9433faf29df696581a281a2ec6ada1a22f8bfdb526b6503da89068b5dadb913",
+      "size": 4132,
+      "changes": "The settings say that the repository needs a release before there is something to show. Until now a right name without one looked like a wrong one.",
       "permissions": {
         "hosts": [
           "api.github.com"
@@ -521,11 +521,11 @@
     {
       "id": "inkbead.github-stars",
       "tier": "recipe",
-      "version": "1.0.1",
-      "url": "https://inkbead.app/bundles/inkbead.github-stars-1.0.1.zip",
-      "sha256": "76a23134b06aa3e9cb7752ed944ed1dcb5aa409f34d99bf470436583d266180c",
-      "size": 5356,
-      "changes": "Stars, open issues and forks of one public repository, with a week's chart, an optional alert for new stars and a card at a number you choose.",
+      "version": "1.0.2",
+      "url": "https://inkbead.app/bundles/inkbead.github-stars-1.0.2.zip",
+      "sha256": "69e2e63288a6ea7651230e894dc4be4711ce369b48da8e994b8f119442363711",
+      "size": 5492,
+      "changes": "The settings say that only public repositories work.",
       "permissions": {
         "hosts": [
           "api.github.com"
@@ -627,11 +627,11 @@
     {
       "id": "inkbead.mastodon-followers",
       "tier": "recipe",
-      "version": "1.0.1",
-      "url": "https://inkbead.app/bundles/inkbead.mastodon-followers-1.0.1.zip",
-      "sha256": "4127990d46f8e3a2a28620d44e2dbc2ed139ccaa17f0f1b0666672be3bf9785c",
-      "size": 4645,
-      "changes": "Followers and posts of one Mastodon account on any server, with a week's chart and a card at a number you choose.",
+      "version": "1.0.2",
+      "url": "https://inkbead.app/bundles/inkbead.mastodon-followers-1.0.2.zip",
+      "sha256": "5a0192b61d059441d8bf09f03c1fe602436ae623cec4e04633db156c5e434f37",
+      "size": 4861,
+      "changes": "The settings say where to find the server when it has another address than the account's name.",
       "permissions": {
         "hosts": [
           "{settings.host}"
@@ -652,11 +652,11 @@
     {
       "id": "inkbead.minecraft-server",
       "tier": "recipe",
-      "version": "1.0.1",
-      "url": "https://inkbead.app/bundles/inkbead.minecraft-server-1.0.1.zip",
-      "sha256": "00a9f0c2fd92ef4714291aadf2407b8b15fd3c1a468a60fc9eda8db3618d40dd",
-      "size": 6119,
-      "changes": "Players on one Java or Bedrock server, an optional card in the notch, and alerts when somebody comes online or the server goes down.",
+      "version": "1.0.2",
+      "url": "https://inkbead.app/bundles/inkbead.minecraft-server-1.0.2.zip",
+      "sha256": "d8fc9303018fe6db34b51d6a6a64e12a98083dd6e36e758eab3a7ce109e50eba",
+      "size": 6375,
+      "changes": "The settings say that the wrong edition can show a server as offline.",
       "permissions": {
         "hosts": [
           "api.mcsrvstat.us"
@@ -677,11 +677,11 @@
     {
       "id": "inkbead.npm-downloads",
       "tier": "recipe",
-      "version": "1.0.1",
-      "url": "https://inkbead.app/bundles/inkbead.npm-downloads-1.0.1.zip",
-      "sha256": "f9d271f9eb978cc405c49f09210c2fb4a62da21c6906a57644e7a92e548c8592",
-      "size": 4263,
-      "changes": "The downloads of one npm package in the last seven days, with a month's chart and a card at a number you choose.",
+      "version": "1.0.2",
+      "url": "https://inkbead.app/bundles/inkbead.npm-downloads-1.0.2.zip",
+      "sha256": "d161f5e4f628a958c550e8b516ea515a91e6962317af6285026e47efb8addc38",
+      "size": 4453,
+      "changes": "The settings say that a new package has no number yet.",
       "permissions": {
         "hosts": [
           "api.npmjs.org"
@@ -704,11 +704,11 @@
     {
       "id": "inkbead.pypi-downloads",
       "tier": "recipe",
-      "version": "1.0.1",
-      "url": "https://inkbead.app/bundles/inkbead.pypi-downloads-1.0.1.zip",
-      "sha256": "21db405c300b39bf793847f189ec2a34c1e9597b8479bbc4433a1835c4281a5b",
-      "size": 4429,
-      "changes": "The downloads of one Python package in the last day, week and month, and a card at a number you choose.",
+      "version": "1.0.2",
+      "url": "https://inkbead.app/bundles/inkbead.pypi-downloads-1.0.2.zip",
+      "sha256": "d50628772ce50afb7c759bc6a7a87a0d78a6e1ebda3fa9057d3561387bcd8934",
+      "size": 4720,
+      "changes": "The settings say how to write a name with a dot or an underscore, and that a new package has no number yet.",
       "permissions": {
         "hosts": [
           "pypistats.org"
@@ -758,11 +758,11 @@
     {
       "id": "inkbead.roblox-favourites",
       "tier": "recipe",
-      "version": "1.0.2",
-      "url": "https://inkbead.app/bundles/inkbead.roblox-favourites-1.0.2.zip",
-      "sha256": "59b2ce58eb66c17d535e50e0838afed62b43259078187164e740d2c2fb8dab76",
-      "size": 4173,
-      "changes": "The favourites count of one Roblox experience, with a day's chart and an optional milestone.",
+      "version": "1.0.3",
+      "url": "https://inkbead.app/bundles/inkbead.roblox-favourites-1.0.3.zip",
+      "sha256": "c54664ae52d0ba6a3c37e26ea74a35a90c4af422f23f309376c0fa4877fbbd63",
+      "size": 4283,
+      "changes": "The settings say where the Creator Hub has Copy Universe ID.",
       "permissions": {
         "hosts": [
           "games.roblox.com"
@@ -783,11 +783,11 @@
     {
       "id": "inkbead.roblox-players",
       "tier": "recipe",
-      "version": "1.0.1",
-      "url": "https://inkbead.app/bundles/inkbead.roblox-players-1.0.1.zip",
-      "sha256": "292ed8bcd96a00f7ead215553b3fa3026496b8a31468ec7fc3b7d712944b6c1e",
-      "size": 4777,
-      "changes": "Live players and visits for one Roblox experience, with an optional alert.",
+      "version": "1.0.2",
+      "url": "https://inkbead.app/bundles/inkbead.roblox-players-1.0.2.zip",
+      "sha256": "919fd8c82cfa6f54f1b5cd7dccc123e6d663cf1ac38f42cdbba10149011f97ce",
+      "size": 4887,
+      "changes": "The settings say where the Creator Hub has Copy Universe ID.",
       "permissions": {
         "hosts": [
           "games.roblox.com"
@@ -810,11 +810,11 @@
     {
       "id": "inkbead.rocket-launch",
       "tier": "recipe",
-      "version": "1.0.1",
-      "url": "https://inkbead.app/bundles/inkbead.rocket-launch-1.0.1.zip",
-      "sha256": "fad1192dec1e8ec08c8d77838fef1542ad4d6d431fdc23af3412e081ae805223",
-      "size": 4331,
-      "changes": "The next rocket launch on a widget, an optional card in the notch, and an alert when the time changes.",
+      "version": "1.0.2",
+      "url": "https://inkbead.app/bundles/inkbead.rocket-launch-1.0.2.zip",
+      "sha256": "ddf2e2aa23b6061faba5f47e557e3c0136d5dbec7ac66a1ce989dceee270bbc6",
+      "size": 4562,
+      "changes": "The settings say that a company without a planned launch is not found either.",
       "permissions": {
         "hosts": [
           "ll.thespacedevs.com"
@@ -885,11 +885,11 @@
     {
       "id": "inkbead.steam-players",
       "tier": "recipe",
-      "version": "1.0.2",
-      "url": "https://inkbead.app/bundles/inkbead.steam-players-1.0.2.zip",
-      "sha256": "2c1d099bdab2c573aa3c45a5b055fe32ee20f8520cdf3c072193d2c2ca9da9ca",
-      "size": 3862,
-      "changes": "Current players of one game on Steam, with a day's chart and an optional alert.",
+      "version": "1.0.3",
+      "url": "https://inkbead.app/bundles/inkbead.steam-players-1.0.3.zip",
+      "sha256": "febb19df6409554e7d835e6fa60e5d2eb6622a134e59fa47b5404b57451efb08",
+      "size": 4060,
+      "changes": "The settings say what it means when nothing is found.",
       "permissions": {
         "hosts": [
           "api.steampowered.com"
@@ -912,11 +912,11 @@
     {
       "id": "inkbead.stock-price",
       "tier": "recipe",
-      "version": "1.0.1",
-      "url": "https://inkbead.app/bundles/inkbead.stock-price-1.0.1.zip",
-      "sha256": "c7f7c0480e775b95fa478743b050663d63abf05f923d35cd930a17edf686059c",
-      "size": 6411,
-      "changes": "The price of one share with its change today, and optional alerts above or below a price.",
+      "version": "1.0.2",
+      "url": "https://inkbead.app/bundles/inkbead.stock-price-1.0.2.zip",
+      "sha256": "46bbe2cb57d1505f67e55d671b794ce1fe8d905cfa9febc1bcf0c1ea2f32ce3f",
+      "size": 6519,
+      "changes": "The settings say which shares a free key knows.",
       "permissions": {
         "hosts": [
           "finnhub.io"
@@ -939,11 +939,11 @@
     {
       "id": "inkbead.uptime",
       "tier": "recipe",
-      "version": "1.0.0",
-      "url": "https://inkbead.app/bundles/inkbead.uptime-1.0.0.zip",
-      "sha256": "638fb1c2cd30367be99136a7ed0a5f60cab70ae14693a895e47a39ac313cf12f",
-      "size": 4072,
-      "changes": "Checks one address each minute and alerts after two failed checks in a row.",
+      "version": "1.0.1",
+      "url": "https://inkbead.app/bundles/inkbead.uptime-1.0.1.zip",
+      "sha256": "1546657405a961d88f5259ceab57c7e8ddc6bc1991825c25539311b00a6916ad",
+      "size": 4222,
+      "changes": "The settings say to write the path without the slash in front.",
       "permissions": {
         "hosts": [
           "{settings.host}"
@@ -964,11 +964,11 @@
     {
       "id": "inkbead.weather-forecast",
       "tier": "recipe",
-      "version": "1.1.0",
-      "url": "https://inkbead.app/bundles/inkbead.weather-forecast-1.1.0.zip",
-      "sha256": "43bc8309f8e7612a975e46b4129cd78e855b8927f383f1cfa83dfd6964c870cf",
-      "size": 8660,
-      "changes": "Temperature, rain and wind now and over the next two days, and an optional card and alert before rain or snow.",
+      "version": "1.1.1",
+      "url": "https://inkbead.app/bundles/inkbead.weather-forecast-1.1.1.zip",
+      "sha256": "ecf5b8a0233b9629fa5f50079cf08ae1492e92f14bb3c144847024ae69c37a2b",
+      "size": 8902,
+      "changes": "The settings say that a click in Google Maps copies both numbers, and which one to keep for the longitude.",
       "permissions": {
         "hosts": [
           "api.met.no"
@@ -991,11 +991,11 @@
     {
       "id": "inkbead.wikipedia-views",
       "tier": "recipe",
-      "version": "1.0.1",
-      "url": "https://inkbead.app/bundles/inkbead.wikipedia-views-1.0.1.zip",
-      "sha256": "548faffd0a3e33758eb815cfab8ba594a0f029f579ba8c8090a847265e3f1df1",
-      "size": 4505,
-      "changes": "The daily views of one Wikipedia article, a chart of every day since December 2026, and an alert when a day passes a number you choose.",
+      "version": "1.0.2",
+      "url": "https://inkbead.app/bundles/inkbead.wikipedia-views-1.0.2.zip",
+      "sha256": "5a88f0f313c03ceb002a332a2783f815007dcd7e036aa0a4b367f72cdb1c57ae",
+      "size": 4856,
+      "changes": "The settings say how to write a question mark in a title, and that a new article can have no views yet.",
       "permissions": {
         "hosts": [
           "wikimedia.org"
