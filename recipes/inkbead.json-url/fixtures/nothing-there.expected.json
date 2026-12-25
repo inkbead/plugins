@@ -1,0 +1,13 @@
+{
+  "steps" : [
+    {
+      "problem" : "Nothing found. Check: Path to the value",
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.example.com/"
+      }
+    }
+  ]
+}

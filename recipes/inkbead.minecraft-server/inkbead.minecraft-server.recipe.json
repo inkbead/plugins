@@ -1,0 +1,187 @@
+{
+  "inkbead": "recipe",
+  "v": 1,
+  "id": "inkbead.minecraft-server",
+  "name": "Players on a server",
+  "version": "1.0.2",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Games",
+  "description": "Your Minecraft server: how many people play now, and an alert when somebody comes online or the server goes down.",
+  "icon": "cube.fill",
+  "settings": [
+    {
+      "key": "address",
+      "label": "Server address",
+      "type": "text",
+      "required": true,
+      "placeholder": "play.example.com",
+      "pattern": "^[A-Za-z0-9._-]+(:[0-9]{1,5})?$",
+      "help": "As you type it in the game, with its port if it has one. The server must be reachable from the internet."
+    },
+    {
+      "key": "edition",
+      "label": "Edition",
+      "type": "select",
+      "default": "3",
+      "options": [
+        {
+          "value": "3",
+          "label": "Java"
+        },
+        {
+          "value": "bedrock/3",
+          "label": "Bedrock"
+        }
+      ],
+      "help": "The one your server is for. With the wrong one, a server that is online can show as Offline."
+    },
+    {
+      "key": "showInNotch",
+      "label": "Keep the count in the notch",
+      "type": "toggle",
+      "default": false
+    },
+    {
+      "key": "alertJoin",
+      "label": "Alert when somebody comes online",
+      "type": "toggle",
+      "default": false,
+      "help": "When the first player joins an empty server."
+    },
+    {
+      "key": "alertDown",
+      "label": "Alert when the server goes down",
+      "type": "toggle",
+      "default": false,
+      "help": "After two failed checks in a row."
+    }
+  ],
+  "source": {
+    "type": "poll",
+    "url": "https://api.mcsrvstat.us/{{settings.edition}}/{{settings.address}}",
+    "interval": 300,
+    "minInterval": 300
+  },
+  "extract": {
+    "online": {
+      "path": "$.online",
+      "as": "bool"
+    },
+    "players": {
+      "path": "$.players.online",
+      "as": "number",
+      "default": 0
+    },
+    "places": {
+      "path": "$.players.max",
+      "as": "number",
+      "default": 0
+    }
+  },
+  "widget": {
+    "id": "players",
+    "title": "{{settings.address}}",
+    "size": "2x1",
+    "sizes": [
+      "1x1",
+      "2x1",
+      "2x2"
+    ],
+    "tint": "green",
+    "layout": {
+      "1x1": [
+        {
+          "type": "stat",
+          "label": "Players",
+          "value": "{{players | compact}}"
+        }
+      ],
+      "2x1": [
+        {
+          "type": "stat",
+          "label": "{{settings.address}}",
+          "value": "{{players | compact}}"
+        },
+        {
+          "type": "text",
+          "text": "of {{places | compact}} players",
+          "lines": 1
+        }
+      ],
+      "2x2": [
+        {
+          "type": "stat",
+          "label": "{{settings.address}}",
+          "value": "{{players | compact}}"
+        },
+        {
+          "type": "text",
+          "text": "of {{places | compact}} players",
+          "lines": 1
+        },
+        {
+          "type": "chart",
+          "data": {
+            "from": "players",
+            "window": 86400
+          }
+        }
+      ]
+    }
+  },
+  "activity": {
+    "when": "settings.showInNotch",
+    "id": "players",
+    "template": "counter",
+    "title": "{{settings.address}}",
+    "value": "{{players | compact}}",
+    "subtitle": "of {{places | number}} players",
+    "status": "Online",
+    "icon": "cube.fill",
+    "tint": "green",
+    "history": {
+      "from": "players",
+      "window": 86400
+    },
+    "state": "running"
+  },
+  "rules": [
+    {
+      "when": "not online",
+      "set": {
+        "tint": "red",
+        "layout": [
+          {
+            "type": "stat",
+            "label": "{{settings.address}}",
+            "value": "Offline"
+          },
+          {
+            "type": "text",
+            "text": "It does not answer"
+          }
+        ],
+        "value": "Offline",
+        "status": "Offline",
+        "subtitle": "It does not answer"
+      }
+    },
+    {
+      "when": "settings.alertJoin and players > 0 and prev.players == 0",
+      "alert": {
+        "title": "Somebody is on {{settings.address}}",
+        "body": "Players: {{players | number}}"
+      },
+      "cooldown": 900
+    },
+    {
+      "when": "settings.alertDown and not online and prev.online == false",
+      "alert": {
+        "title": "{{settings.address}} is down",
+        "priority": "high"
+      },
+      "cooldown": 3600
+    }
+  ]
+}

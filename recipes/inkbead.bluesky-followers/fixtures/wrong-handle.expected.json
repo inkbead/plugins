@@ -1,0 +1,13 @@
+{
+  "steps" : [
+    {
+      "problem" : "Profile not found",
+      "request" : {
+        "query" : {
+          "actor" : "nobody.example.com"
+        },
+        "url" : "https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile"
+      }
+    }
+  ]
+}

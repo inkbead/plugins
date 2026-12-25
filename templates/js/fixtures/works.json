@@ -1,0 +1,136 @@
+{
+  "now": "2026-12-23T12:00:00Z",
+  "steps": [
+    {
+      "responses": [
+        {
+          "url": "https://hacker-news.firebaseio.com/v0/topstories.json",
+          "body": [
+            99999999,
+            121003,
+            126809,
+            192327
+          ]
+        },
+        {
+          "url": "https://hacker-news.firebaseio.com/v0/item/99999999.json",
+          "body": {
+            "id": 99999999,
+            "score": 104,
+            "title": "I built a clock that shows the tide",
+            "type": "story"
+          }
+        },
+        {
+          "url": "https://hacker-news.firebaseio.com/v0/item/121003.json",
+          "body": {
+            "id": 121003,
+            "score": 25,
+            "title": "Ask HN: Which paper do you draw on?",
+            "type": "story"
+          }
+        },
+        {
+          "url": "https://hacker-news.firebaseio.com/v0/item/126809.json",
+          "body": {
+            "id": 126809,
+            "score": 47,
+            "title": "Poll: Do you name your plants?",
+            "type": "poll"
+          }
+        }
+      ]
+    },
+    {
+      "after": 60,
+      "entry": "onAction",
+      "argument": {
+        "activity": "top",
+        "action": "hide"
+      },
+      "responses": []
+    },
+    {
+      "after": 240,
+      "responses": [
+        {
+          "url": "https://hacker-news.firebaseio.com/v0/topstories.json",
+          "body": [
+            99999999,
+            121003,
+            126809,
+            192327
+          ]
+        },
+        {
+          "url": "https://hacker-news.firebaseio.com/v0/item/99999999.json",
+          "body": {
+            "id": 99999999,
+            "score": 104,
+            "title": "I built a clock that shows the tide",
+            "type": "story"
+          }
+        },
+        {
+          "url": "https://hacker-news.firebaseio.com/v0/item/121003.json",
+          "body": {
+            "id": 121003,
+            "score": 25,
+            "title": "Ask HN: Which paper do you draw on?",
+            "type": "story"
+          }
+        },
+        {
+          "url": "https://hacker-news.firebaseio.com/v0/item/126809.json",
+          "body": {
+            "id": 126809,
+            "score": 47,
+            "title": "Poll: Do you name your plants?",
+            "type": "poll"
+          }
+        }
+      ]
+    },
+    {
+      "after": 300,
+      "responses": [
+        {
+          "url": "https://hacker-news.firebaseio.com/v0/topstories.json",
+          "body": [
+            126809,
+            99999999,
+            121003,
+            192327
+          ]
+        },
+        {
+          "url": "https://hacker-news.firebaseio.com/v0/item/126809.json",
+          "body": {
+            "id": 126809,
+            "score": 47,
+            "title": "Poll: Do you name your plants?",
+            "type": "poll"
+          }
+        },
+        {
+          "url": "https://hacker-news.firebaseio.com/v0/item/99999999.json",
+          "body": {
+            "id": 99999999,
+            "score": 104,
+            "title": "I built a clock that shows the tide",
+            "type": "story"
+          }
+        },
+        {
+          "url": "https://hacker-news.firebaseio.com/v0/item/121003.json",
+          "body": {
+            "id": 121003,
+            "score": 25,
+            "title": "Ask HN: Which paper do you draw on?",
+            "type": "story"
+          }
+        }
+      ]
+    }
+  ]
+}

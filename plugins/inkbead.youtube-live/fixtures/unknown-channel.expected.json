@@ -1,0 +1,38 @@
+{
+  "steps" : [
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "threw: YouTube knows no such channel. Use the @name from the channel's page.",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "body" : "{\"live\":\"@example\"}",
+          "headers" : {
+            "Content-Type" : "application/json"
+          },
+          "method" : "POST",
+          "url" : "https://api.inkbead.app/youtube"
+        }
+      ],
+      "storage" : {
+
+      },
+      "widgets" : [
+
+      ]
+    }
+  ]
+}

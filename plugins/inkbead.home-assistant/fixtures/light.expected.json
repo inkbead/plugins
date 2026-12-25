@@ -1,0 +1,197 @@
+{
+  "steps" : [
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "headers" : {
+            "Authorization" : "Bearer {{secrets.token}}"
+          },
+          "method" : "GET",
+          "url" : "http://homeassistant.local:8123/api/states/light.kitchen"
+        }
+      ],
+      "storage" : {
+
+      },
+      "widgets" : [
+        {
+          "id" : "entity",
+          "layout" : [
+            {
+              "label" : "Kitchen light",
+              "type" : "stat",
+              "value" : "Off"
+            },
+            {
+              "items" : [
+                {
+                  "id" : "toggle",
+                  "label" : "Switch on"
+                }
+              ],
+              "type" : "buttons"
+            }
+          ],
+          "tint" : "grey",
+          "title" : "Kitchen light"
+        }
+      ]
+    },
+    {
+      "activities" : [
+        {
+          "actions" : [
+            {
+              "id" : "toggle",
+              "label" : "Switch off"
+            }
+          ],
+          "icon" : "house",
+          "id" : "entity",
+          "state" : "running",
+          "status" : "On",
+          "template" : "status",
+          "title" : "Kitchen light",
+          "ttl" : 90
+        }
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "body" : "{\"entity_id\":\"light.kitchen\"}",
+          "headers" : {
+            "Authorization" : "Bearer {{secrets.token}}",
+            "Content-Type" : "application/json"
+          },
+          "method" : "POST",
+          "url" : "http://homeassistant.local:8123/api/services/homeassistant/toggle"
+        },
+        {
+          "headers" : {
+            "Authorization" : "Bearer {{secrets.token}}"
+          },
+          "method" : "GET",
+          "url" : "http://homeassistant.local:8123/api/states/light.kitchen"
+        }
+      ],
+      "storage" : {
+
+      },
+      "widgets" : [
+        {
+          "id" : "entity",
+          "layout" : [
+            {
+              "label" : "Kitchen light",
+              "type" : "stat",
+              "value" : "On"
+            },
+            {
+              "items" : [
+                {
+                  "id" : "toggle",
+                  "label" : "Switch off"
+                }
+              ],
+              "type" : "buttons"
+            }
+          ],
+          "tint" : "yellow",
+          "title" : "Kitchen light"
+        }
+      ]
+    },
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+        {
+          "id" : "entity"
+        }
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "body" : "{\"entity_id\":\"light.kitchen\"}",
+          "headers" : {
+            "Authorization" : "Bearer {{secrets.token}}",
+            "Content-Type" : "application/json"
+          },
+          "method" : "POST",
+          "url" : "http://homeassistant.local:8123/api/services/homeassistant/toggle"
+        },
+        {
+          "headers" : {
+            "Authorization" : "Bearer {{secrets.token}}"
+          },
+          "method" : "GET",
+          "url" : "http://homeassistant.local:8123/api/states/light.kitchen"
+        }
+      ],
+      "storage" : {
+
+      },
+      "widgets" : [
+        {
+          "id" : "entity",
+          "layout" : [
+            {
+              "label" : "Kitchen light",
+              "type" : "stat",
+              "value" : "Off"
+            },
+            {
+              "items" : [
+                {
+                  "id" : "toggle",
+                  "label" : "Switch on"
+                }
+              ],
+              "type" : "buttons"
+            }
+          ],
+          "tint" : "grey",
+          "title" : "Kitchen light"
+        }
+      ]
+    }
+  ]
+}

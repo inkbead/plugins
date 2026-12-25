@@ -1,0 +1,82 @@
+{
+  "title": "nothing was used",
+  "unverified": "Written by hand. No real answer of this service has been recorded.",
+  "now": "2026-12-23T12:30:00Z",
+  "secrets": {
+    "adminKey": "example-key"
+  },
+  "steps": [
+    {
+      "responses": [
+        {
+          "url": "https://api.openai.com/v1/organization/costs?start_time=1797465600&bucket_width=1d&limit=7",
+          "body": {
+            "object": "page",
+            "data": [
+              {
+                "object": "bucket",
+                "start_time": 1797465600,
+                "end_time": 1797552000,
+                "results": []
+              },
+              {
+                "object": "bucket",
+                "start_time": 1797552000,
+                "end_time": 1797638400,
+                "results": []
+              },
+              {
+                "object": "bucket",
+                "start_time": 1797638400,
+                "end_time": 1797724800,
+                "results": []
+              },
+              {
+                "object": "bucket",
+                "start_time": 1797724800,
+                "end_time": 1797811200,
+                "results": []
+              },
+              {
+                "object": "bucket",
+                "start_time": 1797811200,
+                "end_time": 1797897600,
+                "results": []
+              },
+              {
+                "object": "bucket",
+                "start_time": 1797897600,
+                "end_time": 1797984000,
+                "results": []
+              },
+              {
+                "object": "bucket",
+                "start_time": 1797984000,
+                "end_time": 1798070400,
+                "results": []
+              }
+            ],
+            "has_more": false,
+            "next_page": null
+          }
+        },
+        {
+          "url": "https://api.openai.com/v1/organization/usage/completions?start_time=1797984000&bucket_width=1d&limit=1",
+          "body": {
+            "object": "page",
+            "data": [
+              {
+                "object": "bucket",
+                "start_time": 1797984000,
+                "end_time": 1798029000,
+                "results": []
+              }
+            ],
+            "has_more": false,
+            "next_page": null
+          }
+        }
+      ]
+    }
+  ]
+}

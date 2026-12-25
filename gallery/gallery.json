@@ -1,0 +1,18 @@
+{
+  "rootKeys": [
+    "ncXHlMpBm34xb8m/lxxPTCwS9Xe1cW5YsZnEhKZ8RB8=",
+    "EECqKohyJmSai+dGs7E74q/DIFSPV1hq+VTMoXmk/Wk="
+  ],
+  "app": { "url": "https://inkbead.app/downloads/Inkbead-1.0.0-2.dmg", "team": "M72PK49YJP" },
+  "categories": {
+    "Deliveries": "Deliveries",
+    "Developer": "Developer tools",
+    "Creators": "Creators",
+    "Games": "Games",
+    "Sports": "Sports",
+    "Finance": "Money",
+    "Business": "Money",
+    "Home": "Smart home",
+    "AI": "AI agents"
+  }
+}

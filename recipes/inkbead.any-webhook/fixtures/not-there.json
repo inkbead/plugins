@@ -1,0 +1,6 @@
+{
+  "title": "the title is missing",
+  "now": "2026-12-23T12:00:00Z",
+  "settings": { "titleAt": "$.event.name" },
+  "steps": [{ "body": { "event": {} } }, { "after": 5, "body": "name=Order+paid" }]
+}

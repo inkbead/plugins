@@ -1,0 +1,76 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "price",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "TINY",
+                "type" : "stat",
+                "value" : "0,0000123"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "TINY",
+                "type" : "stat",
+                "value" : "0,00001234 $"
+              },
+              {
+                "text" : "–% in 24 h",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "TINY",
+                "type" : "stat",
+                "value" : "0,00001234 $"
+              },
+              {
+                "text" : "–% in 24 h",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  1.234e-05
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "green",
+          "title" : "Tiny Coin",
+          "url" : "https://www.coinlore.com/coin/tiny-coin"
+        }
+      },
+      "request" : {
+        "query" : {
+          "currency" : "usd",
+          "id" : "999999"
+        },
+        "url" : "https://api.coinlore.net/api/v2/ticker/"
+      }
+    }
+  ]
+}

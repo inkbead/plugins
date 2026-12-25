@@ -1,0 +1,17 @@
+{
+  "id": "inkbead.openai-usage",
+  "name": "API spend",
+  "version": "1.0.1",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Developer",
+  "description": "The OpenAI API: what your team spent today and in the last 7 days, and today's tokens.",
+  "icon": "chart.bar.fill",
+  "refresh": 300,
+  "minInterval": 60,
+  "network": { "allowedHosts": ["api.openai.com"], "openHosts": ["platform.openai.com"], "reasoning": "Reads your team's costs and token counts." },
+  "secrets": [
+    { "key": "adminKey", "label": "Admin key", "required": true, "help": "Careful: an admin key can manage your whole team. Make one for this plugin only and let it read usage and nothing else: platform.openai.com → Settings → Organization → Admin keys. Only an owner can make one; a normal API key does not work." }
+  ],
+  "widgets": [{ "id": "usage", "name": "Spend and tokens", "sizes": ["2x1", "1x1", "2x2"] }]
+}

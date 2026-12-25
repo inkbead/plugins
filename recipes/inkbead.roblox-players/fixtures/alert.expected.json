@@ -1,0 +1,329 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "players",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Playing",
+                "type" : "stat",
+                "value" : "4,980"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Playing",
+                "type" : "stat",
+                "value" : "4,980"
+              },
+              {
+                "text" : "1.2M visits",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Playing",
+                "type" : "stat",
+                "value" : "4,980"
+              },
+              {
+                "text" : "1.2M visits",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  4980
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "green",
+          "title" : "My Obby",
+          "url" : "https://www.roblox.com/games/13822889"
+        }
+      },
+      "request" : {
+        "query" : {
+          "universeIds" : "1234567890"
+        },
+        "url" : "https://games.roblox.com/v1/games"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+          {
+            "history" : [
+              4980,
+              5012
+            ],
+            "icon" : "gamecontroller.fill",
+            "id" : "players",
+            "state" : "running",
+            "subtitle" : "1,234,567 visits",
+            "template" : "counter",
+            "tint" : "green",
+            "title" : "My Obby",
+            "url" : "https://www.roblox.com/games/13822889",
+            "value" : "5,012"
+          }
+        ],
+        "alerts" : [
+          {
+            "activity" : "players",
+            "title" : "My Obby passed 5,000 players"
+          }
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "players",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Playing",
+                "type" : "stat",
+                "value" : "5,012"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Playing",
+                "type" : "stat",
+                "value" : "5,012"
+              },
+              {
+                "text" : "1.2M visits",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Playing",
+                "type" : "stat",
+                "value" : "5,012"
+              },
+              {
+                "text" : "1.2M visits",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  4980,
+                  5012
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "green",
+          "title" : "My Obby",
+          "url" : "https://www.roblox.com/games/13822889"
+        }
+      },
+      "request" : {
+        "query" : {
+          "universeIds" : "1234567890"
+        },
+        "url" : "https://games.roblox.com/v1/games"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+          {
+            "history" : [
+              4980,
+              5012,
+              5100
+            ],
+            "icon" : "gamecontroller.fill",
+            "id" : "players",
+            "state" : "running",
+            "subtitle" : "1,234,567 visits",
+            "template" : "counter",
+            "tint" : "green",
+            "title" : "My Obby",
+            "url" : "https://www.roblox.com/games/13822889",
+            "value" : "5,100"
+          }
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "players",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Playing",
+                "type" : "stat",
+                "value" : "5,100"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Playing",
+                "type" : "stat",
+                "value" : "5,100"
+              },
+              {
+                "text" : "1.2M visits",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Playing",
+                "type" : "stat",
+                "value" : "5,100"
+              },
+              {
+                "text" : "1.2M visits",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  4980,
+                  5012,
+                  5100
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "green",
+          "title" : "My Obby",
+          "url" : "https://www.roblox.com/games/13822889"
+        }
+      },
+      "request" : {
+        "query" : {
+          "universeIds" : "1234567890"
+        },
+        "url" : "https://games.roblox.com/v1/games"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+          {
+            "id" : "players",
+            "state" : "none"
+          }
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "players",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Playing",
+                "type" : "stat",
+                "value" : "4,900"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Playing",
+                "type" : "stat",
+                "value" : "4,900"
+              },
+              {
+                "text" : "1.2M visits",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Playing",
+                "type" : "stat",
+                "value" : "4,900"
+              },
+              {
+                "text" : "1.2M visits",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  4980,
+                  5012,
+                  5100,
+                  4900
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "green",
+          "title" : "My Obby",
+          "url" : "https://www.roblox.com/games/13822889"
+        }
+      },
+      "request" : {
+        "query" : {
+          "universeIds" : "1234567890"
+        },
+        "url" : "https://games.roblox.com/v1/games"
+      }
+    }
+  ]
+}

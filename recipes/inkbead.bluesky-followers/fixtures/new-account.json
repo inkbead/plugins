@@ -1,0 +1,19 @@
+{
+  "title": "the account is new",
+  "unverified": "A recorded answer with another name, no numbers and no count of posts.",
+  "settings": {
+    "handle": "kate.example.com"
+  },
+  "now": "2026-12-23T16:02:05Z",
+  "steps": [
+    {
+      "body": {
+        "did": "did:plc:example",
+        "handle": "kate.example.com",
+        "displayName": "",
+        "followersCount": 0,
+        "followsCount": 0
+      }
+    }
+  ]
+}

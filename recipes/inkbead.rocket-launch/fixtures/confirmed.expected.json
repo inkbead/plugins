@@ -1,0 +1,85 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+          {
+            "icon" : "flame.fill",
+            "id" : "launch",
+            "state" : "running",
+            "status" : "Next launch",
+            "subtitle" : "Launch at 8:02 PM",
+            "template" : "counter",
+            "tint" : "orange",
+            "title" : "Example 1 | Test flight 12",
+            "value" : "in 3h"
+          }
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "launch",
+          "layout" : {
+            "2x1" : [
+              {
+                "label" : "Next launch",
+                "type" : "stat",
+                "value" : "in 3h"
+              },
+              {
+                "lines" : 1,
+                "text" : "Example 1 | Test flight 12",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Next launch",
+                "type" : "stat",
+                "value" : "in 3h"
+              },
+              {
+                "lines" : 3,
+                "text" : "Example 1 | Test flight 12",
+                "type" : "text"
+              },
+              {
+                "lines" : 1,
+                "text" : "8:02 PM",
+                "type" : "text"
+              },
+              {
+                "lines" : 1,
+                "style" : "caption",
+                "text" : "Go for Launch",
+                "type" : "text"
+              }
+            ]
+          },
+          "size" : "2x2",
+          "sizes" : [
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "orange",
+          "title" : "Next launch"
+        }
+      },
+      "request" : {
+        "query" : {
+          "hide_recent_previous" : "true",
+          "limit" : "1",
+          "mode" : "list"
+        },
+        "url" : "https://ll.thespacedevs.com/2.3.0/launches/upcoming/"
+      }
+    }
+  ]
+}

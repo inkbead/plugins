@@ -1,0 +1,83 @@
+{
+  "steps" : [
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "method" : "GET",
+          "url" : "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=5678"
+        }
+      ],
+      "storage" : {
+        "players" : {
+          "5678" : 640
+        }
+      },
+      "widgets" : [
+        {
+          "id" : "players",
+          "layout" : {
+            "2x1" : [
+              {
+                "items" : [
+                  {
+                    "tint" : "grey",
+                    "title" : "Harbour Lights: The Long Way Home Part 🚢",
+                    "value" : "640"
+                  }
+                ],
+                "max_rows" : 3,
+                "type" : "list"
+              }
+            ],
+            "2x2" : [
+              {
+                "items" : [
+                  {
+                    "icon" : "equal",
+                    "tint" : "grey",
+                    "title" : "Harbour Lights: The Long Way Home Part 🚢",
+                    "value" : "640"
+                  }
+                ],
+                "type" : "list"
+              }
+            ],
+            "3x2" : [
+              {
+                "items" : [
+                  {
+                    "icon" : "equal",
+                    "tint" : "grey",
+                    "title" : "Harbour Lights: The Long Way Home Part 🚢",
+                    "value" : "640"
+                  }
+                ],
+                "type" : "list"
+              }
+            ]
+          },
+          "size" : "3x2",
+          "tint" : "blue",
+          "title" : "Playing now",
+          "url" : "https://store.steampowered.com/app/5678"
+        }
+      ]
+    }
+  ]
+}

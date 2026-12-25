@@ -1,0 +1,561 @@
+{
+  "title": "somebody follows",
+  "unverified": "Written by hand. No real answer of this service has been recorded.",
+  "now": "2026-12-23T12:00:00Z",
+  "secrets": {
+    "oauth": "example-token"
+  },
+  "steps": [
+    {
+      "responses": [
+        {
+          "url": "https://id.twitch.tv/oauth2/validate",
+          "body": {
+            "client_id": "exampleclientid",
+            "login": "examplechannel",
+            "scopes": [
+              "moderator:read:followers"
+            ],
+            "user_id": "1001",
+            "expires_in": 13000
+          }
+        },
+        {
+          "url": "https://api.twitch.tv/helix/streams?user_id=1001",
+          "body": {
+            "data": [],
+            "pagination": {}
+          }
+        },
+        {
+          "url": "https://api.twitch.tv/helix/channels/followers?broadcaster_id=1001&first=20",
+          "body": {
+            "total": 3,
+            "data": [
+              {
+                "user_id": "3",
+                "user_name": "Viewer3",
+                "user_login": "viewer3",
+                "followed_at": "2026-12-23T09:00:00Z"
+              },
+              {
+                "user_id": "2",
+                "user_name": "Viewer2",
+                "user_login": "viewer2",
+                "followed_at": "2026-12-23T08:00:00Z"
+              },
+              {
+                "user_id": "1",
+                "user_name": "Viewer1",
+                "user_login": "viewer1",
+                "followed_at": "2026-12-23T07:00:00Z"
+              }
+            ],
+            "pagination": {}
+          }
+        }
+      ]
+    },
+    {
+      "after": 60,
+      "responses": [
+        {
+          "url": "https://id.twitch.tv/oauth2/validate",
+          "body": {
+            "client_id": "exampleclientid",
+            "login": "examplechannel",
+            "scopes": [
+              "moderator:read:followers"
+            ],
+            "user_id": "1001",
+            "expires_in": 13000
+          }
+        },
+        {
+          "url": "https://api.twitch.tv/helix/streams?user_id=1001",
+          "body": {
+            "data": [],
+            "pagination": {}
+          }
+        },
+        {
+          "url": "https://api.twitch.tv/helix/channels/followers?broadcaster_id=1001&first=20",
+          "body": {
+            "total": 3,
+            "data": [
+              {
+                "user_id": "3",
+                "user_name": "Viewer3",
+                "user_login": "viewer3",
+                "followed_at": "2026-12-23T09:00:00Z"
+              },
+              {
+                "user_id": "2",
+                "user_name": "Viewer2",
+                "user_login": "viewer2",
+                "followed_at": "2026-12-23T08:00:00Z"
+              },
+              {
+                "user_id": "1",
+                "user_name": "Viewer1",
+                "user_login": "viewer1",
+                "followed_at": "2026-12-23T07:00:00Z"
+              }
+            ],
+            "pagination": {}
+          }
+        }
+      ]
+    },
+    {
+      "after": 60,
+      "responses": [
+        {
+          "url": "https://id.twitch.tv/oauth2/validate",
+          "body": {
+            "client_id": "exampleclientid",
+            "login": "examplechannel",
+            "scopes": [
+              "moderator:read:followers"
+            ],
+            "user_id": "1001",
+            "expires_in": 13000
+          }
+        },
+        {
+          "url": "https://api.twitch.tv/helix/streams?user_id=1001",
+          "body": {
+            "data": [],
+            "pagination": {}
+          }
+        },
+        {
+          "url": "https://api.twitch.tv/helix/channels/followers?broadcaster_id=1001&first=20",
+          "body": {
+            "total": 4,
+            "data": [
+              {
+                "user_id": "4",
+                "user_name": "Viewer4",
+                "user_login": "viewer4",
+                "followed_at": "2026-12-23T12:01:30Z"
+              },
+              {
+                "user_id": "3",
+                "user_name": "Viewer3",
+                "user_login": "viewer3",
+                "followed_at": "2026-12-23T09:00:00Z"
+              },
+              {
+                "user_id": "2",
+                "user_name": "Viewer2",
+                "user_login": "viewer2",
+                "followed_at": "2026-12-23T08:00:00Z"
+              },
+              {
+                "user_id": "1",
+                "user_name": "Viewer1",
+                "user_login": "viewer1",
+                "followed_at": "2026-12-23T07:00:00Z"
+              }
+            ],
+            "pagination": {}
+          }
+        }
+      ]
+    },
+    {
+      "after": 60,
+      "responses": [
+        {
+          "url": "https://id.twitch.tv/oauth2/validate",
+          "body": {
+            "client_id": "exampleclientid",
+            "login": "examplechannel",
+            "scopes": [
+              "moderator:read:followers"
+            ],
+            "user_id": "1001",
+            "expires_in": 13000
+          }
+        },
+        {
+          "url": "https://api.twitch.tv/helix/streams?user_id=1001",
+          "body": {
+            "data": [],
+            "pagination": {}
+          }
+        },
+        {
+          "url": "https://api.twitch.tv/helix/channels/followers?broadcaster_id=1001&first=20",
+          "body": {
+            "total": 9,
+            "data": [
+              {
+                "user_id": "9",
+                "user_name": "Viewer9",
+                "user_login": "viewer9",
+                "followed_at": "2026-12-23T12:02:09Z"
+              },
+              {
+                "user_id": "8",
+                "user_name": "Viewer8",
+                "user_login": "viewer8",
+                "followed_at": "2026-12-23T12:02:08Z"
+              },
+              {
+                "user_id": "7",
+                "user_name": "Viewer7",
+                "user_login": "viewer7",
+                "followed_at": "2026-12-23T12:02:07Z"
+              },
+              {
+                "user_id": "6",
+                "user_name": "Viewer6",
+                "user_login": "viewer6",
+                "followed_at": "2026-12-23T12:02:06Z"
+              },
+              {
+                "user_id": "5",
+                "user_name": "Viewer5",
+                "user_login": "viewer5",
+                "followed_at": "2026-12-23T12:02:05Z"
+              },
+              {
+                "user_id": "4",
+                "user_name": "Viewer4",
+                "user_login": "viewer4",
+                "followed_at": "2026-12-23T12:01:30Z"
+              },
+              {
+                "user_id": "3",
+                "user_name": "Viewer3",
+                "user_login": "viewer3",
+                "followed_at": "2026-12-23T09:00:00Z"
+              },
+              {
+                "user_id": "2",
+                "user_name": "Viewer2",
+                "user_login": "viewer2",
+                "followed_at": "2026-12-23T08:00:00Z"
+              },
+              {
+                "user_id": "1",
+                "user_name": "Viewer1",
+                "user_login": "viewer1",
+                "followed_at": "2026-12-23T07:00:00Z"
+              }
+            ],
+            "pagination": {}
+          }
+        }
+      ]
+    },
+    {
+      "after": 60,
+      "responses": [
+        {
+          "url": "https://id.twitch.tv/oauth2/validate",
+          "body": {
+            "client_id": "exampleclientid",
+            "login": "examplechannel",
+            "scopes": [
+              "moderator:read:followers"
+            ],
+            "user_id": "1001",
+            "expires_in": 13000
+          }
+        },
+        {
+          "url": "https://api.twitch.tv/helix/streams?user_id=1001",
+          "body": {
+            "data": [],
+            "pagination": {}
+          }
+        },
+        {
+          "url": "https://api.twitch.tv/helix/channels/followers?broadcaster_id=1001&first=20",
+          "body": {
+            "total": 48,
+            "data": [
+              {
+                "user_id": "48",
+                "user_name": "Viewer48",
+                "user_login": "viewer48",
+                "followed_at": "2026-12-23T12:03:48Z"
+              },
+              {
+                "user_id": "47",
+                "user_name": "Viewer47",
+                "user_login": "viewer47",
+                "followed_at": "2026-12-23T12:03:47Z"
+              },
+              {
+                "user_id": "46",
+                "user_name": "Viewer46",
+                "user_login": "viewer46",
+                "followed_at": "2026-12-23T12:03:46Z"
+              },
+              {
+                "user_id": "45",
+                "user_name": "Viewer45",
+                "user_login": "viewer45",
+                "followed_at": "2026-12-23T12:03:45Z"
+              },
+              {
+                "user_id": "44",
+                "user_name": "Viewer44",
+                "user_login": "viewer44",
+                "followed_at": "2026-12-23T12:03:44Z"
+              },
+              {
+                "user_id": "43",
+                "user_name": "Viewer43",
+                "user_login": "viewer43",
+                "followed_at": "2026-12-23T12:03:43Z"
+              },
+              {
+                "user_id": "42",
+                "user_name": "Viewer42",
+                "user_login": "viewer42",
+                "followed_at": "2026-12-23T12:03:42Z"
+              },
+              {
+                "user_id": "41",
+                "user_name": "Viewer41",
+                "user_login": "viewer41",
+                "followed_at": "2026-12-23T12:03:41Z"
+              },
+              {
+                "user_id": "40",
+                "user_name": "Viewer40",
+                "user_login": "viewer40",
+                "followed_at": "2026-12-23T12:03:40Z"
+              },
+              {
+                "user_id": "39",
+                "user_name": "Viewer39",
+                "user_login": "viewer39",
+                "followed_at": "2026-12-23T12:03:39Z"
+              },
+              {
+                "user_id": "38",
+                "user_name": "Viewer38",
+                "user_login": "viewer38",
+                "followed_at": "2026-12-23T12:03:38Z"
+              },
+              {
+                "user_id": "37",
+                "user_name": "Viewer37",
+                "user_login": "viewer37",
+                "followed_at": "2026-12-23T12:03:37Z"
+              },
+              {
+                "user_id": "36",
+                "user_name": "Viewer36",
+                "user_login": "viewer36",
+                "followed_at": "2026-12-23T12:03:36Z"
+              },
+              {
+                "user_id": "35",
+                "user_name": "Viewer35",
+                "user_login": "viewer35",
+                "followed_at": "2026-12-23T12:03:35Z"
+              },
+              {
+                "user_id": "34",
+                "user_name": "Viewer34",
+                "user_login": "viewer34",
+                "followed_at": "2026-12-23T12:03:34Z"
+              },
+              {
+                "user_id": "33",
+                "user_name": "Viewer33",
+                "user_login": "viewer33",
+                "followed_at": "2026-12-23T12:03:33Z"
+              },
+              {
+                "user_id": "32",
+                "user_name": "Viewer32",
+                "user_login": "viewer32",
+                "followed_at": "2026-12-23T12:03:32Z"
+              },
+              {
+                "user_id": "31",
+                "user_name": "Viewer31",
+                "user_login": "viewer31",
+                "followed_at": "2026-12-23T12:03:31Z"
+              },
+              {
+                "user_id": "30",
+                "user_name": "Viewer30",
+                "user_login": "viewer30",
+                "followed_at": "2026-12-23T12:03:30Z"
+              },
+              {
+                "user_id": "29",
+                "user_name": "Viewer29",
+                "user_login": "viewer29",
+                "followed_at": "2026-12-23T12:03:29Z"
+              }
+            ],
+            "pagination": {}
+          }
+        }
+      ]
+    },
+    {
+      "after": 60,
+      "responses": [
+        {
+          "url": "https://id.twitch.tv/oauth2/validate",
+          "body": {
+            "client_id": "exampleclientid",
+            "login": "examplechannel",
+            "scopes": [
+              "moderator:read:followers"
+            ],
+            "user_id": "1001",
+            "expires_in": 13000
+          }
+        },
+        {
+          "url": "https://api.twitch.tv/helix/streams?user_id=1001",
+          "body": {
+            "data": [],
+            "pagination": {}
+          }
+        },
+        {
+          "url": "https://api.twitch.tv/helix/channels/followers?broadcaster_id=1001&first=20",
+          "body": {
+            "total": 47,
+            "data": [
+              {
+                "user_id": "47",
+                "user_name": "Viewer47",
+                "user_login": "viewer47",
+                "followed_at": "2026-12-23T12:03:47Z"
+              },
+              {
+                "user_id": "46",
+                "user_name": "Viewer46",
+                "user_login": "viewer46",
+                "followed_at": "2026-12-23T12:03:46Z"
+              },
+              {
+                "user_id": "45",
+                "user_name": "Viewer45",
+                "user_login": "viewer45",
+                "followed_at": "2026-12-23T12:03:45Z"
+              },
+              {
+                "user_id": "44",
+                "user_name": "Viewer44",
+                "user_login": "viewer44",
+                "followed_at": "2026-12-23T12:03:44Z"
+              },
+              {
+                "user_id": "43",
+                "user_name": "Viewer43",
+                "user_login": "viewer43",
+                "followed_at": "2026-12-23T12:03:43Z"
+              },
+              {
+                "user_id": "42",
+                "user_name": "Viewer42",
+                "user_login": "viewer42",
+                "followed_at": "2026-12-23T12:03:42Z"
+              },
+              {
+                "user_id": "41",
+                "user_name": "Viewer41",
+                "user_login": "viewer41",
+                "followed_at": "2026-12-23T12:03:41Z"
+              },
+              {
+                "user_id": "40",
+                "user_name": "Viewer40",
+                "user_login": "viewer40",
+                "followed_at": "2026-12-23T12:03:40Z"
+              },
+              {
+                "user_id": "39",
+                "user_name": "Viewer39",
+                "user_login": "viewer39",
+                "followed_at": "2026-12-23T12:03:39Z"
+              },
+              {
+                "user_id": "38",
+                "user_name": "Viewer38",
+                "user_login": "viewer38",
+                "followed_at": "2026-12-23T12:03:38Z"
+              },
+              {
+                "user_id": "37",
+                "user_name": "Viewer37",
+                "user_login": "viewer37",
+                "followed_at": "2026-12-23T12:03:37Z"
+              },
+              {
+                "user_id": "36",
+                "user_name": "Viewer36",
+                "user_login": "viewer36",
+                "followed_at": "2026-12-23T12:03:36Z"
+              },
+              {
+                "user_id": "35",
+                "user_name": "Viewer35",
+                "user_login": "viewer35",
+                "followed_at": "2026-12-23T12:03:35Z"
+              },
+              {
+                "user_id": "34",
+                "user_name": "Viewer34",
+                "user_login": "viewer34",
+                "followed_at": "2026-12-23T12:03:34Z"
+              },
+              {
+                "user_id": "33",
+                "user_name": "Viewer33",
+                "user_login": "viewer33",
+                "followed_at": "2026-12-23T12:03:33Z"
+              },
+              {
+                "user_id": "32",
+                "user_name": "Viewer32",
+                "user_login": "viewer32",
+                "followed_at": "2026-12-23T12:03:32Z"
+              },
+              {
+                "user_id": "31",
+                "user_name": "Viewer31",
+                "user_login": "viewer31",
+                "followed_at": "2026-12-23T12:03:31Z"
+              },
+              {
+                "user_id": "30",
+                "user_name": "Viewer30",
+                "user_login": "viewer30",
+                "followed_at": "2026-12-23T12:03:30Z"
+              },
+              {
+                "user_id": "29",
+                "user_name": "Viewer29",
+                "user_login": "viewer29",
+                "followed_at": "2026-12-23T12:03:29Z"
+              },
+              {
+                "user_id": "28",
+                "user_name": "Viewer28",
+                "user_login": "viewer28",
+                "followed_at": "2026-12-23T12:03:28Z"
+              }
+            ],
+            "pagination": {}
+          }
+        }
+      ]
+    }
+  ]
+}

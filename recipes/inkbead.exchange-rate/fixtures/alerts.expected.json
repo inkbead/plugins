@@ -1,0 +1,244 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "rate",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "USD",
+                "type" : "stat",
+                "value" : "1.1"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "1 EUR in USD",
+                "type" : "stat",
+                "value" : "1.0982"
+              },
+              {
+                "text" : "Rate of 2026-12-21",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  1.0982
+                ],
+                "type" : "chart"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "1 EUR in USD",
+                "type" : "stat",
+                "value" : "1.0982"
+              },
+              {
+                "text" : "Rate of 2026-12-21",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  1.0982
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "mint",
+          "title" : "EUR to USD"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.frankfurter.dev/v2/rate/EUR/USD"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+          {
+            "body" : "Now 1.1014",
+            "title" : "1 EUR is above 1.1 USD"
+          }
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "rate",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "USD",
+                "type" : "stat",
+                "value" : "1.1"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "1 EUR in USD",
+                "type" : "stat",
+                "value" : "1.1014"
+              },
+              {
+                "text" : "Rate of 2026-12-22",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  1.0982,
+                  1.1014
+                ],
+                "type" : "chart"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "1 EUR in USD",
+                "type" : "stat",
+                "value" : "1.1014"
+              },
+              {
+                "text" : "Rate of 2026-12-22",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  1.0982,
+                  1.1014
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "mint",
+          "title" : "EUR to USD"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.frankfurter.dev/v2/rate/EUR/USD"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+          {
+            "body" : "Now 1.0493",
+            "title" : "1 EUR is below 1.05 USD"
+          }
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "rate",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "USD",
+                "type" : "stat",
+                "value" : "1.05"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "1 EUR in USD",
+                "type" : "stat",
+                "value" : "1.0493"
+              },
+              {
+                "text" : "Rate of 2026-12-23",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  1.0982,
+                  1.1014,
+                  1.0493
+                ],
+                "type" : "chart"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "1 EUR in USD",
+                "type" : "stat",
+                "value" : "1.0493"
+              },
+              {
+                "text" : "Rate of 2026-12-23",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  1.0982,
+                  1.1014,
+                  1.0493
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "mint",
+          "title" : "EUR to USD"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.frankfurter.dev/v2/rate/EUR/USD"
+      }
+    }
+  ]
+}

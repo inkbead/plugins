@@ -1,0 +1,29 @@
+{
+  "title": "GitHub Actions step",
+  "for": "Anybody whose tests run on GitHub",
+  "shows": "Whether the tests passed, for a minute. The second one also shows that they are running.",
+  "order": 4,
+  "docs": "remote-command.md",
+  "plugins": [
+    "inkbead.github-actions"
+  ],
+  "card": {
+    "id": "tests",
+    "title": "Tests",
+    "state": "done",
+    "ttl": 60
+  },
+  "languages": [
+    {
+      "language": "yaml",
+      "label": "With a webhook",
+      "code": "- name: Show the result on my Mac\n  if: always()\n  continue-on-error: true\n  env:\n    INKBEAD_WEBHOOK_URL: ${{ secrets.INKBEAD_WEBHOOK_URL }}\n  run: |\n    curl \"$INKBEAD_WEBHOOK_URL\" --json '{\n      \"id\": \"tests\", \"title\": \"Tests\", \"ttl\": 60,\n      \"state\": \"${{ job.status == 'success' && 'done' || 'failed' }}\"\n    }'"
+    },
+    {
+      "language": "yaml",
+      "label": "With a key",
+      "check": "remote",
+      "code": "# tools/inkbead is the file cli-remote/inkbead of the kit, in your repository.\n- name: Test\n  env:\n    INKBEAD_API_KEY: ${{ secrets.INKBEAD_API_KEY }}\n  run: tools/inkbead run --title \"Tests\" --alert-on-fail --tail 3 -- npm test"
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "title": "many people read it",
+  "unverified": "A recorded answer with another name and other numbers.",
+  "settings": {
+    "article": "Solar System",
+    "language": "en"
+  },
+  "now": "2026-12-23T16:14:48Z",
+  "steps": [
+    {
+      "body": {
+        "items": [
+          {
+            "project": "en.wikipedia",
+            "article": "Solar_System",
+            "granularity": "daily",
+            "timestamp": "2026120100",
+            "access": "all-access",
+            "agent": "user",
+            "views": 9179
+          },
+          {
+            "project": "en.wikipedia",
+            "article": "Solar_System",
+            "granularity": "daily",
+            "timestamp": "2026120200",
+            "access": "all-access",
+            "agent": "user",
+            "views": 9741
+          },
+          {
+            "project": "en.wikipedia",
+            "article": "Solar_System",
+            "granularity": "daily",
+            "timestamp": "2026120300",
+            "access": "all-access",
+            "agent": "user",
+            "views": 9113
+          },
+          {
+            "project": "en.wikipedia",
+            "article": "Solar_System",
+            "granularity": "daily",
+            "timestamp": "2026120400",
+            "access": "all-access",
+            "agent": "user",
+            "views": 9138
+          },
+          {
+            "project": "en.wikipedia",
+            "article": "Solar_System",
+            "granularity": "daily",
+            "timestamp": "2026120500",
+            "access": "all-access",
+            "agent": "user",
+            "views": 7798
+          },
+          {
+            "project": "en.wikipedia",
+            "article": "Solar_System",
+            "granularity": "daily",
+            "timestamp": "2026120600",
+            "access": "all-access",
+            "agent": "user",
+            "views": 8336
+          },
+          {
+            "project": "en.wikipedia",
+            "article": "Solar_System",
+            "granularity": "daily",
+            "timestamp": "2026120700",
+            "access": "all-access",
+            "agent": "user",
+            "views": 9099
+          },
+          {
+            "project": "en.wikipedia",
+            "article": "Solar_System",
+            "granularity": "daily",
+            "timestamp": "2026120800",
+            "access": "all-access",
+            "agent": "user",
+            "views": 9174
+          },
+          {
+            "project": "en.wikipedia",
+            "article": "Solar_System",
+            "granularity": "daily",
+            "timestamp": "2026120900",
+            "access": "all-access",
+            "agent": "user",
+            "views": 8929
+          },
+          {
+            "project": "en.wikipedia",
+            "article": "Solar_System",
+            "granularity": "daily",
+            "timestamp": "2026121000",
+            "access": "all-access",
+            "agent": "user",
+            "views": 9695
+          },
+          {
+            "project": "en.wikipedia",
+            "article": "Solar_System",
+            "granularity": "daily",
+            "timestamp": "2026121100",
+            "access": "all-access",
+            "agent": "user",
+            "views": 10116
+          },
+          {
+            "project": "en.wikipedia",
+            "article": "Solar_System",
+            "granularity": "daily",
+            "timestamp": "2026121200",
+            "access": "all-access",
+            "agent": "user",
+            "views": 8179
+          },
+          {
+            "project": "en.wikipedia",
+            "article": "Solar_System",
+            "granularity": "daily",
+            "timestamp": "2026121300",
+            "access": "all-access",
+            "agent": "user",
+            "views": 8250
+          },
+          {
+            "project": "en.wikipedia",
+            "article": "Solar_System",
+            "granularity": "daily",
+            "timestamp": "2026121400",
+            "access": "all-access",
+            "agent": "user",
+            "views": 8724
+          },
+          {
+            "project": "en.wikipedia",
+            "article": "Solar_System",
+            "granularity": "daily",
+            "timestamp": "2026121500",
+            "access": "all-access",
+            "agent": "user",
+            "views": 8419
+          },
+          {
+            "project": "en.wikipedia",
+            "article": "Solar_System",
+            "granularity": "daily",
+            "timestamp": "2026121600",
+            "access": "all-access",
+            "agent": "user",
+            "views": 8445
+          },
+          {
+            "project": "en.wikipedia",
+            "article": "Solar_System",
+            "granularity": "daily",
+            "timestamp": "2026121700",
+            "access": "all-access",
+            "agent": "user",
+            "views": 8000
+          },
+          {
+            "project": "en.wikipedia",
+            "article": "Solar_System",
+            "granularity": "daily",
+            "timestamp": "2026121800",
+            "access": "all-access",
+            "agent": "user",
+            "views": 6900
+          },
+          {
+            "project": "en.wikipedia",
+            "article": "Solar_System",
+            "granularity": "daily",
+            "timestamp": "2026121900",
+            "access": "all-access",
+            "agent": "user",
+            "views": 6323
+          },
+          {
+            "project": "en.wikipedia",
+            "article": "Solar_System",
+            "granularity": "daily",
+            "timestamp": "2026122000",
+            "access": "all-access",
+            "agent": "user",
+            "views": 7293
+          },
+          {
+            "project": "en.wikipedia",
+            "article": "Solar_System",
+            "granularity": "daily",
+            "timestamp": "2026122100",
+            "access": "all-access",
+            "agent": "user",
+            "views": 7556
+          },
+          {
+            "project": "en.wikipedia",
+            "article": "Solar_System",
+            "granularity": "daily",
+            "timestamp": "2026122200",
+            "access": "all-access",
+            "agent": "user",
+            "views": 6947
+          }
+        ]
+      }
+    }
+  ]
+}

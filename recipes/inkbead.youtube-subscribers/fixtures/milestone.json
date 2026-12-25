@@ -1,0 +1,55 @@
+{
+  "title": "you reach 15,000",
+  "unverified": "Written from the contract of our cloud. The names and numbers are invented.",
+  "settings": {
+    "channel": "@mychannel",
+    "milestone": 15000
+  },
+  "now": "2026-12-24T14:02:00Z",
+  "steps": [
+    {
+      "body": {
+        "channel": {
+          "id": "UCabcdefghijklmnopqrstuv",
+          "title": "My Channel",
+          "url": "https://www.youtube.com/channel/UCabcdefghijklmnopqrstuv",
+          "subscribers": 14900,
+          "views": 3100000,
+          "videos": 84
+        },
+        "as_of": "2026-12-24T14:00:00.000Z",
+        "next": 300
+      }
+    },
+    {
+      "after": 300,
+      "body": {
+        "channel": {
+          "id": "UCabcdefghijklmnopqrstuv",
+          "title": "My Channel",
+          "url": "https://www.youtube.com/channel/UCabcdefghijklmnopqrstuv",
+          "subscribers": 15000,
+          "views": 3100000,
+          "videos": 84
+        },
+        "as_of": "2026-12-24T14:00:00.000Z",
+        "next": 300
+      }
+    },
+    {
+      "after": 300,
+      "body": {
+        "channel": {
+          "id": "UCabcdefghijklmnopqrstuv",
+          "title": "My Channel",
+          "url": "https://www.youtube.com/channel/UCabcdefghijklmnopqrstuv",
+          "subscribers": 15100,
+          "views": 3100000,
+          "videos": 84
+        },
+        "as_of": "2026-12-24T14:00:00.000Z",
+        "next": 300
+      }
+    }
+  ]
+}

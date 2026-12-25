@@ -1,0 +1,25 @@
+{
+  "title": "YouTube gives no number of views",
+  "unverified": "Written from the contract of our cloud. The names and numbers are invented.",
+  "settings": {
+    "video": "https://youtu.be/aaaaaaaaaaa"
+  },
+  "now": "2026-12-24T14:02:00Z",
+  "steps": [
+    {
+      "body": {
+        "video": {
+          "id": "aaaaaaaaaaa",
+          "title": "How I built it",
+          "channel": "My Channel",
+          "url": "https://www.youtube.com/watch?v=aaaaaaaaaaa",
+          "views": null,
+          "likes": null,
+          "comments": null
+        },
+        "as_of": "2026-12-24T14:00:00.000Z",
+        "next": 300
+      }
+    }
+  ]
+}

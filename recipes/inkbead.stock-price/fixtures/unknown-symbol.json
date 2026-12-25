@@ -1,0 +1,22 @@
+{
+  "title": "the symbol is unknown",
+  "unverified": "Written from Finnhub's documentation, because a real answer needs a key.",
+  "settings": {
+    "symbol": "NOPE"
+  },
+  "now": "2026-12-22T14:02:00Z",
+  "steps": [
+    {
+      "body": {
+        "c": 0,
+        "d": null,
+        "dp": null,
+        "h": 0,
+        "l": 0,
+        "o": 0,
+        "pc": 0,
+        "t": 0
+      }
+    }
+  ]
+}

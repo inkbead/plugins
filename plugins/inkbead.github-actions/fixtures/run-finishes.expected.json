@@ -1,0 +1,298 @@
+{
+  "steps" : [
+    {
+      "activities" : [
+        {
+          "group" : "runs",
+          "icon" : "play.circle",
+          "id" : "run-102",
+          "state" : "running",
+          "status" : "Running",
+          "subtitle" : "CI on main",
+          "template" : "status",
+          "title" : "shop",
+          "ttl" : 120,
+          "url" : "https://github.com/example/shop/actions/runs/102"
+        }
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "headers" : {
+            "Accept" : "application/vnd.github+json",
+            "Authorization" : "Bearer {{secrets.token}}",
+            "X-GitHub-Api-Version" : "2022-11-28"
+          },
+          "method" : "GET",
+          "url" : "https://api.github.com/repos/example/shop/actions/runs?per_page=10"
+        }
+      ],
+      "storage" : {
+        "seen" : {
+          "example/shop" : 102
+        }
+      },
+      "widgets" : [
+        {
+          "id" : "runs",
+          "layout" : {
+            "2x1" : [
+              {
+                "items" : [
+                  {
+                    "icon" : "play.circle",
+                    "tint" : "yellow",
+                    "title" : "shop",
+                    "value" : "Running"
+                  }
+                ],
+                "max_rows" : 3,
+                "type" : "list"
+              }
+            ],
+            "2x2" : [
+              {
+                "items" : [
+                  {
+                    "icon" : "play.circle",
+                    "tint" : "yellow",
+                    "title" : "shop",
+                    "value" : "Running"
+                  }
+                ],
+                "type" : "list"
+              }
+            ],
+            "3x2" : [
+              {
+                "items" : [
+                  {
+                    "icon" : "play.circle",
+                    "tint" : "yellow",
+                    "title" : "shop",
+                    "value" : "Running"
+                  }
+                ],
+                "type" : "list"
+              }
+            ]
+          },
+          "size" : "3x2",
+          "title" : "Actions"
+        }
+      ]
+    },
+    {
+      "activities" : [
+        {
+          "group" : "runs",
+          "icon" : "xmark.circle",
+          "id" : "run-102",
+          "state" : "failed",
+          "status" : "Failed",
+          "subtitle" : "CI on main",
+          "template" : "status",
+          "title" : "shop",
+          "url" : "https://github.com/example/shop/actions/runs/102"
+        },
+        {
+          "group" : "runs",
+          "icon" : "clock",
+          "id" : "run-103",
+          "state" : "running",
+          "status" : "Queued",
+          "subtitle" : "Deploy on main",
+          "template" : "status",
+          "title" : "shop",
+          "ttl" : 120,
+          "url" : "https://github.com/example/shop/actions/runs/103"
+        }
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "headers" : {
+            "Accept" : "application/vnd.github+json",
+            "Authorization" : "Bearer {{secrets.token}}",
+            "X-GitHub-Api-Version" : "2022-11-28"
+          },
+          "method" : "GET",
+          "url" : "https://api.github.com/repos/example/shop/actions/runs?per_page=10"
+        }
+      ],
+      "storage" : {
+        "seen" : {
+          "example/shop" : 103
+        }
+      },
+      "widgets" : [
+        {
+          "id" : "runs",
+          "layout" : {
+            "2x1" : [
+              {
+                "items" : [
+                  {
+                    "icon" : "clock",
+                    "tint" : "yellow",
+                    "title" : "shop",
+                    "value" : "Queued"
+                  }
+                ],
+                "max_rows" : 3,
+                "type" : "list"
+              }
+            ],
+            "2x2" : [
+              {
+                "items" : [
+                  {
+                    "icon" : "clock",
+                    "tint" : "yellow",
+                    "title" : "shop",
+                    "value" : "Queued"
+                  }
+                ],
+                "type" : "list"
+              }
+            ],
+            "3x2" : [
+              {
+                "items" : [
+                  {
+                    "icon" : "clock",
+                    "tint" : "yellow",
+                    "title" : "shop",
+                    "value" : "Queued"
+                  }
+                ],
+                "type" : "list"
+              }
+            ]
+          },
+          "size" : "3x2",
+          "title" : "Actions"
+        }
+      ]
+    },
+    {
+      "activities" : [
+        {
+          "group" : "runs",
+          "icon" : "checkmark.circle",
+          "id" : "run-104",
+          "state" : "done",
+          "status" : "Passed",
+          "subtitle" : "CI on fix/typo",
+          "template" : "status",
+          "title" : "shop",
+          "url" : "https://github.com/example/shop/actions/runs/104"
+        }
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+        {
+          "id" : "run-103"
+        }
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "headers" : {
+            "Accept" : "application/vnd.github+json",
+            "Authorization" : "Bearer {{secrets.token}}",
+            "X-GitHub-Api-Version" : "2022-11-28"
+          },
+          "method" : "GET",
+          "url" : "https://api.github.com/repos/example/shop/actions/runs?per_page=10"
+        }
+      ],
+      "storage" : {
+        "seen" : {
+          "example/shop" : 104
+        }
+      },
+      "widgets" : [
+        {
+          "id" : "runs",
+          "layout" : {
+            "2x1" : [
+              {
+                "items" : [
+                  {
+                    "icon" : "checkmark.circle",
+                    "tint" : "green",
+                    "title" : "shop",
+                    "value" : "Passed"
+                  }
+                ],
+                "max_rows" : 3,
+                "type" : "list"
+              }
+            ],
+            "2x2" : [
+              {
+                "items" : [
+                  {
+                    "icon" : "checkmark.circle",
+                    "tint" : "green",
+                    "title" : "shop",
+                    "value" : "Passed"
+                  }
+                ],
+                "type" : "list"
+              }
+            ],
+            "3x2" : [
+              {
+                "items" : [
+                  {
+                    "icon" : "checkmark.circle",
+                    "tint" : "green",
+                    "title" : "shop",
+                    "value" : "Passed"
+                  }
+                ],
+                "type" : "list"
+              }
+            ]
+          },
+          "size" : "3x2",
+          "title" : "Actions"
+        }
+      ]
+    }
+  ]
+}

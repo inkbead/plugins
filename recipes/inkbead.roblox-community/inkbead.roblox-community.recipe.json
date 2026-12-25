@@ -1,0 +1,117 @@
+{
+  "inkbead": "recipe",
+  "v": 1,
+  "id": "inkbead.roblox-community",
+  "name": "Community members",
+  "version": "1.0.2",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Games",
+  "description": "Your Roblox community (group): how many members it has.",
+  "icon": "person.3.fill",
+  "settings": [
+    {
+      "key": "community",
+      "label": "Community ID",
+      "type": "text",
+      "required": true,
+      "placeholder": "7",
+      "pattern": "^[0-9]+$",
+      "help": "The number in the community's address: roblox.com/communities/7."
+    },
+    {
+      "key": "milestone",
+      "label": "Celebrate at",
+      "type": "number",
+      "min": 1,
+      "help": "A card opens when the count reaches this number. Empty means never."
+    }
+  ],
+  "source": {
+    "type": "poll",
+    "url": "https://groups.roblox.com/v1/groups/{{settings.community}}",
+    "interval": 600,
+    "minInterval": 300
+  },
+  "openHosts": [
+    "www.roblox.com"
+  ],
+  "extract": {
+    "name": "$.name",
+    "members": {
+      "path": "$.memberCount",
+      "as": "number"
+    }
+  },
+  "widget": {
+    "id": "members",
+    "title": "{{name}}",
+    "size": "2x1",
+    "sizes": [
+      "1x1",
+      "2x1",
+      "2x2"
+    ],
+    "tint": "cyan",
+    "url": "https://www.roblox.com/communities/{{settings.community}}",
+    "layout": {
+      "1x1": [
+        {
+          "type": "stat",
+          "label": "Members",
+          "value": "{{members | compact}}"
+        }
+      ],
+      "2x1": [
+        {
+          "type": "stat",
+          "label": "{{name}}",
+          "value": "{{members | number}}"
+        },
+        {
+          "type": "text",
+          "text": "members",
+          "lines": 1
+        }
+      ],
+      "2x2": [
+        {
+          "type": "stat",
+          "label": "{{name}}",
+          "value": "{{members | number}}"
+        },
+        {
+          "type": "text",
+          "text": "members",
+          "lines": 1
+        },
+        {
+          "type": "chart",
+          "data": {
+            "from": "members",
+            "window": 604800
+          }
+        }
+      ]
+    }
+  },
+  "rules": [
+    {
+      "when": "settings.milestone and prev.members < settings.milestone and members >= settings.milestone",
+      "push": {
+        "id": "milestone",
+        "template": "status",
+        "title": "{{name}}",
+        "subtitle": "Milestone reached",
+        "value": "{{members | compact}}",
+        "status": "{{members | compact}} members",
+        "icon": "person.3.fill",
+        "tint": "cyan",
+        "state": "done",
+        "priority": "high",
+        "ttl": 60
+      },
+      "cooldown": 86400
+    }
+  ]
+}

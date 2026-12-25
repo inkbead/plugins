@@ -1,0 +1,13 @@
+{
+  "steps" : [
+    {
+      "problem" : "Too many requests",
+      "request" : {
+        "query" : {
+          "universeIds" : "1234567890"
+        },
+        "url" : "https://games.roblox.com/v1/games"
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "steps" : [
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "threw: YouTube's numbers are switched off at the moment.",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "body" : "{\"live\":\"@example\"}",
+          "headers" : {
+            "Content-Type" : "application/json"
+          },
+          "method" : "POST",
+          "url" : "https://api.inkbead.app/youtube"
+        }
+      ],
+      "storage" : {
+
+      },
+      "widgets" : [
+
+      ]
+    }
+  ]
+}

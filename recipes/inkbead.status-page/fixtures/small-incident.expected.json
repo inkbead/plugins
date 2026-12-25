@@ -1,0 +1,70 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+          {
+            "detail" : "Uploads are slow for some people in Europe",
+            "icon" : "exclamationmark.triangle.fill",
+            "id" : "trouble",
+            "state" : "running",
+            "status" : "Trouble",
+            "subtitle" : "Partially Degraded Service",
+            "template" : "status",
+            "tint" : "yellow",
+            "title" : "Example Host",
+            "value" : "Trouble"
+          }
+        ],
+        "alerts" : [
+          {
+            "activity" : "trouble",
+            "body" : "Partially Degraded Service",
+            "title" : "Example Host has trouble"
+          }
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "status",
+          "layout" : [
+            {
+              "icon" : "exclamationmark.triangle.fill",
+              "text" : "Example Host",
+              "type" : "header"
+            },
+            {
+              "lines" : 1,
+              "style" : "caption",
+              "text" : "Trouble: minor",
+              "type" : "text"
+            },
+            {
+              "lines" : 4,
+              "style" : "caption",
+              "text" : "Uploads are slow for some people in Europe",
+              "type" : "text"
+            }
+          ],
+          "size" : "2x1",
+          "sizes" : [
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "yellow",
+          "title" : "Example Host"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://status.example.com/api/v2/summary.json"
+      }
+    }
+  ]
+}

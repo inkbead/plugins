@@ -1,0 +1,20 @@
+{
+  "title": "it is a job",
+  "unverified": "A recorded answer with another name and other numbers.",
+  "settings": {
+    "story": "99999998"
+  },
+  "now": "2026-12-23T16:14:46Z",
+  "steps": [
+    {
+      "body": {
+        "id": 99999998,
+        "score": 6,
+        "time": 1798012800,
+        "title": "Example Games is looking for a level designer",
+        "type": "job",
+        "url": ""
+      }
+    }
+  ]
+}

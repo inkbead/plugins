@@ -1,0 +1,127 @@
+{
+  "title": "many matches are coming",
+  "settings": {
+    "club": "16"
+  },
+  "now": "2026-12-23T16:07:02Z",
+  "locale": "de_DE",
+  "timeZone": "Europe/Berlin",
+  "steps": [
+    {
+      "body": [
+        {
+          "matchID": 83283,
+          "matchDateTimeUTC": "2027-01-09T14:30:00Z",
+          "leagueName": "1. Fußball-Bundesliga 2026/2027",
+          "matchIsFinished": false,
+          "team1": {
+            "teamId": 16,
+            "teamName": "VfB Stuttgart",
+            "shortName": "Stuttgart"
+          },
+          "team2": {
+            "teamId": 95,
+            "teamName": "FC Augsburg",
+            "shortName": "Augsburg"
+          }
+        },
+        {
+          "matchID": 83292,
+          "matchDateTimeUTC": "2027-01-12T17:30:00Z",
+          "leagueName": "1. Fußball-Bundesliga 2026/2027",
+          "matchIsFinished": false,
+          "team1": {
+            "teamId": 1635,
+            "teamName": "RB Leipzig",
+            "shortName": "Leipzig"
+          },
+          "team2": {
+            "teamId": 16,
+            "teamName": "VfB Stuttgart",
+            "shortName": "Stuttgart"
+          }
+        },
+        {
+          "matchID": 83301,
+          "matchDateTimeUTC": "2027-01-15T19:30:00Z",
+          "leagueName": "1. Fußball-Bundesliga 2026/2027",
+          "matchIsFinished": false,
+          "team1": {
+            "teamId": 16,
+            "teamName": "VfB Stuttgart",
+            "shortName": "Stuttgart"
+          },
+          "team2": {
+            "teamId": 81,
+            "teamName": "1. FSV Mainz 05",
+            "shortName": "Mainz"
+          }
+        },
+        {
+          "matchID": 87500,
+          "matchDateTimeUTC": "2027-01-19T20:00:00Z",
+          "leagueName": "Champions League 2026/2027",
+          "matchIsFinished": false,
+          "team1": {
+            "teamId": 16,
+            "teamName": "VfB Stuttgart",
+            "shortName": "Stuttgart"
+          },
+          "team2": {
+            "teamId": 1210,
+            "teamName": "FC Brügge",
+            "shortName": "Brügge"
+          }
+        },
+        {
+          "matchID": 83309,
+          "matchDateTimeUTC": "2027-01-23T14:30:00Z",
+          "leagueName": "1. Fußball-Bundesliga 2026/2027",
+          "matchIsFinished": false,
+          "team1": {
+            "teamId": 16,
+            "teamName": "VfB Stuttgart",
+            "shortName": "Stuttgart"
+          },
+          "team2": {
+            "teamId": 40,
+            "teamName": "FC Bayern München",
+            "shortName": "Bayern"
+          }
+        },
+        {
+          "matchID": 87529,
+          "matchDateTimeUTC": "2027-01-27T20:00:00Z",
+          "leagueName": "Champions League 2026/2027",
+          "matchIsFinished": false,
+          "team1": {
+            "teamId": 376,
+            "teamName": "PSV Eindhoven",
+            "shortName": "PSV"
+          },
+          "team2": {
+            "teamId": 16,
+            "teamName": "VfB Stuttgart",
+            "shortName": "Stuttgart"
+          }
+        },
+        {
+          "matchID": 83325,
+          "matchDateTimeUTC": "2027-01-31T18:30:00Z",
+          "leagueName": "1. Fußball-Bundesliga 2026/2027",
+          "matchIsFinished": false,
+          "team1": {
+            "teamId": 65,
+            "teamName": "1. FC Köln",
+            "shortName": "Köln"
+          },
+          "team2": {
+            "teamId": 16,
+            "teamName": "VfB Stuttgart",
+            "shortName": "Stuttgart"
+          }
+        }
+      ]
+    }
+  ]
+}

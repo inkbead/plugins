@@ -1,0 +1,49 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "matches",
+          "layout" : [
+            {
+              "label" : "Kick-off",
+              "type" : "stat",
+              "value" : "–"
+            },
+            {
+              "lines" : 1,
+              "text" : "None in 6 weeks",
+              "type" : "text"
+            }
+          ],
+          "size" : "2x1",
+          "sizes" : [
+            "2x1",
+            "2x2",
+            "4x2"
+          ],
+          "tint" : "green",
+          "title" : "Next matches"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.openligadb.de/getmatchesbyteamid/40/0/6"
+      }
+    }
+  ]
+}

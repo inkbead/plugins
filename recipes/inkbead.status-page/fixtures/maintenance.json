@@ -1,0 +1,27 @@
+{
+  "title": "work is planned",
+  "unverified": "A recorded answer with other words.",
+  "settings": {
+    "host": "status.example.com"
+  },
+  "now": "2026-12-23T16:02:50Z",
+  "steps": [
+    {
+      "body": {
+        "page": {
+          "id": "examplehost1",
+          "name": "Example Host",
+          "url": "https://status.example.com",
+          "time_zone": "Etc/UTC",
+          "updated_at": "2026-12-23T15:34:11.536Z"
+        },
+        "status": {
+          "indicator": "maintenance",
+          "description": "Service Under Maintenance"
+        },
+        "incidents": [],
+        "scheduled_maintenances": []
+      }
+    }
+  ]
+}

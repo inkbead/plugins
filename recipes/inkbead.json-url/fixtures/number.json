@@ -1,0 +1,42 @@
+{
+  "title": "a number comes back",
+  "settings": {
+    "host": "api.example.com",
+    "address": "v1/stats?range=day",
+    "valuePath": "$.data[?@.id == 'signups'].count",
+    "label": "Sign-ups",
+    "showInNotch": true
+  },
+  "now": "2026-12-22T14:02:00Z",
+  "steps": [
+    {
+      "body": {
+        "data": [
+          {
+            "id": "visits",
+            "count": 9120
+          },
+          {
+            "id": "signups",
+            "count": 1284
+          }
+        ]
+      }
+    },
+    {
+      "after": 60,
+      "body": {
+        "data": [
+          {
+            "id": "visits",
+            "count": 9155
+          },
+          {
+            "id": "signups",
+            "count": 1290
+          }
+        ]
+      }
+    }
+  ]
+}

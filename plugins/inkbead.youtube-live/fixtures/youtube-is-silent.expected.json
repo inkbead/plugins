@@ -1,0 +1,38 @@
+{
+  "steps" : [
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "threw: YouTube does not answer at the moment. Try again in a few minutes.",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "body" : "{\"live\":\"@example\"}",
+          "headers" : {
+            "Content-Type" : "application/json"
+          },
+          "method" : "POST",
+          "url" : "https://api.inkbead.app/youtube"
+        }
+      ],
+      "storage" : {
+
+      },
+      "widgets" : [
+
+      ]
+    }
+  ]
+}

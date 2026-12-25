@@ -1,0 +1,42 @@
+{
+  "title": "Stripe leaves out the payment",
+  "now": "2026-12-22T10:30:00Z",
+  "secrets": {
+    "signingSecret": "whsec_example",
+    "restrictedKey": "rk_example"
+  },
+  "steps": [
+    {
+      "webhook": {
+        "id": "e1",
+        "headers": {
+          "Stripe-Signature": "t=1797935400,v1=2359faa2b6debb2ab64e5f127e430222a9e162b5efabf3c9ad7bc2af863b37f9"
+        },
+        "body": "{\"id\":\"evt_9\",\"object\":\"v2.core.event\",\"type\":\"v1.payment_intent.succeeded\",\"livemode\":true,\"related_object\":{\"id\":\"pi_9\",\"type\":\"payment_intent\",\"url\":\"/v1/payment_intents/pi_9\"}}"
+      },
+      "responses": [
+        {
+          "url": "https://api.stripe.com/v1/payment_intents/pi_9",
+          "body": {
+            "id": "pi_9",
+            "object": "payment_intent",
+            "amount": 12345,
+            "amount_received": 12345,
+            "currency": "kwd",
+            "description": null,
+            "livemode": true
+          }
+        }
+      ]
+    },
+    {
+      "webhook": {
+        "id": "e2",
+        "headers": {
+          "Stripe-Signature": "t=1797935400,v1=02fa6c4a2954387e71b675dfc31f0c2baa78251e45f93e699919c3ba0c167999"
+        },
+        "body": "{\"id\":\"evt_9\",\"object\":\"v2.core.event\",\"type\":\"v1.payment_intent.succeeded\",\"livemode\":true,\"related_object\":{\"url\":\"/v1/customers/cus_1\"}}"
+      }
+    }
+  ]
+}

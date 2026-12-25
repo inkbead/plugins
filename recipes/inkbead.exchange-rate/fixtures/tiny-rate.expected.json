@@ -1,0 +1,54 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "rate",
+          "layout" : [
+            {
+              "label" : "1 IDR in EUR",
+              "type" : "stat",
+              "value" : "0,0000507"
+            },
+            {
+              "text" : "Rate of 2026-12-23",
+              "type" : "text"
+            },
+            {
+              "data" : [
+                5.0735e-05
+              ],
+              "type" : "chart"
+            }
+          ],
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "mint",
+          "title" : "IDR to EUR"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.frankfurter.dev/v2/rate/IDR/EUR"
+      }
+    }
+  ]
+}

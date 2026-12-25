@@ -1,0 +1,16 @@
+{
+  "steps" : [
+    {
+      "problem" : "Nothing found. Check: Company",
+      "request" : {
+        "query" : {
+          "hide_recent_previous" : "true",
+          "limit" : "1",
+          "lsp__name" : "No such company",
+          "mode" : "list"
+        },
+        "url" : "https://ll.thespacedevs.com/2.3.0/launches/upcoming/"
+      }
+    }
+  ]
+}

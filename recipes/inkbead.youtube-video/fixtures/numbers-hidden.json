@@ -1,0 +1,28 @@
+{
+  "title": "likes are hidden",
+  "unverified": "Written from the contract of our cloud. The names and numbers are invented.",
+  "settings": {
+    "video": "https://youtu.be/aaaaaaaaaaa",
+    "showInNotch": true
+  },
+  "now": "2026-12-24T14:02:00Z",
+  "locale": "de_DE",
+  "timeZone": "Europe/Berlin",
+  "steps": [
+    {
+      "body": {
+        "video": {
+          "id": "aaaaaaaaaaa",
+          "title": "A title that goes on and on, as titles of videos like to do these days",
+          "channel": "My Channel",
+          "url": "https://www.youtube.com/watch?v=aaaaaaaaaaa",
+          "views": 512,
+          "likes": null,
+          "comments": null
+        },
+        "as_of": "2026-12-24T14:00:00.000Z",
+        "next": 300
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "title": "the rate is very small",
+  "settings": {
+    "base": "idr",
+    "quote": "eur"
+  },
+  "now": "2026-12-23T16:14:47Z",
+  "locale": "de_DE",
+  "timeZone": "Europe/Berlin",
+  "steps": [
+    {
+      "body": {
+        "date": "2026-12-23",
+        "base": "IDR",
+        "quote": "EUR",
+        "rate": 5.0735e-05
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+          {
+            "icon" : "bolt.horizontal.circle",
+            "id" : "hook-77",
+            "state" : "running",
+            "status" : "$31.50",
+            "subtitle" : "Two mugs",
+            "template" : "status",
+            "title" : "Order paid",
+            "ttl" : 20,
+            "value" : "$31.50"
+          }
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ]
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+          {
+            "icon" : "bolt.horizontal.circle",
+            "id" : "hook-78",
+            "state" : "running",
+            "status" : "New",
+            "template" : "status",
+            "title" : "Order paid",
+            "ttl" : 20,
+            "value" : "New"
+          }
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ]
+      }
+    }
+  ]
+}

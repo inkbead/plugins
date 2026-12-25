@@ -1,0 +1,54 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+          {
+            "icon" : "bolt.horizontal.circle",
+            "id" : "hook-",
+            "state" : "running",
+            "status" : "New",
+            "template" : "status",
+            "title" : "example.com is down",
+            "ttl" : 20,
+            "value" : "New"
+          }
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ]
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+          {
+            "icon" : "bolt.horizontal.circle",
+            "id" : "hook-",
+            "state" : "running",
+            "status" : "New",
+            "template" : "status",
+            "title" : "example.com is up",
+            "ttl" : 20,
+            "value" : "New"
+          }
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ]
+      }
+    }
+  ]
+}

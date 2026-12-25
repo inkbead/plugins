@@ -1,0 +1,26 @@
+{
+  "title": "you have followers",
+  "unverified": "A recorded answer with another name and other numbers.",
+  "settings": {
+    "user": "kate",
+    "host": "social.example.com"
+  },
+  "now": "2026-12-23T16:02:14Z",
+  "steps": [
+    {
+      "body": {
+        "id": "1001",
+        "username": "kate",
+        "acct": "kate",
+        "display_name": "kate",
+        "locked": false,
+        "bot": false,
+        "created_at": "2016-11-23T00:00:00.000Z",
+        "followers_count": 3150,
+        "following_count": 51,
+        "statuses_count": 640,
+        "last_status_at": "2026-12-21"
+      }
+    }
+  ]
+}

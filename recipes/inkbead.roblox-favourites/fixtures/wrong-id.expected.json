@@ -1,0 +1,13 @@
+{
+  "steps" : [
+    {
+      "problem" : "The requested universe does not exist. Check: Universe ID",
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://games.roblox.com/v1/games/1/favorites/count"
+      }
+    }
+  ]
+}

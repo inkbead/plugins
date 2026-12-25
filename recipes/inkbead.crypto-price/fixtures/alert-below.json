@@ -1,0 +1,69 @@
+{
+  "title": "it falls below your price",
+  "unverified": "The shape of a recorded answer, with invented prices.",
+  "settings": {
+    "coin": "80",
+    "currency": "eur",
+    "alertBelow": 3000
+  },
+  "now": "2026-12-24T14:02:00Z",
+  "locale": "en_US",
+  "steps": [
+    {
+      "body": {
+        "data": [
+          {
+            "id": "80",
+            "symbol": "ETH",
+            "name": "Ethereum",
+            "nameid": "ethereum",
+            "percent_change_24h": "-1.2",
+            "price": "3012.5"
+          }
+        ],
+        "meta": {
+          "synced_at": "2026-12-24T14:01:12Z",
+          "currency": "EUR"
+        }
+      }
+    },
+    {
+      "after": 300,
+      "body": {
+        "data": [
+          {
+            "id": "80",
+            "symbol": "ETH",
+            "name": "Ethereum",
+            "nameid": "ethereum",
+            "percent_change_24h": "-1.9",
+            "price": "2990.1"
+          }
+        ],
+        "meta": {
+          "synced_at": "2026-12-24T14:06:12Z",
+          "currency": "EUR"
+        }
+      }
+    },
+    {
+      "after": 300,
+      "body": {
+        "data": [
+          {
+            "id": "80",
+            "symbol": "ETH",
+            "name": "Ethereum",
+            "nameid": "ethereum",
+            "percent_change_24h": "-2.0",
+            "price": "2985"
+          }
+        ],
+        "meta": {
+          "synced_at": "2026-12-24T14:11:12Z",
+          "currency": "EUR"
+        }
+      }
+    }
+  ]
+}

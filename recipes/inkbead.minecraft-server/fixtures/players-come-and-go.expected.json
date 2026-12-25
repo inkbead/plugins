@@ -1,0 +1,356 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+          {
+            "history" : [
+              860
+            ],
+            "icon" : "cube.fill",
+            "id" : "players",
+            "state" : "running",
+            "status" : "Online",
+            "subtitle" : "of 2,000 players",
+            "template" : "counter",
+            "tint" : "green",
+            "title" : "play.example.net",
+            "value" : "860"
+          }
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "players",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Players",
+                "type" : "stat",
+                "value" : "860"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "play.example.net",
+                "type" : "stat",
+                "value" : "860"
+              },
+              {
+                "lines" : 1,
+                "text" : "of 2,000 players",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "play.example.net",
+                "type" : "stat",
+                "value" : "860"
+              },
+              {
+                "lines" : 1,
+                "text" : "of 2,000 players",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  860
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "green",
+          "title" : "play.example.net"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.mcsrvstat.us/3/play.example.net"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+          {
+            "history" : [
+              860,
+              905
+            ],
+            "icon" : "cube.fill",
+            "id" : "players",
+            "state" : "running",
+            "status" : "Online",
+            "subtitle" : "of 2,000 players",
+            "template" : "counter",
+            "tint" : "green",
+            "title" : "play.example.net",
+            "value" : "905"
+          }
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "players",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Players",
+                "type" : "stat",
+                "value" : "905"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "play.example.net",
+                "type" : "stat",
+                "value" : "905"
+              },
+              {
+                "lines" : 1,
+                "text" : "of 2,000 players",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "play.example.net",
+                "type" : "stat",
+                "value" : "905"
+              },
+              {
+                "lines" : 1,
+                "text" : "of 2,000 players",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  860,
+                  905
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "green",
+          "title" : "play.example.net"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.mcsrvstat.us/3/play.example.net"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+          {
+            "history" : [
+              860,
+              905,
+              880
+            ],
+            "icon" : "cube.fill",
+            "id" : "players",
+            "state" : "running",
+            "status" : "Online",
+            "subtitle" : "of 2,000 players",
+            "template" : "counter",
+            "tint" : "green",
+            "title" : "play.example.net",
+            "value" : "880"
+          }
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "players",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Players",
+                "type" : "stat",
+                "value" : "880"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "play.example.net",
+                "type" : "stat",
+                "value" : "880"
+              },
+              {
+                "lines" : 1,
+                "text" : "of 2,000 players",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "play.example.net",
+                "type" : "stat",
+                "value" : "880"
+              },
+              {
+                "lines" : 1,
+                "text" : "of 2,000 players",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  860,
+                  905,
+                  880
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "green",
+          "title" : "play.example.net"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.mcsrvstat.us/3/play.example.net"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+          {
+            "history" : [
+              860,
+              905,
+              880,
+              940
+            ],
+            "icon" : "cube.fill",
+            "id" : "players",
+            "state" : "running",
+            "status" : "Online",
+            "subtitle" : "of 2,000 players",
+            "template" : "counter",
+            "tint" : "green",
+            "title" : "play.example.net",
+            "value" : "940"
+          }
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "players",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Players",
+                "type" : "stat",
+                "value" : "940"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "play.example.net",
+                "type" : "stat",
+                "value" : "940"
+              },
+              {
+                "lines" : 1,
+                "text" : "of 2,000 players",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "play.example.net",
+                "type" : "stat",
+                "value" : "940"
+              },
+              {
+                "lines" : 1,
+                "text" : "of 2,000 players",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  860,
+                  905,
+                  880,
+                  940
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "green",
+          "title" : "play.example.net"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.mcsrvstat.us/3/play.example.net"
+      }
+    }
+  ]
+}

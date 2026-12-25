@@ -1,0 +1,166 @@
+{
+  "inkbead": "recipe",
+  "v": 1,
+  "id": "inkbead.youtube-video",
+  "name": "Video views for YouTube",
+  "version": "1.1.0",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Creators",
+  "description": "A YouTube video: its views, likes and comments.",
+  "icon": "eye.fill",
+  "settings": [
+    {
+      "key": "video",
+      "label": "YouTube video",
+      "type": "text",
+      "required": true,
+      "placeholder": "https://youtu.be/…",
+      "help": "The link of the video. Any public video works."
+    },
+    {
+      "key": "showInNotch",
+      "label": "Keep the views in the notch",
+      "type": "toggle",
+      "default": false,
+      "help": "For the first hours after you publish."
+    },
+    {
+      "key": "milestone",
+      "label": "Celebrate at",
+      "type": "number",
+      "min": 1,
+      "help": "A card opens when the count reaches this number. Empty means never."
+    }
+  ],
+  "source": {
+    "type": "poll",
+    "url": "https://api.inkbead.app/youtube",
+    "method": "POST",
+    "body": {
+      "video": "{{settings.video}}"
+    },
+    "interval": 300,
+    "minInterval": 120
+  },
+  "openHosts": [
+    "www.youtube.com"
+  ],
+  "extract": {
+    "title": "$.video.title",
+    "id": "$.video.id",
+    "views": {
+      "path": "$.video.views",
+      "as": "number",
+      "default": null
+    },
+    "likes": {
+      "path": "$.video.likes",
+      "as": "number",
+      "default": null
+    },
+    "comments": {
+      "path": "$.video.comments",
+      "as": "number",
+      "default": null
+    }
+  },
+  "widget": {
+    "id": "views",
+    "title": "{{title | default:'YouTube video'}}",
+    "size": "2x1",
+    "sizes": [
+      "1x1",
+      "2x1",
+      "2x2"
+    ],
+    "tint": "red",
+    "url": "https://www.youtube.com/watch?v={{id}}",
+    "layout": {
+      "1x1": [
+        {
+          "type": "stat",
+          "label": "YouTube",
+          "value": "{{views | compact | default:'–'}}"
+        },
+        {
+          "type": "text",
+          "text": "views"
+        }
+      ],
+      "2x1": [
+        {
+          "type": "stat",
+          "label": "YouTube views",
+          "value": "{{views | compact | default:'–'}}"
+        },
+        {
+          "type": "text",
+          "text": "{{title | default:'YouTube video'}}",
+          "lines": 1
+        }
+      ],
+      "2x2": [
+        {
+          "type": "stat",
+          "label": "YouTube views",
+          "value": "{{views | compact | default:'–'}}"
+        },
+        {
+          "type": "text",
+          "text": "{{title | default:'YouTube video'}}",
+          "lines": 1
+        },
+        {
+          "type": "text",
+          "text": "Likes: {{likes | compact | default:'–'}}",
+          "lines": 1
+        },
+        {
+          "type": "chart",
+          "data": {
+            "from": "views",
+            "window": 86400
+          }
+        }
+      ]
+    }
+  },
+  "activity": {
+    "when": "settings.showInNotch",
+    "id": "views",
+    "template": "counter",
+    "title": "{{title | default:'YouTube video'}}",
+    "value": "{{views | compact | default:'–'}}",
+    "subtitle": "Likes: {{likes | number | default:'–'}} · Comments: {{comments | number | default:'–'}}",
+    "status": "YouTube views",
+    "icon": "eye.fill",
+    "tint": "red",
+    "url": "https://www.youtube.com/watch?v={{id}}",
+    "history": {
+      "from": "views",
+      "window": 86400
+    },
+    "state": "running"
+  },
+  "rules": [
+    {
+      "when": "settings.milestone and prev.views < settings.milestone and views >= settings.milestone",
+      "push": {
+        "id": "milestone",
+        "template": "status",
+        "title": "{{title | default:'YouTube video'}}",
+        "subtitle": "Milestone reached on YouTube",
+        "value": "{{views | compact | default:'–'}}",
+        "status": "{{views | compact | default:'–'}} views",
+        "icon": "eye.fill",
+        "tint": "red",
+        "url": "https://www.youtube.com/watch?v={{id}}",
+        "state": "done",
+        "priority": "high",
+        "ttl": 60
+      },
+      "cooldown": 86400
+    }
+  ]
+}

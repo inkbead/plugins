@@ -1,0 +1,302 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "dust",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "PM2.5",
+                "type" : "stat",
+                "value" : "10"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "PM2.5 in µg/m³",
+                "type" : "stat",
+                "value" : "10"
+              },
+              {
+                "lines" : 1,
+                "text" : "PM10: 18.6",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "PM2.5 in µg/m³",
+                "type" : "stat",
+                "value" : "10"
+              },
+              {
+                "lines" : 1,
+                "text" : "PM10: 18.6",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  9.95
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "green",
+          "title" : "Air quality",
+          "url" : "https://maps.sensor.community/"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://data.sensor.community/airrohr/v1/sensor/12345/"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "dust",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "PM2.5",
+                "type" : "stat",
+                "value" : "11"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "PM2.5 in µg/m³",
+                "type" : "stat",
+                "value" : "11.4"
+              },
+              {
+                "lines" : 1,
+                "text" : "PM10: 21.1",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "PM2.5 in µg/m³",
+                "type" : "stat",
+                "value" : "11.4"
+              },
+              {
+                "lines" : 1,
+                "text" : "PM10: 21.1",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  9.95,
+                  11.4
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "green",
+          "title" : "Air quality",
+          "url" : "https://maps.sensor.community/"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://data.sensor.community/airrohr/v1/sensor/12345/"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "dust",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "PM2.5",
+                "type" : "stat",
+                "value" : "9"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "PM2.5 in µg/m³",
+                "type" : "stat",
+                "value" : "9.2"
+              },
+              {
+                "lines" : 1,
+                "text" : "PM10: 17.4",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "PM2.5 in µg/m³",
+                "type" : "stat",
+                "value" : "9.2"
+              },
+              {
+                "lines" : 1,
+                "text" : "PM10: 17.4",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  9.95,
+                  11.4,
+                  9.2
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "green",
+          "title" : "Air quality",
+          "url" : "https://maps.sensor.community/"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://data.sensor.community/airrohr/v1/sensor/12345/"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "dust",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "PM2.5",
+                "type" : "stat",
+                "value" : "8"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "PM2.5 in µg/m³",
+                "type" : "stat",
+                "value" : "8.4"
+              },
+              {
+                "lines" : 1,
+                "text" : "PM10: 15.9",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "PM2.5 in µg/m³",
+                "type" : "stat",
+                "value" : "8.4"
+              },
+              {
+                "lines" : 1,
+                "text" : "PM10: 15.9",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  9.95,
+                  11.4,
+                  9.2,
+                  8.35
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "green",
+          "title" : "Air quality",
+          "url" : "https://maps.sensor.community/"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://data.sensor.community/airrohr/v1/sensor/12345/"
+      }
+    }
+  ]
+}

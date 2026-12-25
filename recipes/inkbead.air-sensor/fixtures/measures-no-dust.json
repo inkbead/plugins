@@ -1,0 +1,27 @@
+{
+  "title": "the sensor measures no dust",
+  "unverified": "A recorded answer with the values of another kind of sensor.",
+  "settings": {
+    "sensor": "12346"
+  },
+  "now": "2026-12-23T16:07:03Z",
+  "steps": [
+    {
+      "body": [
+        {
+          "timestamp": "2026-12-23 16:04:47",
+          "sensordatavalues": [
+            {
+              "value": "6.80",
+              "value_type": "temperature"
+            },
+            {
+              "value": "81.20",
+              "value_type": "humidity"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "steps" : [
+    {
+      "problem" : "Nothing found. Check: Universe ID",
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://games.roblox.com/v1/games/1234567890/favorites/count"
+      }
+    }
+  ]
+}

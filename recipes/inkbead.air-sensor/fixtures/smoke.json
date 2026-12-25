@@ -1,0 +1,64 @@
+{
+  "title": "it passes your limit",
+  "unverified": "A recorded answer with other numbers.",
+  "settings": {
+    "sensor": "12345",
+    "alertAbove": 35
+  },
+  "now": "2026-12-23T16:07:03Z",
+  "steps": [
+    {
+      "body": [
+        {
+          "timestamp": "2026-12-23 16:04:47",
+          "sensordatavalues": [
+            {
+              "value": "21.00",
+              "value_type": "P1"
+            },
+            {
+              "value": "12.40",
+              "value_type": "P2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "after": 600,
+      "body": [
+        {
+          "timestamp": "2026-12-23 16:04:47",
+          "sensordatavalues": [
+            {
+              "value": "61.90",
+              "value_type": "P1"
+            },
+            {
+              "value": "38.20",
+              "value_type": "P2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "after": 600,
+      "body": [
+        {
+          "timestamp": "2026-12-23 16:04:47",
+          "sensordatavalues": [
+            {
+              "value": "60.20",
+              "value_type": "P1"
+            },
+            {
+              "value": "36.90",
+              "value_type": "P2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

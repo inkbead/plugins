@@ -1,0 +1,77 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "members",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Members",
+                "type" : "stat",
+                "value" : "1"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Example Studio",
+                "type" : "stat",
+                "value" : "1"
+              },
+              {
+                "lines" : 1,
+                "text" : "members",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Example Studio",
+                "type" : "stat",
+                "value" : "1"
+              },
+              {
+                "lines" : 1,
+                "text" : "members",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  1
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "cyan",
+          "title" : "Example Studio",
+          "url" : "https://www.roblox.com/communities/1000000"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://groups.roblox.com/v1/groups/1000000"
+      }
+    }
+  ]
+}

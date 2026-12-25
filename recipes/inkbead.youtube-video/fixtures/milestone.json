@@ -1,0 +1,42 @@
+{
+  "title": "you reach 1,000 views",
+  "unverified": "Written from the contract of our cloud. The names and numbers are invented.",
+  "settings": {
+    "video": "https://youtu.be/aaaaaaaaaaa",
+    "milestone": 1000
+  },
+  "now": "2026-12-24T14:02:00Z",
+  "steps": [
+    {
+      "body": {
+        "video": {
+          "id": "aaaaaaaaaaa",
+          "title": "How I built it",
+          "channel": "My Channel",
+          "url": "https://www.youtube.com/watch?v=aaaaaaaaaaa",
+          "views": 980,
+          "likes": 61,
+          "comments": 4
+        },
+        "as_of": "2026-12-24T14:00:00.000Z",
+        "next": 300
+      }
+    },
+    {
+      "after": 300,
+      "body": {
+        "video": {
+          "id": "aaaaaaaaaaa",
+          "title": "How I built it",
+          "channel": "My Channel",
+          "url": "https://www.youtube.com/watch?v=aaaaaaaaaaa",
+          "views": 1016,
+          "likes": 64,
+          "comments": 4
+        },
+        "as_of": "2026-12-24T14:00:00.000Z",
+        "next": 300
+      }
+    }
+  ]
+}

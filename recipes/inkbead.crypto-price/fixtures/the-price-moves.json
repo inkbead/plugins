@@ -1,0 +1,82 @@
+{
+  "title": "the price moves",
+  "unverified": "The shape of a recorded answer, with invented prices.",
+  "now": "2026-12-24T18:23:51Z",
+  "steps": [
+    {
+      "body": {
+        "data": [
+          {
+            "id": "90",
+            "symbol": "BTC",
+            "name": "Bitcoin",
+            "nameid": "bitcoin",
+            "percent_change_24h": "2.1",
+            "price": "50000.123456789"
+          }
+        ],
+        "meta": {
+          "synced_at": "2026-12-24T18:23:01Z",
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "after": 1800,
+      "body": {
+        "data": [
+          {
+            "id": "90",
+            "symbol": "BTC",
+            "name": "Bitcoin",
+            "nameid": "bitcoin",
+            "percent_change_24h": "2.9168",
+            "price": "50400.5"
+          }
+        ],
+        "meta": {
+          "synced_at": "2026-12-24T18:53:02Z",
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "after": 1800,
+      "body": {
+        "data": [
+          {
+            "id": "90",
+            "symbol": "BTC",
+            "name": "Bitcoin",
+            "nameid": "bitcoin",
+            "percent_change_24h": "2.4057",
+            "price": "50150.25"
+          }
+        ],
+        "meta": {
+          "synced_at": "2026-12-24T19:23:01Z",
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "after": 1800,
+      "body": {
+        "data": [
+          {
+            "id": "90",
+            "symbol": "BTC",
+            "name": "Bitcoin",
+            "nameid": "bitcoin",
+            "percent_change_24h": "3.9382",
+            "price": "50900.75"
+          }
+        ],
+        "meta": {
+          "synced_at": "2026-12-24T19:53:03Z",
+          "currency": "USD"
+        }
+      }
+    }
+  ]
+}

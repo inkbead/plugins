@@ -1,0 +1,84 @@
+{
+  "steps" : [
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "threw: OpenAI refused the key. It must be an admin key that may read usage.",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "headers" : {
+            "Authorization" : "Bearer {{secrets.adminKey}}"
+          },
+          "method" : "GET",
+          "url" : "https://api.openai.com/v1/organization/costs?start_time=1797465600&bucket_width=1d&limit=7"
+        },
+        {
+          "headers" : {
+            "Authorization" : "Bearer {{secrets.adminKey}}"
+          },
+          "method" : "GET",
+          "url" : "https://api.openai.com/v1/organization/usage/completions?start_time=1797984000&bucket_width=1d&limit=1"
+        }
+      ],
+      "storage" : {
+
+      },
+      "widgets" : [
+
+      ]
+    },
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "threw: OpenAI refused the key. It must be an admin key that may read usage.",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "headers" : {
+            "Authorization" : "Bearer {{secrets.adminKey}}"
+          },
+          "method" : "GET",
+          "url" : "https://api.openai.com/v1/organization/costs?start_time=1797465600&bucket_width=1d&limit=7"
+        },
+        {
+          "headers" : {
+            "Authorization" : "Bearer {{secrets.adminKey}}"
+          },
+          "method" : "GET",
+          "url" : "https://api.openai.com/v1/organization/usage/completions?start_time=1797984000&bucket_width=1d&limit=1"
+        }
+      ],
+      "storage" : {
+
+      },
+      "widgets" : [
+
+      ]
+    }
+  ]
+}

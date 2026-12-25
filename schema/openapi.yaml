@@ -1,0 +1,1515 @@
+# Made by tools/schema/build.mjs. Change tools/schema/source/api.mjs.
+openapi: "3.1.0"
+info:
+  title: "Inkbead API"
+  version: "1"
+  description: |-
+    Put a card into the notch of a Mac, change it, end it, and hear which button was pressed.
+
+    Two servers take the same requests. The app answers programs on its own Mac. The cloud answers from anywhere, and hands everything on to the Macs of an account.
+
+    - **On the Mac**, the user finds the token in Settings > API. A program of the same user needs none on the Unix socket, `~/Library/Application Support/Inkbead/inkbead.sock`: `curl --unix-socket <socket> http://localhost/api/activities`. The app also has routes for its own command there. They can change at any time and are not described here.
+    - **In the cloud**, a key comes from the dashboard. A webhook address needs no account.
+
+    Fields, codes, events and templates may be added at any time, so skip what you do not know. A change that breaks something gets a new version number, which `GET /health` and the header `Inkbead-Api` say.
+
+    ## Limits
+
+    | For each sender | On the Mac | In the cloud |
+    |---|---|---|
+    | Bytes in one request | 65536 | 8192 |
+    | Cards at a time | 20 | 10 |
+    | Open event streams | 8 | 8 |
+    | Requests a second | 50 | 1 |
+    | New cards a minute | 120 | 60 |
+
+    ## Where the two differ
+
+    - On the Mac every path starts with `/api`, over HTTP and on the Unix socket. In the cloud none does.
+    - The Mac takes a local token (`ink_local_`) and needs none on the socket. The cloud takes a key (`ink_live_`, `ink_test_`).
+    - Only a cloud key has permissions: Push, Read and Actions. On the Mac `?scope=all`, on the socket, reaches the cards of every sender. Only those of our plugins for YouTube and Twitch are left out of the list and of the events: those services do not let us hand them on.
+    - The cloud counts all requests of a key together, 60 a minute. `/health` gives that as 1 a second and 60 new cards a minute. One Mac takes at most 180 pushes a minute, whoever sends them.
+    - The cloud takes `device` to choose a Mac, and adds it to events and to the cards it returns.
+    - The cloud says in `results` what happened on each Mac.
+    - The cloud answers 202 while every Mac is away, and holds the request for up to 24 hours.
+    - Only the cloud has a monthly allowance, and refuses with `allowance_exhausted` when it is used up.
+    - The app refuses a button that has no `url` unless a stream of the sender is open, with `no_delivery_route`. The cloud keeps each press for 24 hours, so a key with the permission Actions may send such buttons at any time. Without that permission it is refused in the same way.
+    - Events can be asked for again for 10 minutes on the Mac, and for 24 hours in the cloud.
+    - The cloud ignores `Inkbead-Hold`: no stream keeps a card alive there.
+    - The app takes a body only with `Content-Type: application/json`. The cloud looks at the body alone.
+    - The cloud also offers `/events` as a WebSocket.
+    - Only the app refuses requests that carry `Origin` or `Sec-Fetch-Site`, or a foreign `Host`.
+    - Widgets and `/sources` are only on the Mac.
+    - `/devices`, webhook addresses and callbacks are only in the cloud.
+    - On the socket any number of streams may be open, because every command there is the same sender.
+    - `POST /_test/tap` presses a button. It exists only in debug builds of the app that were started with `--test-mode`.
+  license:
+    name: "MIT"
+    identifier: "MIT"
+servers:
+  - url: "http://127.0.0.1:47317/api"
+    description: "The app on this Mac"
+  - url: "https://api.inkbead.app"
+    description: "The cloud"
+security:
+  - localToken: []
+  - cloudKey: []
+tags:
+  - name: "Cards"
+    description: "What is on the island."
+  - name: "Events"
+    description: "What the user did."
+  - name: "Home"
+    description: "Widgets on Home. On the Mac only."
+  - name: "Webhooks"
+    description: "Addresses for services that can only post."
+  - name: "About"
+    description: "Who you are and what you may do."
+paths:
+  "/activities":
+    post:
+      operationId: "push"
+      tags:
+        - "Cards"
+      summary: "Show a card"
+      description: "Shows a card, or replaces the one with the same `id`: what you leave out goes back to its default. To change some fields only, use PATCH. A cloud key needs the permission Push."
+      parameters:
+        - $ref: "#/components/parameters/Strict"
+        - $ref: "#/components/parameters/Device"
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/Hold"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              $ref: "#/components/schemas/Activity"
+            examples:
+              progress:
+                value:
+                  title: "Export"
+                  progress: 0.64
+                  status: "Rendering"
+              approval:
+                value:
+                  id: "agent-42"
+                  template: "approval"
+                  title: "Agent"
+                  subtitle: "Wants to run"
+                  detail: "npm test"
+                  state: "needs_action"
+                  actions:
+                    - id: "deny"
+                      label: "Deny"
+                    - id: "allow"
+                      label: "Allow once"
+      responses:
+        "200":
+          description: "The card as the app stored it."
+          headers:
+            Inkbead-Api:
+              $ref: "#/components/headers/Api"
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Written"
+        "202":
+          description: "From the cloud: no Mac is online. The card waits up to 24 hours, unless its `ttl` ends before."
+          headers:
+            Inkbead-Api:
+              $ref: "#/components/headers/Api"
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Written"
+        "400":
+          $ref: "#/components/responses/NotJSON"
+        "401":
+          $ref: "#/components/responses/Unauthorised"
+        "402":
+          $ref: "#/components/responses/LicenceRequired"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "413":
+          $ref: "#/components/responses/TooLarge"
+        "422":
+          $ref: "#/components/responses/Invalid"
+        "429":
+          $ref: "#/components/responses/TooMany"
+    get:
+      operationId: "list"
+      tags:
+        - "Cards"
+      summary: "List your cards"
+      description: "Your live cards, the newest first. You never see another sender's. A cloud key needs the permission Read."
+      parameters:
+        - $ref: "#/components/parameters/Device"
+      responses:
+        "200":
+          description: "Your cards."
+          headers:
+            Inkbead-Api:
+              $ref: "#/components/headers/Api"
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Cards"
+        "401":
+          $ref: "#/components/responses/Unauthorised"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "429":
+          $ref: "#/components/responses/TooMany"
+  "/activities/{id}":
+    parameters:
+      - $ref: "#/components/parameters/Id"
+    get:
+      operationId: "get"
+      tags:
+        - "Cards"
+      summary: "One card"
+      description: "A cloud key needs the permission Read."
+      parameters:
+        - $ref: "#/components/parameters/Device"
+      responses:
+        "200":
+          description: "The card."
+          headers:
+            Inkbead-Api:
+              $ref: "#/components/headers/Api"
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Card"
+        "401":
+          $ref: "#/components/responses/Unauthorised"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/TooMany"
+    patch:
+      operationId: "update"
+      tags:
+        - "Cards"
+      summary: "Change a card"
+      description: "Changes the fields you send and keeps the rest. `null` puts a field back to its default. The whole card has to be right afterwards. A cloud key needs the permission Push."
+      parameters:
+        - $ref: "#/components/parameters/Strict"
+        - $ref: "#/components/parameters/Device"
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/Hold"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              $ref: "#/components/schemas/Patch"
+            examples:
+              progress:
+                value:
+                  progress: 0.9
+                  value: "90%"
+              "take a field away":
+                value:
+                  detail: null
+      responses:
+        "200":
+          description: "The whole card after the change."
+          headers:
+            Inkbead-Api:
+              $ref: "#/components/headers/Api"
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Written"
+        "202":
+          description: "From the cloud: no Mac is online. The change waits. The answer has only `id`, `warnings` and `results`, because the cloud keeps no cards."
+          headers:
+            Inkbead-Api:
+              $ref: "#/components/headers/Api"
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Waiting"
+        "400":
+          $ref: "#/components/responses/NotJSON"
+        "401":
+          $ref: "#/components/responses/Unauthorised"
+        "402":
+          $ref: "#/components/responses/LicenceRequired"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "413":
+          $ref: "#/components/responses/TooLarge"
+        "422":
+          $ref: "#/components/responses/Invalid"
+        "429":
+          $ref: "#/components/responses/TooMany"
+    delete:
+      operationId: "end"
+      tags:
+        - "Cards"
+      summary: "End a card"
+      description: "The card shows a tick or a cross for a moment and goes. Ending it again within 60 seconds is no error. A cloud key needs the permission Push."
+      parameters:
+        - $ref: "#/components/parameters/State"
+        - $ref: "#/components/parameters/Device"
+      responses:
+        "200":
+          description: "Ended."
+          headers:
+            Inkbead-Api:
+              $ref: "#/components/headers/Api"
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Done"
+        "202":
+          description: "From the cloud: no Mac is online. The end waits."
+          headers:
+            Inkbead-Api:
+              $ref: "#/components/headers/Api"
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Done"
+        "401":
+          $ref: "#/components/responses/Unauthorised"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/Invalid"
+        "429":
+          $ref: "#/components/responses/TooMany"
+  "/events":
+    get:
+      operationId: "events"
+      tags:
+        - "Events"
+      summary: "Hear what the user did"
+      description: |-
+        A stream that stays open. Each message is one Event, and the first is always `hello`. A comment, `: ping`, comes every 30 seconds.
+
+        On the Mac, open it before you push a card with buttons: the app refuses buttons that nobody listens for. When the connection breaks, open it again with the last `event_id` as `Last-Event-ID` and nothing is lost. The cloud gives one with `hello` too.
+
+        In the cloud one stream is for one Mac, so give `device` when your key reaches several. An event `devices` says that it may reach other Macs now: ask `GET /devices` again. The cloud closes a stream on which nothing happened for 5 minutes: open it again in the same way. A WebSocket on the same address stays open. It gets the same events, one in each message, and answers the text `ping` with `pong`. A cloud key needs the permission Actions.
+      parameters:
+        - $ref: "#/components/parameters/Activity"
+        - $ref: "#/components/parameters/Types"
+        - $ref: "#/components/parameters/LastEventID"
+        - $ref: "#/components/parameters/LastEvent"
+        - $ref: "#/components/parameters/Device"
+      responses:
+        "101":
+          description: "From the cloud: the WebSocket is open."
+        "200":
+          description: "The stream. The `data` of each message is one Event."
+          headers:
+            Inkbead-Api:
+              $ref: "#/components/headers/Api"
+          content:
+            "text/event-stream":
+              schema:
+                type: "string"
+              example: |+
+                event: hello
+                data: {"type":"hello","stream":"s_9c41","api":1,"event_id":"evt_01JFK1"}
+
+                id: evt_01JFK2
+                event: action
+                data: {"type":"action","activity":"agent-42","action":"allow","event_id":"evt_01JFK2","at":"2026-12-21T19:30:00Z"}
+
+        "401":
+          $ref: "#/components/responses/Unauthorised"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "422":
+          $ref: "#/components/responses/Invalid"
+        "429":
+          $ref: "#/components/responses/TooMany"
+  "/widgets":
+    servers:
+      - url: "http://127.0.0.1:47317/api"
+        description: "Only the app on the Mac."
+    get:
+      operationId: "listWidgets"
+      tags:
+        - "Home"
+      summary: "List your widgets"
+      security:
+        - localToken: []
+      description: "Every widget you offered, whether the user has placed it or not."
+      responses:
+        "200":
+          description: "Your widgets."
+          headers:
+            Inkbead-Api:
+              $ref: "#/components/headers/Api"
+          content:
+            "application/json":
+              schema:
+                description: "Your widgets."
+                type: "object"
+                required:
+                  - "widgets"
+                properties:
+                  widgets:
+                    description: "Each widget."
+                    type: "array"
+                    items:
+                      $ref: "#/components/schemas/Widget"
+        "401":
+          $ref: "#/components/responses/Unauthorised"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+    put:
+      operationId: "setWidgetByBody"
+      tags:
+        - "Home"
+      summary: "Offer a widget, with its id in the body"
+      security:
+        - localToken: []
+      description: "The same as `PUT /widgets/{id}`, with the `id` beside the other fields."
+      parameters:
+        - $ref: "#/components/parameters/Strict"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              $ref: "#/components/schemas/Widget"
+      responses:
+        "200":
+          description: "The widget as the app stored it."
+          headers:
+            Inkbead-Api:
+              $ref: "#/components/headers/Api"
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/WrittenWidget"
+        "400":
+          $ref: "#/components/responses/NotJSON"
+        "401":
+          $ref: "#/components/responses/Unauthorised"
+        "402":
+          $ref: "#/components/responses/LicenceRequired"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "413":
+          $ref: "#/components/responses/TooLarge"
+        "422":
+          $ref: "#/components/responses/Invalid"
+        "429":
+          $ref: "#/components/responses/TooMany"
+    delete:
+      operationId: "removeWidgets"
+      tags:
+        - "Home"
+      summary: "Take all your widgets back"
+      security:
+        - localToken: []
+      description: "None is there any more, on Home or in the list."
+      responses:
+        "200":
+          description: "Gone, or there were none."
+          headers:
+            Inkbead-Api:
+              $ref: "#/components/headers/Api"
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Done"
+        "401":
+          $ref: "#/components/responses/Unauthorised"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  "/widgets/{id}":
+    servers:
+      - url: "http://127.0.0.1:47317/api"
+        description: "Only the app on the Mac."
+    parameters:
+      - $ref: "#/components/parameters/Id"
+    get:
+      operationId: "getWidget"
+      tags:
+        - "Home"
+      summary: "One widget"
+      security:
+        - localToken: []
+      description: "As the app stored it."
+      responses:
+        "200":
+          description: "The widget."
+          headers:
+            Inkbead-Api:
+              $ref: "#/components/headers/Api"
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Widget"
+        "401":
+          $ref: "#/components/responses/Unauthorised"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    put:
+      operationId: "setWidget"
+      tags:
+        - "Home"
+      summary: "Offer a widget, or change it"
+      security:
+        - localToken: []
+      description: "The widget appears in the list of widgets, and on Home once the user has placed it: a sender cannot put itself there. It stays until you take it back. Sending the same id again replaces all of it. At most 10 for each sender."
+      parameters:
+        - $ref: "#/components/parameters/Strict"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              $ref: "#/components/schemas/Widget"
+      responses:
+        "200":
+          description: "The widget as the app stored it."
+          headers:
+            Inkbead-Api:
+              $ref: "#/components/headers/Api"
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/WrittenWidget"
+        "400":
+          $ref: "#/components/responses/NotJSON"
+        "401":
+          $ref: "#/components/responses/Unauthorised"
+        "402":
+          $ref: "#/components/responses/LicenceRequired"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "413":
+          $ref: "#/components/responses/TooLarge"
+        "422":
+          $ref: "#/components/responses/Invalid"
+        "429":
+          $ref: "#/components/responses/TooMany"
+    delete:
+      operationId: "removeWidget"
+      tags:
+        - "Home"
+      summary: "Take a widget back"
+      security:
+        - localToken: []
+      description: "It goes from Home and from the list of widgets."
+      responses:
+        "200":
+          description: "Gone."
+          headers:
+            Inkbead-Api:
+              $ref: "#/components/headers/Api"
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Done"
+        "401":
+          $ref: "#/components/responses/Unauthorised"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  "/hooks/{plugin}":
+    servers:
+      - url: "http://127.0.0.1:47317/api"
+        description: "Only the app on the Mac."
+    parameters:
+      - name: "plugin"
+        in: "path"
+        required: true
+        description: "The id of the plugin, such as example.build-status."
+        schema:
+          type: "string"
+    post:
+      operationId: "deliverLocally"
+      tags:
+        - "Webhooks"
+      summary: "Hand a webhook to a plugin on this Mac"
+      security:
+        - localToken: []
+      description: "The plugin gets the body and headers as if the service had sent them through the cloud, so a webhook can be tried without one. It checks a signature here too: send the headers of the service with the body."
+      requestBody:
+        description: "What the service would send."
+        required: true
+        content:
+          "application/json":
+            schema: {}
+      responses:
+        "200":
+          description: "The plugin has it, or had it before."
+          headers:
+            Inkbead-Api:
+              $ref: "#/components/headers/Api"
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Done"
+        "400":
+          $ref: "#/components/responses/NotJSON"
+        "401":
+          $ref: "#/components/responses/Unauthorised"
+        "402":
+          $ref: "#/components/responses/LicenceRequired"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          description: "No plugin of this id takes webhooks now."
+          headers:
+            Inkbead-Api:
+              $ref: "#/components/headers/Api"
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          $ref: "#/components/responses/TooLarge"
+        "429":
+          $ref: "#/components/responses/TooMany"
+  "/h/{secret}":
+    servers:
+      - url: "https://in.inkbead.app"
+        description: "The address for webhooks."
+    parameters:
+      - name: "secret"
+        in: "path"
+        required: true
+        description: "The secret of the webhook. It starts with ink_wh_. Whoever has the address can post, so keep it to yourself."
+        schema:
+          type: "string"
+    post:
+      operationId: "deliver"
+      summary: "Post to a webhook address"
+      security: []
+      tags:
+        - "Webhooks"
+      description: |-
+        For services that can only call an address. The user makes the address in Settings > Cloud, and chooses what it takes: a card, or anything a service sends, for a recipe or plugin to read. A card may be 8 KB, anything else 256 KB.
+
+        Without the switch "May alert" a high priority becomes normal. Without "Allow buttons" a card with buttons is refused.
+      requestBody:
+        description: "A card, or whatever the service sends."
+        content:
+          "application/json":
+            schema:
+              $ref: "#/components/schemas/Activity"
+            example:
+              title: "Export"
+              progress: 0.64
+              status: "Rendering"
+          "*/*":
+            schema: {}
+      responses:
+        "200":
+          description: "Taken. 200 whether it was shown at once or waits for the Mac, because the sender did its part."
+          headers:
+            Inkbead-Api:
+              $ref: "#/components/headers/Api"
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Delivery"
+        "400":
+          $ref: "#/components/responses/NotJSON"
+        "401":
+          $ref: "#/components/responses/Unauthorised"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "413":
+          $ref: "#/components/responses/TooLarge"
+        "422":
+          $ref: "#/components/responses/Invalid"
+        "429":
+          $ref: "#/components/responses/TooMany"
+  "/h":
+    servers:
+      - url: "https://in.inkbead.app"
+        description: "The address for webhooks."
+    post:
+      operationId: "deliverWithHeader"
+      summary: "Post to a webhook, with the secret in a header"
+      security:
+        - webhookSecret: []
+      tags:
+        - "Webhooks"
+      description: "The same as `/h/{secret}`, for services that can set a header. Better where you have the choice, because addresses end up in logs."
+      requestBody:
+        description: "A card, or whatever the service sends."
+        content:
+          "application/json":
+            schema:
+              $ref: "#/components/schemas/Activity"
+            example:
+              title: "Export"
+              progress: 0.64
+              status: "Rendering"
+          "*/*":
+            schema: {}
+      responses:
+        "200":
+          description: "Taken. 200 whether it was shown at once or waits for the Mac, because the sender did its part."
+          headers:
+            Inkbead-Api:
+              $ref: "#/components/headers/Api"
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Delivery"
+        "400":
+          $ref: "#/components/responses/NotJSON"
+        "401":
+          $ref: "#/components/responses/Unauthorised"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "413":
+          $ref: "#/components/responses/TooLarge"
+        "422":
+          $ref: "#/components/responses/Invalid"
+        "429":
+          $ref: "#/components/responses/TooMany"
+  "/health":
+    get:
+      operationId: "health"
+      tags:
+        - "About"
+      summary: "Who you are and what you may send"
+      description: "Without a token it only says that the server is there. With one it also says as whom you send, and what this server can draw and takes."
+      security:
+        - {}
+        - localToken: []
+        - cloudKey: []
+      responses:
+        "200":
+          description: "The server is there."
+          headers:
+            Inkbead-Api:
+              $ref: "#/components/headers/Api"
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Health"
+        "401":
+          $ref: "#/components/responses/Unauthorised"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  "/sources":
+    servers:
+      - url: "http://127.0.0.1:47317/api"
+        description: "Only the app on the Mac."
+    get:
+      operationId: "sources"
+      tags:
+        - "About"
+      summary: "What the user set for you"
+      security:
+        - localToken: []
+      description: "Your own entry in Settings > Sources: whether the user muted you, and how many cards you have."
+      responses:
+        "200":
+          description: "Your entry."
+          headers:
+            Inkbead-Api:
+              $ref: "#/components/headers/Api"
+          content:
+            "application/json":
+              schema:
+                description: "Your entry."
+                type: "object"
+                required:
+                  - "sources"
+                properties:
+                  sources:
+                    description: "One entry, yours."
+                    type: "array"
+                    items:
+                      $ref: "#/components/schemas/SourceRecord"
+        "401":
+          $ref: "#/components/responses/Unauthorised"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  "/devices":
+    servers:
+      - url: "https://api.inkbead.app"
+        description: "Only the cloud."
+    get:
+      operationId: "devices"
+      tags:
+        - "About"
+      summary: "The Macs your key reaches"
+      security:
+        - cloudKey: []
+      description: "Any key may ask."
+      responses:
+        "200":
+          description: "The Macs."
+          headers:
+            Inkbead-Api:
+              $ref: "#/components/headers/Api"
+          content:
+            "application/json":
+              schema:
+                description: "The Macs."
+                type: "object"
+                required:
+                  - "devices"
+                properties:
+                  devices:
+                    description: "Each Mac."
+                    type: "array"
+                    items:
+                      $ref: "#/components/schemas/Device"
+        "401":
+          $ref: "#/components/responses/Unauthorised"
+        "429":
+          $ref: "#/components/responses/TooMany"
+webhooks:
+  callback:
+    post:
+      operationId: "callback"
+      tags:
+        - "Events"
+      summary: "The cloud calls you"
+      description: |-
+        For a key or a webhook with a callback address. The cloud posts every press of a button, and every card that the user dismissed or that ran out of time. It is signed as Standard Webhooks says: the header `webhook-signature` has `v1,` and the HMAC-SHA256, in base64, of the id, the timestamp and the body with a dot between them. The key is what follows `whsec_` in the callback secret, which is base64 too. Refuse a timestamp older than five minutes.
+
+        Answer with any 2xx within 5 seconds. Otherwise the cloud tries twice more, after 8 and 12 seconds. It gives up on an address that failed for 20 events in a row, until somebody switches it on again in the dashboard.
+      security: []
+      parameters:
+        - name: "webhook-id"
+          in: "header"
+          description: "The id of the event. The same for each try."
+          schema:
+            type: "string"
+          required: true
+        - name: "webhook-timestamp"
+          in: "header"
+          description: "When it was sent, in seconds since 1970."
+          schema:
+            type: "string"
+          required: true
+        - name: "webhook-signature"
+          in: "header"
+          description: "One signature, or two with a space between while the secret is being changed."
+          schema:
+            type: "string"
+          required: true
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              $ref: "#/components/schemas/Event"
+            examples:
+              action:
+                value:
+                  type: "action"
+                  activity: "agent-42"
+                  action: "allow"
+                  event_id: "evt_01JFK2"
+                  at: "2026-12-21T19:30:00Z"
+                  device: "mac_studio"
+      responses:
+        "2XX":
+          description: "You have it."
+components:
+  securitySchemes:
+    localToken:
+      type: "http"
+      scheme: "bearer"
+      description: "The token of the app, ink_local_…, from Settings > API. It works on that Mac only."
+    cloudKey:
+      type: "http"
+      scheme: "bearer"
+      description: "A key from the dashboard. ink_live_… reaches Macs, ink_test_… only the preview in the dashboard."
+    webhookSecret:
+      type: "http"
+      scheme: "bearer"
+      description: "The secret of a webhook, ink_wh_…."
+  headers:
+    Api:
+      description: "The version of the API."
+      schema:
+        type: "integer"
+        const: 1
+    RetryAfter:
+      description: "Seconds to wait. Only with `rate_limited` and `allowance_exhausted`."
+      schema:
+        type: "integer"
+  parameters:
+    Id:
+      name: "id"
+      in: "path"
+      required: true
+      description: "The id you gave it."
+      schema:
+        type: "string"
+        pattern: "^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$"
+    Strict:
+      name: "strict"
+      in: "query"
+      description: "`1` refuses with a 422 what would otherwise be a warning, such as a field name with a slip. For while you are writing."
+      schema:
+        type: "string"
+        enum:
+          - "1"
+    State:
+      name: "state"
+      in: "query"
+      description: "How it ended. `none` takes it away with no tick or cross."
+      schema:
+        type: "string"
+        enum:
+          - "done"
+          - "failed"
+          - "none"
+        default: "done"
+    Device:
+      name: "device"
+      in: "query"
+      description: "In the cloud only: the id or name of one Mac. All of them unless you say otherwise."
+      schema:
+        type: "string"
+    Activity:
+      name: "activity"
+      in: "query"
+      description: "Only events of this card."
+      schema:
+        type: "string"
+    Types:
+      name: "types"
+      in: "query"
+      description: "Only these events, with commas between, such as `action,dismiss`. In the cloud `devices` has to be named too, or you do not hear of a new Mac."
+      schema:
+        type: "string"
+    LastEvent:
+      name: "last_event_id"
+      in: "query"
+      description: "In the cloud only: the same as the header `Last-Event-ID`, for a client that cannot set headers."
+      schema:
+        type: "string"
+    LastEventID:
+      name: "Last-Event-ID"
+      in: "header"
+      description: "The last event you saw. You get those that came after it, as long as they are kept: 10 minutes on the Mac, 24 hours in the cloud, and at most 100. Otherwise the first event is `reset`."
+      schema:
+        type: "string"
+    IdempotencyKey:
+      name: "Idempotency-Key"
+      in: "header"
+      description: "Any text of yours for this one push. For 10 minutes the same text gets the first answer again and changes nothing, so a push can safely be tried twice."
+      schema:
+        type: "string"
+    Hold:
+      name: "Inkbead-Hold"
+      in: "header"
+      description: "On the Mac only: the id of a stream, from its `hello`. The card ends when that stream has been closed for 10 seconds, so none stays behind when your program dies."
+      schema:
+        type: "string"
+  responses:
+    NotJSON:
+      description: "The body is not a JSON object."
+      headers:
+        Inkbead-Api:
+          $ref: "#/components/headers/Api"
+      content:
+        "application/json":
+          schema:
+            $ref: "#/components/schemas/Error"
+    Unauthorised:
+      description: "The token or key is missing, wrong or revoked."
+      headers:
+        Inkbead-Api:
+          $ref: "#/components/headers/Api"
+      content:
+        "application/json":
+          schema:
+            $ref: "#/components/schemas/Error"
+    LicenceRequired:
+      description: "On the Mac: the trial has ended and there is no licence."
+      headers:
+        Inkbead-Api:
+          $ref: "#/components/headers/Api"
+      content:
+        "application/json":
+          schema:
+            $ref: "#/components/schemas/Error"
+    Forbidden:
+      description: "Not allowed. `reason` says why: on the Mac also when a web page asks (`origin`), in the cloud when the key lacks the permission (`scope`) or cannot reach the Mac (`device`)."
+      headers:
+        Inkbead-Api:
+          $ref: "#/components/headers/Api"
+      content:
+        "application/json":
+          schema:
+            $ref: "#/components/schemas/Error"
+    NotFound:
+      description: "Nothing of yours has this id. What another sender has is not found either."
+      headers:
+        Inkbead-Api:
+          $ref: "#/components/headers/Api"
+      content:
+        "application/json":
+          schema:
+            $ref: "#/components/schemas/Error"
+    TooLarge:
+      description: "The body is too large. `limit` says how many bytes are allowed."
+      headers:
+        Inkbead-Api:
+          $ref: "#/components/headers/Api"
+      content:
+        "application/json":
+          schema:
+            $ref: "#/components/schemas/Error"
+    Invalid:
+      description: "A field is wrong: `field` names it, and `errors` lists them all when there are several. Or a button has no `url` and nobody listens for its press (`no_delivery_route`)."
+      headers:
+        Inkbead-Api:
+          $ref: "#/components/headers/Api"
+      content:
+        "application/json":
+          schema:
+            $ref: "#/components/schemas/Error"
+    TooMany:
+      description: "`rate_limited`: wait as many seconds as `Retry-After` says. `too_many_live`: end a card first, and do not try again before. `allowance_exhausted`, in the cloud: this month's pushes are used up."
+      headers:
+        Inkbead-Api:
+          $ref: "#/components/headers/Api"
+        Retry-After:
+          $ref: "#/components/headers/RetryAfter"
+      content:
+        "application/json":
+          schema:
+            $ref: "#/components/schemas/Error"
+  schemas:
+    Activity:
+      $ref: "./activity.schema.json"
+    Widget:
+      $ref: "./widget.schema.json"
+    Event:
+      $ref: "./event.schema.json"
+    Error:
+      $ref: "./error.schema.json"
+    Patch:
+      description: "The fields to change. null puts a field back to its default."
+      type: "object"
+      properties:
+        title:
+          $ref: "./activity.schema.json#/properties/title"
+        subtitle:
+          $ref: "./activity.schema.json#/properties/subtitle"
+        detail:
+          $ref: "./activity.schema.json#/properties/detail"
+        value:
+          $ref: "./activity.schema.json#/properties/value"
+        progress:
+          $ref: "./activity.schema.json#/properties/progress"
+        template:
+          $ref: "./activity.schema.json#/properties/template"
+        icon:
+          $ref: "./activity.schema.json#/properties/icon"
+        tint:
+          $ref: "./activity.schema.json#/properties/tint"
+        state:
+          $ref: "./activity.schema.json#/properties/state"
+        actions:
+          $ref: "./activity.schema.json#/properties/actions"
+        priority:
+          $ref: "./activity.schema.json#/properties/priority"
+        ttl:
+          $ref: "./activity.schema.json#/properties/ttl"
+        url:
+          $ref: "./activity.schema.json#/properties/url"
+        status:
+          $ref: "./activity.schema.json#/properties/status"
+        history:
+          $ref: "./activity.schema.json#/properties/history"
+        steps:
+          $ref: "./activity.schema.json#/properties/steps"
+        timer:
+          $ref: "./activity.schema.json#/properties/timer"
+        score:
+          $ref: "./activity.schema.json#/properties/score"
+        layout:
+          $ref: "./activity.schema.json#/properties/layout"
+        group:
+          $ref: "./activity.schema.json#/properties/group"
+        sound:
+          $ref: "./activity.schema.json#/properties/sound"
+        sensitive:
+          $ref: "./activity.schema.json#/properties/sensitive"
+        device:
+          $ref: "./activity.schema.json#/properties/device"
+        v:
+          $ref: "./activity.schema.json#/properties/v"
+    Card:
+      description: "A card as the app stored it: what you sent, what the app filled in, and who you are."
+      allOf:
+        - $ref: "#/components/schemas/Activity"
+        - type: "object"
+          required:
+            - "id"
+            - "title"
+            - "state"
+            - "template"
+            - "source"
+            - "created_at"
+            - "updated_at"
+          properties:
+            source:
+              $ref: "#/components/schemas/Source"
+            created_at:
+              description: "When the card was made."
+              type: "string"
+              format: "date-time"
+            updated_at:
+              description: "When it last changed."
+              type: "string"
+              format: "date-time"
+            device:
+              description: "From the cloud, in a list: the Mac that shows it."
+              type: "string"
+    Written:
+      description: "The card, and what the server has to say about your request."
+      allOf:
+        - $ref: "#/components/schemas/Card"
+        - $ref: "#/components/schemas/Remarks"
+    WrittenWidget:
+      description: "The widget, and what the app has to say about your request."
+      allOf:
+        - $ref: "#/components/schemas/Widget"
+        - description: "Remarks."
+          type: "object"
+          required:
+            - "warnings"
+          properties:
+            warnings:
+              description: "What the app skipped or replaced. Empty when all is well."
+              type: "array"
+              items:
+                $ref: "#/components/schemas/Warning"
+    Waiting:
+      description: "What the cloud knows of a change that waits."
+      allOf:
+        - description: "The card."
+          type: "object"
+          required:
+            - "id"
+          properties:
+            id:
+              description: "The id of the card."
+              type: "string"
+        - $ref: "#/components/schemas/Remarks"
+    Remarks:
+      description: "What the server has to say about your request."
+      type: "object"
+      required:
+        - "warnings"
+      properties:
+        warnings:
+          description: "What the app skipped or replaced. Empty when all is well."
+          type: "array"
+          items:
+            $ref: "#/components/schemas/Warning"
+        suppressed:
+          description: "true when the user dismissed this card. What you send is kept but not shown, until you end the card or send nothing for 15 minutes."
+          type: "boolean"
+        results:
+          description: "From the cloud only: what happened on each Mac."
+          type: "array"
+          items:
+            $ref: "#/components/schemas/Result"
+    Warning:
+      description: "Something the app skipped or replaced."
+      type: "object"
+      required:
+        - "code"
+      properties:
+        code:
+          description: "What it is about. More codes may come."
+          anyOf:
+            - enum:
+                - "unknown_field"
+                - "ignored_field"
+                - "unknown_template"
+                - "unknown_block"
+                - "unknown_icon"
+                - "image_skipped"
+                - "newer_schema"
+                - null
+              enumDescriptions:
+                - "A field nobody knows. Often a slip."
+                - "A field that means nothing here, or a value that is not known."
+                - "Drawn as status."
+                - "Its fallback text is drawn, or nothing."
+                - "The template's own icon is drawn."
+                - "An image that a rule keeps from being loaded: a link sent it, the user has not switched pictures on for this sender, or it is a fifth address in one run of a card."
+                - "The card is for a newer app."
+                - "Left out."
+              errorMessage: "Not a known warning."
+            - type: "string"
+              deprecationMessage: "Not a known warning."
+              x-code: "hint"
+        field:
+          description: "The field it is about."
+          type: "string"
+        message:
+          description: "In words."
+          type: "string"
+    Result:
+      description: "What happened on one Mac."
+      type: "object"
+      required:
+        - "device"
+        - "status"
+      properties:
+        device:
+          description: "The name of the Mac."
+          type: "string"
+        status:
+          description: "delivered; queued, because the Mac is away; dropped, because it is away and may not keep cards; failed, with the error; offline, in a list."
+          type: "string"
+        error:
+          description: "Why it failed."
+          type: "object"
+          required:
+            - "code"
+          properties:
+            code:
+              description: "What went wrong, for a program. More codes may come."
+              anyOf:
+                - enum:
+                    - "invalid_json"
+                    - "unauthorised"
+                    - "licence_required"
+                    - "forbidden"
+                    - "not_found"
+                    - "payload_too_large"
+                    - "invalid_field"
+                    - "no_delivery_route"
+                    - "rate_limited"
+                    - "too_many_live"
+                    - "allowance_exhausted"
+                    - "refused"
+                    - "internal"
+                  enumDescriptions:
+                    - "The body is not a JSON object."
+                    - "The token or key is missing, wrong or revoked."
+                    - "The trial of the app has ended."
+                    - "Not allowed. reason says why."
+                    - "No live card of yours has this id, or there is no such address."
+                    - "The body has more than limit bytes."
+                    - "A field is wrong. field says which."
+                    - "A button has no url, and nothing listens for its press."
+                    - "Too many requests. Wait as many seconds as the header Retry-After says."
+                    - "Too many cards at a time. Waiting does not help: end one."
+                    - "This month's pushes are used up. From the cloud only."
+                    - "The Mac refused the card. From the cloud only."
+                    - "Something went wrong on the server's side."
+                  errorMessage: "Not a known code."
+                - type: "string"
+                  deprecationMessage: "Not a known code."
+                  x-code: "hint"
+            field:
+              description: "The field that is wrong, such as actions[1].label."
+              type: "string"
+            message:
+              description: "What went wrong, for a person."
+              type: "string"
+            limit:
+              description: "The most that is allowed, where the error is about a limit."
+              type: "integer"
+            reason:
+              description: "With the code forbidden: why. More reasons may come."
+              anyOf:
+                - enum:
+                    - "scope"
+                    - "device"
+                    - "source_capped"
+                    - "origin"
+                    - "host"
+                    - "owner_only"
+                    - "revoked"
+                    - "signature"
+                  enumDescriptions:
+                    - "The key does not have the permission."
+                    - "The key cannot reach this Mac."
+                    - "This kind of sender may not do it."
+                    - "The request came from a web page."
+                    - "The header Host names another server."
+                    - "Only the app's own command may do it."
+                    - "The user revoked this sender."
+                    - "The signature of the webhook is missing, wrong or too old."
+                  errorMessage: "Not a known reason."
+                - type: "string"
+                  deprecationMessage: "Not a known reason."
+                  x-code: "hint"
+            errors:
+              description: "Every wrong field, when there are several."
+              type: "array"
+              items:
+                description: "One wrong field."
+                type: "object"
+                required:
+                  - "code"
+                  - "message"
+                properties:
+                  code:
+                    description: "What went wrong, for a program. More codes may come."
+                    anyOf:
+                      - enum:
+                          - "invalid_json"
+                          - "unauthorised"
+                          - "licence_required"
+                          - "forbidden"
+                          - "not_found"
+                          - "payload_too_large"
+                          - "invalid_field"
+                          - "no_delivery_route"
+                          - "rate_limited"
+                          - "too_many_live"
+                          - "allowance_exhausted"
+                          - "refused"
+                          - "internal"
+                        enumDescriptions:
+                          - "The body is not a JSON object."
+                          - "The token or key is missing, wrong or revoked."
+                          - "The trial of the app has ended."
+                          - "Not allowed. reason says why."
+                          - "No live card of yours has this id, or there is no such address."
+                          - "The body has more than limit bytes."
+                          - "A field is wrong. field says which."
+                          - "A button has no url, and nothing listens for its press."
+                          - "Too many requests. Wait as many seconds as the header Retry-After says."
+                          - "Too many cards at a time. Waiting does not help: end one."
+                          - "This month's pushes are used up. From the cloud only."
+                          - "The Mac refused the card. From the cloud only."
+                          - "Something went wrong on the server's side."
+                        errorMessage: "Not a known code."
+                      - type: "string"
+                        deprecationMessage: "Not a known code."
+                        x-code: "hint"
+                  field:
+                    description: "The field that is wrong, such as actions[1].label."
+                    type: "string"
+                  message:
+                    description: "What went wrong, for a person."
+                    type: "string"
+                  limit:
+                    description: "The most that is allowed, where the error is about a limit."
+                    type: "integer"
+                  reason:
+                    description: "With the code forbidden: why. More reasons may come."
+                    anyOf:
+                      - enum:
+                          - "scope"
+                          - "device"
+                          - "source_capped"
+                          - "origin"
+                          - "host"
+                          - "owner_only"
+                          - "revoked"
+                          - "signature"
+                        enumDescriptions:
+                          - "The key does not have the permission."
+                          - "The key cannot reach this Mac."
+                          - "This kind of sender may not do it."
+                          - "The request came from a web page."
+                          - "The header Host names another server."
+                          - "Only the app's own command may do it."
+                          - "The user revoked this sender."
+                          - "The signature of the webhook is missing, wrong or too old."
+                        errorMessage: "Not a known reason."
+                      - type: "string"
+                        deprecationMessage: "Not a known reason."
+                        x-code: "hint"
+            resets_at:
+              description: "With allowance_exhausted: when the next month begins."
+              type: "string"
+              format: "date-time"
+    Cards:
+      description: "Your cards."
+      type: "object"
+      required:
+        - "activities"
+      properties:
+        activities:
+          description: "Each card."
+          type: "array"
+          items:
+            $ref: "#/components/schemas/Card"
+        results:
+          description: "From the cloud only: which Macs answered."
+          type: "array"
+          items:
+            $ref: "#/components/schemas/Result"
+    Done:
+      description: "It worked."
+      type: "object"
+      required:
+        - "ok"
+      properties:
+        ok:
+          description: "true."
+          const: true
+        results:
+          description: "From the cloud only: what happened on each Mac."
+          type: "array"
+          items:
+            $ref: "#/components/schemas/Result"
+    Delivery:
+      description: "What became of a delivery."
+      type: "object"
+      required:
+        - "status"
+      properties:
+        ok:
+          description: "true."
+          const: true
+        status:
+          description: "sent, queued while the Mac is away, or dropped."
+          type: "string"
+        id:
+          description: "The id of the card. Only for a webhook that takes cards."
+          type: "string"
+        warnings:
+          description: "What the cloud skipped or replaced. Only for a webhook that takes cards."
+          type: "array"
+          items:
+            $ref: "#/components/schemas/Warning"
+        code:
+          description: "allowance_exhausted when this month's pushes are used up. Still a 200: a service that sees errors stops sending."
+          type: "string"
+        resets_at:
+          description: "With allowance_exhausted: when the next month begins."
+          type: "string"
+          format: "date-time"
+    Source:
+      description: "Who sent it. The app sets this and shows it on the card."
+      type: "object"
+      required:
+        - "id"
+        - "kind"
+        - "name"
+      properties:
+        id:
+          description: "The sender, such as cli, token:default or plugin:example.weather."
+          type: "string"
+        kind:
+          description: "What kind of sender: cli, token, plugin, recipe, script, cloud_key, webhook, url_app, automation or builtin."
+          type: "string"
+        name:
+          description: "The name the user sees."
+          type: "string"
+    SourceRecord:
+      description: "One sender."
+      type: "object"
+      required:
+        - "source"
+        - "muted"
+        - "live"
+      properties:
+        source:
+          $ref: "#/components/schemas/Source"
+        muted:
+          description: "true when the user muted it."
+          type: "boolean"
+        live:
+          description: "Its cards right now."
+          type: "integer"
+    Device:
+      description: "One Mac."
+      type: "object"
+      required:
+        - "id"
+        - "slug"
+        - "name"
+        - "online"
+        - "agreement_key"
+      properties:
+        id:
+          description: "Its id for ever."
+          type: "string"
+        slug:
+          description: "Its name in requests. The user can change it."
+          type: "string"
+        name:
+          description: "Its name for people."
+          type: "string"
+        online:
+          description: "true while it is connected."
+          type: "boolean"
+        agreement_key:
+          description: "Its public X25519 key in base64, or null for the preview."
+          type:
+            - "string"
+            - "null"
+    Health:
+      description: "What the server says about itself, and with a token about you."
+      type: "object"
+      required:
+        - "ok"
+        - "api"
+      properties:
+        ok:
+          description: "true."
+          const: true
+        api:
+          description: "The version of the API."
+          type: "integer"
+        version:
+          description: "The version of the app. Only from a Mac."
+          type: "string"
+        source:
+          $ref: "#/components/schemas/Source"
+        schema:
+          description: "The newest version of the card, v, that it knows."
+          type: "integer"
+        templates:
+          description: "The templates it can draw."
+          type: "array"
+          items:
+            type: "string"
+        blocks:
+          description: "The blocks it can draw."
+          type: "array"
+          items:
+            type: "string"
+        limits:
+          description: "The limits for you."
+          type: "object"
+          required:
+            - "payload_bytes"
+            - "live_per_source"
+            - "streams_per_source"
+            - "requests_per_second"
+            - "creates_per_minute"
+          properties:
+            payload_bytes:
+              description: "Bytes in one request."
+              type: "integer"
+            live_per_source:
+              description: "Cards at a time."
+              type: "integer"
+            streams_per_source:
+              description: "Open event streams."
+              type: "integer"
+            requests_per_second:
+              description: "Requests a second."
+              type: "integer"
+            creates_per_minute:
+              description: "New cards a minute."
+              type: "integer"

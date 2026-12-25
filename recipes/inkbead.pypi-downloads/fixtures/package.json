@@ -1,0 +1,21 @@
+{
+  "title": "people install it",
+  "unverified": "A recorded answer with another name and other numbers.",
+  "settings": {
+    "package": "left-turn"
+  },
+  "now": "2026-12-23T16:02:04Z",
+  "steps": [
+    {
+      "body": {
+        "data": {
+          "last_day": 5800,
+          "last_month": 162000,
+          "last_week": 41000
+        },
+        "package": "left-turn",
+        "type": "recent_downloads"
+      }
+    }
+  ]
+}

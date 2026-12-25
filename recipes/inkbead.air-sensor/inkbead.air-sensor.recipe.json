@@ -1,0 +1,117 @@
+{
+  "inkbead": "recipe",
+  "v": 1,
+  "id": "inkbead.air-sensor",
+  "name": "Air quality nearby",
+  "version": "1.0.2",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Home",
+  "description": "Fine dust in the air, from one of the sensors that people run for Sensor.Community.",
+  "icon": "aqi.medium",
+  "settings": [
+    {
+      "key": "sensor",
+      "label": "Sensor number",
+      "type": "text",
+      "required": true,
+      "placeholder": "12345",
+      "pattern": "^[0-9]+$",
+      "help": "On maps.sensor.community, click a hexagon near you: the list names its sensors by number. \"Nothing found\" means that this one has sent no dust values in the last five minutes: try another."
+    },
+    {
+      "key": "alertAbove",
+      "label": "Alert when PM2.5 passes",
+      "type": "number",
+      "min": 1,
+      "help": "In µg/m³. The World Health Organization advises to stay below 15 on average over a day."
+    }
+  ],
+  "source": {
+    "type": "poll",
+    "url": "https://data.sensor.community/airrohr/v1/sensor/{{settings.sensor}}/",
+    "interval": 600,
+    "minInterval": 300
+  },
+  "openHosts": [
+    "maps.sensor.community"
+  ],
+  "extract": {
+    "pm25": {
+      "path": "$[0].sensordatavalues[?@.value_type == 'P2'].value",
+      "as": "number"
+    },
+    "pm10": {
+      "path": "$[0].sensordatavalues[?@.value_type == 'P1'].value",
+      "as": "number"
+    }
+  },
+  "widget": {
+    "id": "dust",
+    "title": "Air quality",
+    "size": "2x1",
+    "sizes": [
+      "1x1",
+      "2x1",
+      "2x2"
+    ],
+    "tint": "green",
+    "url": "https://maps.sensor.community/",
+    "layout": {
+      "1x1": [
+        {
+          "type": "stat",
+          "label": "PM2.5",
+          "value": "{{pm25 | round:0}}"
+        }
+      ],
+      "2x1": [
+        {
+          "type": "stat",
+          "label": "PM2.5 in µg/m³",
+          "value": "{{pm25 | round:1}}"
+        },
+        {
+          "type": "text",
+          "text": "PM10: {{pm10 | round:1}}",
+          "lines": 1
+        }
+      ],
+      "2x2": [
+        {
+          "type": "stat",
+          "label": "PM2.5 in µg/m³",
+          "value": "{{pm25 | round:1}}"
+        },
+        {
+          "type": "text",
+          "text": "PM10: {{pm10 | round:1}}",
+          "lines": 1
+        },
+        {
+          "type": "chart",
+          "data": {
+            "from": "pm25",
+            "window": 86400
+          }
+        }
+      ]
+    }
+  },
+  "rules": [
+    {
+      "when": "pm25 > 15 or pm10 > 45",
+      "set": {
+        "tint": "orange"
+      }
+    },
+    {
+      "when": "settings.alertAbove and pm25 > settings.alertAbove",
+      "alert": {
+        "title": "Fine dust is at {{pm25 | round:0}} µg/m³",
+        "body": "Your limit is {{settings.alertAbove}}"
+      },
+      "cooldown": 3600
+    }
+  ]
+}

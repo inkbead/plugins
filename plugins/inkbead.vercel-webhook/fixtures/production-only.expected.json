@@ -1,0 +1,94 @@
+{
+  "steps" : [
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+
+      ],
+      "storage" : {
+
+      },
+      "widgets" : [
+
+      ]
+    },
+    {
+      "activities" : [
+        {
+          "group" : "deployments",
+          "icon" : "hammer",
+          "id" : "dpl_b",
+          "state" : "running",
+          "status" : "Building",
+          "subtitle" : "Production",
+          "template" : "status",
+          "title" : "shop",
+          "ttl" : 3600,
+          "url" : "https://vercel.com/example/shop/b"
+        }
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+
+      ],
+      "storage" : {
+        "recent" : [
+          {
+            "at" : 1798027205000,
+            "id" : "dpl_b",
+            "name" : "shop",
+            "type" : "deployment.created"
+          }
+        ]
+      },
+      "widgets" : [
+        {
+          "id" : "deployments",
+          "layout" : [
+            {
+              "items" : [
+                {
+                  "icon" : "hammer",
+                  "tint" : "yellow",
+                  "title" : "shop",
+                  "value" : "Building"
+                }
+              ],
+              "type" : "list"
+            }
+          ],
+          "refresh" : 86400,
+          "size" : "3x2",
+          "title" : "Vercel"
+        }
+      ]
+    }
+  ]
+}

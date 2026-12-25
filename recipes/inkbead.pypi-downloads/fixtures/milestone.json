@@ -1,0 +1,34 @@
+{
+  "title": "you reach 1,000 a week",
+  "unverified": "A recorded answer with another name and other numbers.",
+  "settings": {
+    "package": "Left-Turn",
+    "milestone": 1000
+  },
+  "now": "2026-12-23T16:02:04Z",
+  "steps": [
+    {
+      "body": {
+        "data": {
+          "last_day": 130,
+          "last_month": 4100,
+          "last_week": 980
+        },
+        "package": "left-turn",
+        "type": "recent_downloads"
+      }
+    },
+    {
+      "after": 86400,
+      "body": {
+        "data": {
+          "last_day": 171,
+          "last_month": 4260,
+          "last_week": 1004
+        },
+        "package": "left-turn",
+        "type": "recent_downloads"
+      }
+    }
+  ]
+}

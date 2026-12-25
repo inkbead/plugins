@@ -1,0 +1,37 @@
+{
+  "title": "Roblox game",
+  "for": "Anybody who makes a Roblox game",
+  "shows": "Joins and purchases as they happen, or a card of your own from a server script.",
+  "order": 7,
+  "docs": "roblox.md",
+  "plugins": [
+    "inkbead.roblox-events",
+    "inkbead.roblox-players"
+  ],
+  "card": {
+    "id": "boss",
+    "title": "Boss defeated",
+    "subtitle": "By 12 players",
+    "state": "done",
+    "ttl": 20
+  },
+  "languages": [
+    {
+      "language": "luau",
+      "label": "Joins and purchases",
+      "check": "skip=\"runs in a Roblox game\"",
+      "code": "local Inkbead = require(game.ServerScriptService.Inkbead)\n\ngame.Players.PlayerAdded:Connect(function()\n\tInkbead.track(\"join\")\nend)\n\n-- Where you grant a purchase:\nInkbead.track(\"purchase\", { robux = 99, item = \"Gold sword\" })"
+    },
+    {
+      "language": "luau",
+      "label": "Your own card",
+      "check": "skip=\"runs in a Roblox game\"",
+      "code": "local HttpService = game:GetService(\"HttpService\")\n\nlocal function show(card)\n\tpcall(function()\n\t\tHttpService:RequestAsync({\n\t\t\tUrl = \"https://in.inkbead.app/h\",\n\t\t\tMethod = \"POST\",\n\t\t\tHeaders = {\n\t\t\t\t[\"Content-Type\"] = \"application/json\",\n\t\t\t\tAuthorization = HttpService:GetSecret(\"inkbead_cards\"):AddPrefix(\"Bearer \"),\n\t\t\t},\n\t\t\tBody = HttpService:JSONEncode(card),\n\t\t})\n\tend)\nend\n\nshow({ id = \"boss\", title = \"Boss defeated\", subtitle = \"By 12 players\", state = \"done\", ttl = 20 })"
+    },
+    {
+      "language": "sh",
+      "label": "Try the address first",
+      "code": "curl https://in.inkbead.app/h --header \"Authorization: Bearer ink_wh_…\" \\\n  --json '{\"id\": \"boss\", \"title\": \"Boss defeated\", \"subtitle\": \"By 12 players\", \"state\": \"done\", \"ttl\": 20}'"
+    }
+  ]
+}

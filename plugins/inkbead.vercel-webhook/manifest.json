@@ -1,0 +1,20 @@
+{
+  "id": "inkbead.vercel-webhook",
+  "name": "Deployments",
+  "version": "1.0.1",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Developer",
+  "description": "Vercel tells you the moment a deployment starts or ends. For teams on Vercel Pro or Enterprise.",
+  "icon": "bolt.fill",
+  "pollClass": "cloud_push",
+  "network": { "openHosts": ["vercel.com"] },
+  "webhook": { "verify": { "scheme": "vercel", "secret": "signingSecret" } },
+  "secrets": [
+    { "key": "signingSecret", "label": "Webhook secret", "required": true, "help": "Vercel shows it once, when you create the webhook: your team → Settings → Webhooks. Send it the events Deployment Created, Succeeded, Error and Cancelled." }
+  ],
+  "settings": [
+    { "key": "previews", "label": "Show preview deployments", "type": "toggle", "default": true }
+  ],
+  "widgets": [{ "id": "deployments", "name": "Latest deployments", "sizes": ["3x2", "2x2", "2x1"] }]
+}

@@ -1,0 +1,13 @@
+{
+  "steps" : [
+    {
+      "problem" : "Nothing found. Check: Package",
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://pypistats.org/api/packages/no-such-package-here-at-all/recent"
+      }
+    }
+  ]
+}

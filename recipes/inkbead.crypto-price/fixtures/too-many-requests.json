@@ -1,0 +1,37 @@
+{
+  "unverified": "The refusal is written by hand.",
+  "now": "2026-12-24T18:23:51Z",
+  "steps": [
+    {
+      "body": {
+        "data": [
+          {
+            "id": "90",
+            "symbol": "BTC",
+            "name": "Bitcoin",
+            "nameid": "bitcoin",
+            "percent_change_24h": "2.1",
+            "price": "50000.123456789"
+          }
+        ],
+        "meta": {
+          "synced_at": "2026-12-24T18:23:01Z",
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "after": 300,
+      "status": 429,
+      "headers": {
+        "retry-after": "60"
+      },
+      "body": {
+        "error": {
+          "code": "internal_error",
+          "message": "Too many requests"
+        }
+      }
+    }
+  ]
+}

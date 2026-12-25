@@ -1,0 +1,15 @@
+{
+  "settings": {
+    "user": "no_such_user_here",
+    "host": "mastodon.social"
+  },
+  "now": "2026-12-23T16:02:14Z",
+  "steps": [
+    {
+      "status": 404,
+      "body": {
+        "error": "Record not found"
+      }
+    }
+  ]
+}

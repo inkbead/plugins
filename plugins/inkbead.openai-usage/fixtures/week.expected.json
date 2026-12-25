@@ -1,0 +1,232 @@
+{
+  "steps" : [
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "headers" : {
+            "Authorization" : "Bearer {{secrets.adminKey}}"
+          },
+          "method" : "GET",
+          "url" : "https://api.openai.com/v1/organization/costs?start_time=1797465600&bucket_width=1d&limit=7"
+        },
+        {
+          "headers" : {
+            "Authorization" : "Bearer {{secrets.adminKey}}"
+          },
+          "method" : "GET",
+          "url" : "https://api.openai.com/v1/organization/usage/completions?start_time=1797984000&bucket_width=1d&limit=1"
+        }
+      ],
+      "storage" : {
+
+      },
+      "widgets" : [
+        {
+          "id" : "usage",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "OpenAI",
+                "type" : "stat",
+                "value" : "$1.20"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "OpenAI today",
+                "type" : "stat",
+                "value" : "$1.20"
+              },
+              {
+                "lines" : 1,
+                "text" : "1.2M tokens",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  3.1,
+                  0.054,
+                  0,
+                  12.5,
+                  8.25,
+                  6,
+                  1.204
+                ],
+                "kind" : "bar",
+                "max" : 12.5,
+                "min" : 0,
+                "type" : "chart"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "OpenAI today",
+                "type" : "stat",
+                "value" : "$1.20"
+              },
+              {
+                "lines" : 1,
+                "text" : "1.2M tokens",
+                "type" : "text"
+              },
+              {
+                "lines" : 1,
+                "text" : "7 days $31.11",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  3.1,
+                  0.054,
+                  0,
+                  12.5,
+                  8.25,
+                  6,
+                  1.204
+                ],
+                "kind" : "bar",
+                "max" : 12.5,
+                "min" : 0,
+                "type" : "chart"
+              }
+            ]
+          },
+          "sensitive" : true,
+          "tint" : "teal",
+          "title" : "OpenAI API",
+          "url" : "https://platform.openai.com/analytics/usage"
+        }
+      ]
+    },
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "headers" : {
+            "Authorization" : "Bearer {{secrets.adminKey}}"
+          },
+          "method" : "GET",
+          "url" : "https://api.openai.com/v1/organization/costs?start_time=1797465600&bucket_width=1d&limit=7"
+        },
+        {
+          "headers" : {
+            "Authorization" : "Bearer {{secrets.adminKey}}"
+          },
+          "method" : "GET",
+          "url" : "https://api.openai.com/v1/organization/usage/completions?start_time=1797984000&bucket_width=1d&limit=1"
+        }
+      ],
+      "storage" : {
+
+      },
+      "widgets" : [
+        {
+          "id" : "usage",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "OpenAI",
+                "type" : "stat",
+                "value" : "$1,250"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "OpenAI today",
+                "type" : "stat",
+                "value" : "$1,250"
+              },
+              {
+                "lines" : 1,
+                "text" : "4.3B tokens",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  3.1,
+                  0.054,
+                  0,
+                  12.5,
+                  8.25,
+                  6,
+                  1250.4
+                ],
+                "kind" : "bar",
+                "max" : 1250.4,
+                "min" : 0,
+                "type" : "chart"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "OpenAI today",
+                "type" : "stat",
+                "value" : "$1,250"
+              },
+              {
+                "lines" : 1,
+                "text" : "4.3B tokens",
+                "type" : "text"
+              },
+              {
+                "lines" : 1,
+                "text" : "7 days $1,280",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  3.1,
+                  0.054,
+                  0,
+                  12.5,
+                  8.25,
+                  6,
+                  1250.4
+                ],
+                "kind" : "bar",
+                "max" : 1250.4,
+                "min" : 0,
+                "type" : "chart"
+              }
+            ]
+          },
+          "sensitive" : true,
+          "tint" : "teal",
+          "title" : "OpenAI API",
+          "url" : "https://platform.openai.com/analytics/usage"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "inkbead": "recipe",
+  "v": 1,
+  "id": "inkbead.discord-members",
+  "name": "Chat server members",
+  "version": "1.0.1",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Creators",
+  "description": "Your Discord server: how many members are online, and how many there are.",
+  "icon": "bubble.left.and.bubble.right.fill",
+  "settings": [
+    {
+      "key": "invite",
+      "label": "Invite code",
+      "type": "text",
+      "required": true,
+      "placeholder": "discord-developers",
+      "pattern": "^[A-Za-z0-9-]+$",
+      "help": "The part after discord.gg/ of an invite that never expires. In Discord: Invite People → Edit invite link → Expire after: Never."
+    },
+    {
+      "key": "showInNotch",
+      "label": "Keep the count in the notch",
+      "type": "toggle",
+      "default": false
+    },
+    {
+      "key": "milestone",
+      "label": "Celebrate at",
+      "type": "number",
+      "min": 1,
+      "help": "A card opens when the server has this many members. Empty means never."
+    }
+  ],
+  "source": {
+    "type": "poll",
+    "url": "https://discord.com/api/v10/invites/{{settings.invite}}",
+    "query": {
+      "with_counts": "true"
+    },
+    "interval": 300,
+    "minInterval": 300
+  },
+  "extract": {
+    "name": "$.guild.name",
+    "server": "$.guild.id",
+    "online": {
+      "path": "$.approximate_presence_count",
+      "as": "number"
+    },
+    "members": {
+      "path": "$.approximate_member_count",
+      "as": "number"
+    }
+  },
+  "widget": {
+    "id": "members",
+    "title": "{{name}}",
+    "size": "2x1",
+    "sizes": [
+      "1x1",
+      "2x1",
+      "2x2"
+    ],
+    "tint": "indigo",
+    "url": "https://discord.com/channels/{{server}}",
+    "layout": {
+      "1x1": [
+        {
+          "type": "stat",
+          "label": "Online",
+          "value": "{{online | compact}}"
+        }
+      ],
+      "2x1": [
+        {
+          "type": "stat",
+          "label": "{{name}}",
+          "value": "{{online | compact}}"
+        },
+        {
+          "type": "text",
+          "text": "online of {{members | compact}}",
+          "lines": 1
+        }
+      ],
+      "2x2": [
+        {
+          "type": "stat",
+          "label": "{{name}}",
+          "value": "{{online | compact}}"
+        },
+        {
+          "type": "text",
+          "text": "online of {{members | compact}}",
+          "lines": 1
+        },
+        {
+          "type": "chart",
+          "data": {
+            "from": "online",
+            "window": 86400
+          }
+        }
+      ]
+    }
+  },
+  "activity": {
+    "when": "settings.showInNotch",
+    "id": "online",
+    "template": "counter",
+    "title": "{{name}}",
+    "value": "{{online | compact}}",
+    "subtitle": "online of {{members | number}}",
+    "status": "Online",
+    "icon": "bubble.left.and.bubble.right.fill",
+    "tint": "indigo",
+    "url": "https://discord.com/channels/{{server}}",
+    "history": {
+      "from": "online",
+      "window": 86400
+    },
+    "state": "running"
+  },
+  "rules": [
+    {
+      "when": "settings.milestone and prev.members < settings.milestone and members >= settings.milestone",
+      "push": {
+        "id": "milestone",
+        "template": "status",
+        "title": "{{name}}",
+        "subtitle": "Milestone reached",
+        "value": "{{members | compact}}",
+        "status": "{{members | compact}} members",
+        "icon": "bubble.left.and.bubble.right.fill",
+        "tint": "indigo",
+        "state": "done",
+        "priority": "high",
+        "ttl": 60
+      },
+      "cooldown": 86400
+    }
+  ]
+}

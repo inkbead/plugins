@@ -1,0 +1,62 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "status",
+          "layout" : {
+            "2x1" : [
+              {
+                "icon" : "wrench.and.screwdriver.fill",
+                "text" : "Example Host",
+                "type" : "header"
+              },
+              {
+                "lines" : 1,
+                "style" : "caption",
+                "text" : "Maintenance",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "icon" : "wrench.and.screwdriver.fill",
+                "text" : "Example Host",
+                "type" : "header"
+              },
+              {
+                "text" : "Service Under Maintenance",
+                "type" : "text"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "blue",
+          "title" : "Example Host"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://status.example.com/api/v2/summary.json"
+      }
+    }
+  ]
+}

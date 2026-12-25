@@ -1,0 +1,89 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+          {
+            "history" : [
+              0
+            ],
+            "icon" : "gamecontroller.fill",
+            "id" : "players",
+            "state" : "running",
+            "status" : "Empty",
+            "subtitle" : "1,234,567 visits",
+            "template" : "counter",
+            "tint" : "grey",
+            "title" : "My Obby",
+            "url" : "https://www.roblox.com/games/13822889",
+            "value" : "0"
+          }
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "players",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Playing",
+                "type" : "stat",
+                "value" : "0"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Playing",
+                "type" : "stat",
+                "value" : "0"
+              },
+              {
+                "text" : "1.2M visits",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Playing",
+                "type" : "stat",
+                "value" : "0"
+              },
+              {
+                "text" : "1.2M visits",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  0
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "grey",
+          "title" : "My Obby",
+          "url" : "https://www.roblox.com/games/13822889"
+        }
+      },
+      "request" : {
+        "query" : {
+          "universeIds" : "1234567890"
+        },
+        "url" : "https://games.roblox.com/v1/games"
+      }
+    }
+  ]
+}

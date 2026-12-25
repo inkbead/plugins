@@ -1,0 +1,537 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://inkbead.app/schema/gallery-index.v1.json",
+  "title": "Gallery index",
+  "description": "index.json of the plugin store: every plugin, layout and theme, and what is blocked. The build makes it and signs it; nobody writes it by hand.",
+  "type": "object",
+  "required": [
+    "v",
+    "sequence",
+    "generated_at",
+    "expires_at",
+    "plugins",
+    "blocked"
+  ],
+  "properties": {
+    "v": {
+      "description": "Version of the format. Always 1.",
+      "const": 1
+    },
+    "sequence": {
+      "description": "Goes up with every build. The app refuses an index older than the one it has seen.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "generated_at": {
+      "description": "When the index was built.",
+      "type": "string",
+      "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|24:00:00)(?:\\.[0-9]+)?(?:[Zz]|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])$",
+      "patternErrorMessage": "must be a date and time with its offset, such as 2026-12-22T14:05:00Z",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "description": "After this time nothing is installed from it. The block list still counts.",
+      "type": "string",
+      "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|24:00:00)(?:\\.[0-9]+)?(?:[Zz]|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])$",
+      "patternErrorMessage": "must be a date and time with its offset, such as 2026-12-22T14:05:00Z",
+      "format": "date-time"
+    },
+    "plugins": {
+      "description": "The newest version of every plugin.",
+      "type": "array",
+      "items": {
+        "description": "One plugin.",
+        "type": "object",
+        "required": [
+          "id",
+          "tier",
+          "version",
+          "url",
+          "sha256",
+          "size",
+          "permissions"
+        ],
+        "properties": {
+          "id": {
+            "description": "The id in its manifest or recipe.",
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$",
+            "patternErrorMessage": "must look like author.name"
+          },
+          "tier": {
+            "description": "How it is made.",
+            "enum": [
+              "recipe",
+              "js",
+              "script"
+            ],
+            "enumDescriptions": [
+              "One file with no code.",
+              "JavaScript in the sandbox.",
+              "A program. Never in the plugin store."
+            ]
+          },
+          "version": {
+            "description": "Three numbers, such as 1.0.0.",
+            "type": "string",
+            "pattern": "^[0-9]{1,9}\\.[0-9]{1,9}\\.[0-9]{1,9}(?:-[A-Za-z0-9.-]+)?$",
+            "patternErrorMessage": "must be three numbers, such as 1.0.0"
+          },
+          "url": {
+            "description": "Where the zip file is.",
+            "type": "string",
+            "pattern": "^https://[^\\s/?#]",
+            "patternErrorMessage": "must start with https://"
+          },
+          "sha256": {
+            "description": "SHA-256 of the zip file.",
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "patternErrorMessage": "must be 64 lowercase hex digits"
+          },
+          "size": {
+            "description": "Bytes of the zip file.",
+            "type": "integer",
+            "minimum": 0
+          },
+          "minHostVersion": {
+            "description": "The oldest app it works with.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9]{1,9}\\.[0-9]{1,9}\\.[0-9]{1,9}(?:-[A-Za-z0-9.-]+)?$",
+            "patternErrorMessage": "must be three numbers, such as 1.0.0"
+          },
+          "changes": {
+            "description": "What is new, in one line of at most 280 characters.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 280,
+            "pattern": "^[^\\n\\v\\f\\r\\u0085\\u2028\\u2029]*$",
+            "patternErrorMessage": "must be one line"
+          },
+          "permissions": {
+            "description": "What the install sheet shows. A wider list in an update waits for the user.",
+            "type": "object",
+            "properties": {
+              "hosts": {
+                "description": "The hosts it may fetch from.",
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "openHosts": {
+                "description": "The hosts it may open with a click.",
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "localNetwork": {
+                "description": "true if it may reach the user's own network.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "secrets": {
+                "description": "The keys of the secrets it asks for.",
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "oauth": {
+                "description": "The sign-in it asks for.",
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "required": [
+                  "provider",
+                  "scopes"
+                ],
+                "properties": {
+                  "provider": {
+                    "description": "Whose sign-in it is.",
+                    "type": "string"
+                  },
+                  "scopes": {
+                    "description": "What it asks to be allowed to do.",
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "authorizeHost": {
+                    "description": "For a sign-in of the author's own: the site people sign in at.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "tokenHost": {
+                    "description": "And the one that completes it, which gets the code of the sign-in.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "notifications": {
+                "description": "true if it may open the island by itself.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "webhook": {
+                "description": "true if it receives deliveries.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            }
+          },
+          "name": {
+            "description": "The name people see.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "description": "One sentence about it.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "author": {
+            "description": "Who made it.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "icon": {
+            "description": "A system symbol name or an image file in the zip file.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "category": {
+            "description": "Where the plugin store lists it.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "layouts": {
+      "description": "Layouts of Home.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "description": "One layout.",
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "author",
+          "version",
+          "url",
+          "sha256",
+          "size"
+        ],
+        "properties": {
+          "id": {
+            "description": "Its name for ever, such as example.creator-desk.",
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$",
+            "patternErrorMessage": "must look like author.name"
+          },
+          "name": {
+            "description": "The name people see.",
+            "type": "string"
+          },
+          "author": {
+            "description": "Who made it.",
+            "type": "string"
+          },
+          "version": {
+            "description": "Three numbers, such as 1.0.0.",
+            "type": "string",
+            "pattern": "^[0-9]{1,9}\\.[0-9]{1,9}\\.[0-9]{1,9}(?:-[A-Za-z0-9.-]+)?$",
+            "patternErrorMessage": "must be three numbers, such as 1.0.0"
+          },
+          "url": {
+            "description": "Where the layout file is.",
+            "type": "string",
+            "pattern": "^https://[^\\s/?#]",
+            "patternErrorMessage": "must start with https://"
+          },
+          "sha256": {
+            "description": "SHA-256 of the file.",
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "patternErrorMessage": "must be 64 lowercase hex digits"
+          },
+          "size": {
+            "description": "Bytes of the file, at most 262144.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 262144
+          },
+          "requires": {
+            "description": "Ids of the plugins it has widgets of.",
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "preview": {
+            "description": "An https address of a picture of it.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^https://[^\\s/?#]",
+            "patternErrorMessage": "must start with https://"
+          }
+        }
+      }
+    },
+    "themes": {
+      "description": "Themes.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "description": "One theme.",
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "author",
+          "version",
+          "url",
+          "sha256",
+          "size"
+        ],
+        "properties": {
+          "id": {
+            "description": "Its name for ever, such as example.creator-desk.",
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$",
+            "patternErrorMessage": "must look like author.name"
+          },
+          "name": {
+            "description": "The name people see.",
+            "type": "string"
+          },
+          "author": {
+            "description": "Who made it.",
+            "type": "string"
+          },
+          "version": {
+            "description": "Three numbers, such as 1.0.0.",
+            "type": "string",
+            "pattern": "^[0-9]{1,9}\\.[0-9]{1,9}\\.[0-9]{1,9}(?:-[A-Za-z0-9.-]+)?$",
+            "patternErrorMessage": "must be three numbers, such as 1.0.0"
+          },
+          "url": {
+            "description": "Where the theme file is.",
+            "type": "string",
+            "pattern": "^https://[^\\s/?#]",
+            "patternErrorMessage": "must start with https://"
+          },
+          "sha256": {
+            "description": "SHA-256 of the file.",
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "patternErrorMessage": "must be 64 lowercase hex digits"
+          },
+          "size": {
+            "description": "Bytes of the file, at most 262144.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 262144
+          },
+          "requires": {
+            "description": "Always empty for a theme.",
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 0
+          },
+          "preview": {
+            "description": "An https address of a picture of it.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^https://[^\\s/?#]",
+            "patternErrorMessage": "must start with https://"
+          }
+        }
+      }
+    },
+    "blocked": {
+      "description": "What no Mac may run, by id or by hash. The app reads this list whole or refuses the index.",
+      "type": "array",
+      "items": {
+        "description": "One block.",
+        "type": "object",
+        "required": [
+          "reason"
+        ],
+        "properties": {
+          "id": {
+            "description": "The plugin's id. Leave it out when only the hash counts. The app looks for this very text.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "versions": {
+            "description": "* for every version, one version, or several with commas between them, each written as in the plugin. Every version unless you say otherwise.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sha256": {
+            "description": "SHA-256 of a zip file or program. It alone decides when it is there.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^(?:|[0-9a-f]{64})$",
+            "patternErrorMessage": "must be 64 lowercase hex digits"
+          },
+          "action": {
+            "description": "What to do, such as disable.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason": {
+            "description": "Shown to the user.",
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "allOf": [
+          {
+            "anyOf": [
+              {
+                "required": [
+                  "id"
+                ],
+                "properties": {
+                  "id": {
+                    "not": {
+                      "type": "null"
+                    }
+                  }
+                }
+              },
+              {
+                "required": [
+                  "sha256"
+                ],
+                "properties": {
+                  "sha256": {
+                    "not": {
+                      "type": "null"
+                    }
+                  }
+                }
+              }
+            ],
+            "errorMessage": "needs an id or a sha256"
+          }
+        ]
+      }
+    }
+  },
+  "additionalProperties": {
+    "deprecationMessage": "Not a known field: the app skips it.",
+    "x-code": "unknown_field"
+  },
+  "examples": [
+    {
+      "v": 1,
+      "sequence": 1798016400,
+      "generated_at": "2026-12-23T09:00:00Z",
+      "expires_at": "2027-01-06T09:00:00Z",
+      "plugins": [
+        {
+          "id": "example.game-players",
+          "tier": "recipe",
+          "version": "1.0.0",
+          "url": "https://inkbead.app/bundles/example.game-players-1.0.0.zip",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 1874,
+          "permissions": {
+            "hosts": [
+              "api.example.com"
+            ],
+            "openHosts": [],
+            "localNetwork": false,
+            "secrets": [],
+            "oauth": null,
+            "notifications": true,
+            "webhook": false
+          },
+          "name": "Game players",
+          "description": "How many people play a game right now.",
+          "author": "Example",
+          "icon": "gamecontroller",
+          "category": "Games"
+        }
+      ],
+      "blocked": [
+        {
+          "id": "example.bad",
+          "versions": "*",
+          "action": "disable",
+          "reason": "It sent more than it asked for"
+        }
+      ]
+    }
+  ]
+}

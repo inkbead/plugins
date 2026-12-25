@@ -1,0 +1,13 @@
+{
+  "steps" : [
+    {
+      "problem" : "package no-such-package-here-at-all not found. Check: Package",
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.npmjs.org/downloads/point/last-week/no-such-package-here-at-all"
+      }
+    }
+  ]
+}

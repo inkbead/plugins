@@ -1,0 +1,146 @@
+{
+  "inkbead": "recipe",
+  "v": 1,
+  "id": "inkbead.youtube-subscribers",
+  "name": "Subscriber count for YouTube",
+  "version": "1.1.0",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Creators",
+  "description": "A YouTube channel: its subscribers and views.",
+  "icon": "person.fill.badge.plus",
+  "settings": [
+    {
+      "key": "channel",
+      "label": "YouTube channel",
+      "type": "text",
+      "required": true,
+      "placeholder": "@name",
+      "help": "Its @name, or the link of the channel. Any public channel works."
+    },
+    {
+      "key": "milestone",
+      "label": "Celebrate at",
+      "type": "number",
+      "min": 1,
+      "help": "A card opens when the count reaches this number. Empty means never. YouTube rounds down to three digits, so 12,345 counts as 12,300."
+    }
+  ],
+  "source": {
+    "type": "poll",
+    "url": "https://api.inkbead.app/youtube",
+    "method": "POST",
+    "body": {
+      "channel": "{{settings.channel}}"
+    },
+    "interval": 300,
+    "minInterval": 120
+  },
+  "openHosts": [
+    "www.youtube.com"
+  ],
+  "extract": {
+    "title": "$.channel.title",
+    "id": "$.channel.id",
+    "subs": {
+      "path": "$.channel.subscribers",
+      "as": "number",
+      "default": null
+    },
+    "views": {
+      "path": "$.channel.views",
+      "as": "number",
+      "default": null
+    }
+  },
+  "widget": {
+    "id": "subs",
+    "title": "{{title | default:'YouTube channel'}}",
+    "size": "2x1",
+    "sizes": [
+      "1x1",
+      "2x1",
+      "2x2"
+    ],
+    "tint": "red",
+    "url": "https://www.youtube.com/channel/{{id}}",
+    "layout": {
+      "1x1": [
+        {
+          "type": "stat",
+          "label": "YouTube",
+          "value": "{{subs | number}}"
+        },
+        {
+          "type": "text",
+          "text": "subs"
+        }
+      ],
+      "2x1": [
+        {
+          "type": "stat",
+          "label": "YouTube subscribers",
+          "value": "{{subs | number}}"
+        },
+        {
+          "type": "text",
+          "text": "{{views | compact | default:'–'}} views"
+        }
+      ],
+      "2x2": [
+        {
+          "type": "stat",
+          "label": "YouTube subscribers",
+          "value": "{{subs | number}}"
+        },
+        {
+          "type": "text",
+          "text": "{{views | compact | default:'–'}} views"
+        },
+        {
+          "type": "chart",
+          "data": {
+            "from": "subs",
+            "window": 86400
+          }
+        }
+      ]
+    }
+  },
+  "rules": [
+    {
+      "when": "not (subs >= 0)",
+      "set": {
+        "layout": [
+          {
+            "type": "stat",
+            "label": "YouTube subscribers",
+            "value": "Hidden"
+          },
+          {
+            "type": "text",
+            "text": "{{views | compact | default:'–'}} views"
+          }
+        ]
+      }
+    },
+    {
+      "when": "settings.milestone and prev.subs < settings.milestone and subs >= settings.milestone",
+      "push": {
+        "id": "milestone",
+        "template": "status",
+        "title": "{{title | default:'YouTube channel'}}",
+        "subtitle": "Milestone reached on YouTube",
+        "value": "{{subs | number}}",
+        "status": "YouTube subs",
+        "icon": "person.fill.badge.plus",
+        "tint": "red",
+        "url": "https://www.youtube.com/channel/{{id}}",
+        "state": "done",
+        "priority": "high",
+        "ttl": 60
+      },
+      "cooldown": 86400
+    }
+  ]
+}

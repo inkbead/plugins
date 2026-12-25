@@ -1,0 +1,28 @@
+{
+  "unverified": "The refusal is written from GitHub's documentation.",
+  "settings": {
+    "owner": "example",
+    "repo": "my-app"
+  },
+  "now": "2026-12-23T16:02:03Z",
+  "steps": [
+    {
+      "body": {
+        "id": 1001,
+        "tag_name": "v2.4.0",
+        "name": "My app 2.4",
+        "draft": false,
+        "prerelease": false,
+        "published_at": "2026-12-16T01:01:08Z",
+        "html_url": "https://github.com/example/my-app/releases/tag/v2.4.0"
+      }
+    },
+    {
+      "after": 1800,
+      "status": 403,
+      "body": {
+        "message": "API rate limit exceeded"
+      }
+    }
+  ]
+}

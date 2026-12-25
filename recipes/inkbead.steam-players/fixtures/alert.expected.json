@@ -1,0 +1,221 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "players",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Playing",
+                "type" : "stat",
+                "value" : "4,990"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "My Game",
+                "type" : "stat",
+                "value" : "4,990"
+              },
+              {
+                "text" : "playing now",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "My Game",
+                "type" : "stat",
+                "value" : "4,990"
+              },
+              {
+                "text" : "playing now",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  4990
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "blue",
+          "title" : "My Game",
+          "url" : "https://store.steampowered.com/app/480"
+        }
+      },
+      "request" : {
+        "query" : {
+          "appid" : "480"
+        },
+        "url" : "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+          {
+            "title" : "My Game passed 5,000 players"
+          }
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "players",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Playing",
+                "type" : "stat",
+                "value" : "5,012"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "My Game",
+                "type" : "stat",
+                "value" : "5,012"
+              },
+              {
+                "text" : "playing now",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "My Game",
+                "type" : "stat",
+                "value" : "5,012"
+              },
+              {
+                "text" : "playing now",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  4990,
+                  5012
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "blue",
+          "title" : "My Game",
+          "url" : "https://store.steampowered.com/app/480"
+        }
+      },
+      "request" : {
+        "query" : {
+          "appid" : "480"
+        },
+        "url" : "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "players",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Playing",
+                "type" : "stat",
+                "value" : "5,030"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "My Game",
+                "type" : "stat",
+                "value" : "5,030"
+              },
+              {
+                "text" : "playing now",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "My Game",
+                "type" : "stat",
+                "value" : "5,030"
+              },
+              {
+                "text" : "playing now",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  4990,
+                  5030
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "blue",
+          "title" : "My Game",
+          "url" : "https://store.steampowered.com/app/480"
+        }
+      },
+      "request" : {
+        "query" : {
+          "appid" : "480"
+        },
+        "url" : "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/"
+      }
+    }
+  ]
+}

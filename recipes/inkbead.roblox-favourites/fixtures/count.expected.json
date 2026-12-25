@@ -1,0 +1,74 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "favourites",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Favourites",
+                "type" : "stat",
+                "value" : "1.2M"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Skyline Obby",
+                "type" : "stat",
+                "value" : "1,240,000"
+              },
+              {
+                "text" : "favourites",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Skyline Obby",
+                "type" : "stat",
+                "value" : "1,240,000"
+              },
+              {
+                "text" : "favourites",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  1240000
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "yellow",
+          "title" : "Skyline Obby"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://games.roblox.com/v1/games/1234567890/favorites/count"
+      }
+    }
+  ]
+}

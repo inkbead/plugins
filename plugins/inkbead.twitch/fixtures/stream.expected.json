@@ -1,0 +1,755 @@
+{
+  "steps" : [
+    {
+      "activities" : [
+        {
+          "history" : [
+            0
+          ],
+          "icon" : "dot.radiowaves.left.and.right",
+          "id" : "stream",
+          "state" : "running",
+          "status" : "Live on Twitch",
+          "subtitle" : "Building a game, part 4",
+          "template" : "counter",
+          "tint" : "purple",
+          "title" : "ExampleChannel",
+          "ttl" : 240,
+          "url" : "https://www.twitch.tv/examplechannel",
+          "value" : "0"
+        }
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "headers" : {
+            "Authorization" : "Bearer example-token",
+            "Client-Id" : "exampleclientid"
+          },
+          "method" : "GET",
+          "url" : "https://api.twitch.tv/helix/channels/followers?broadcaster_id=1001&first=20"
+        },
+        {
+          "headers" : {
+            "Authorization" : "Bearer example-token",
+            "Client-Id" : "exampleclientid"
+          },
+          "method" : "GET",
+          "url" : "https://api.twitch.tv/helix/streams?user_id=1001"
+        },
+        {
+          "headers" : {
+            "Authorization" : "OAuth example-token"
+          },
+          "method" : "GET",
+          "url" : "https://id.twitch.tv/oauth2/validate"
+        }
+      ],
+      "storage" : {
+        "channel" : {
+          "followedAt" : "2026-12-23T09:00:00Z",
+          "stream" : {
+            "history" : [
+              0
+            ],
+            "id" : "9001",
+            "peak" : 0
+          },
+          "user" : "1001"
+        }
+      },
+      "widgets" : [
+        {
+          "id" : "channel",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Twitch",
+                "type" : "stat",
+                "value" : "0"
+              },
+              {
+                "text" : "viewers",
+                "type" : "text"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Twitch viewers",
+                "type" : "stat",
+                "value" : "0"
+              },
+              {
+                "text" : "Peak 0",
+                "type" : "text"
+              },
+              {
+                "text" : "1,234 followers",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  0
+                ],
+                "type" : "chart"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Twitch viewers",
+                "type" : "stat",
+                "value" : "0"
+              },
+              {
+                "text" : "Peak 0",
+                "type" : "text"
+              },
+              {
+                "text" : "1,234 followers",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  0
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "tint" : "purple",
+          "title" : "Twitch",
+          "url" : "https://www.twitch.tv/examplechannel"
+        }
+      ]
+    },
+    {
+      "activities" : [
+        {
+          "history" : [
+            0,
+            1300
+          ],
+          "icon" : "dot.radiowaves.left.and.right",
+          "id" : "stream",
+          "state" : "running",
+          "status" : "Live on Twitch",
+          "subtitle" : "Building a game, part 4",
+          "template" : "counter",
+          "tint" : "purple",
+          "title" : "ExampleChannel",
+          "ttl" : 240,
+          "url" : "https://www.twitch.tv/examplechannel",
+          "value" : "1,300"
+        },
+        {
+          "icon" : "person.badge.plus",
+          "id" : "follow-1798027230000",
+          "state" : "done",
+          "status" : "+1",
+          "subtitle" : "Viewer4",
+          "template" : "status",
+          "tint" : "purple",
+          "title" : "New Twitch follower",
+          "ttl" : 20,
+          "url" : "https://www.twitch.tv/viewer4"
+        }
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "headers" : {
+            "Authorization" : "Bearer example-token",
+            "Client-Id" : "exampleclientid"
+          },
+          "method" : "GET",
+          "url" : "https://api.twitch.tv/helix/channels/followers?broadcaster_id=1001&first=20"
+        },
+        {
+          "headers" : {
+            "Authorization" : "Bearer example-token",
+            "Client-Id" : "exampleclientid"
+          },
+          "method" : "GET",
+          "url" : "https://api.twitch.tv/helix/streams?user_id=1001"
+        },
+        {
+          "headers" : {
+            "Authorization" : "OAuth example-token"
+          },
+          "method" : "GET",
+          "url" : "https://id.twitch.tv/oauth2/validate"
+        }
+      ],
+      "storage" : {
+        "channel" : {
+          "followedAt" : "2026-12-23T12:00:30Z",
+          "stream" : {
+            "history" : [
+              0,
+              1300
+            ],
+            "id" : "9001",
+            "peak" : 1300
+          },
+          "user" : "1001"
+        }
+      },
+      "widgets" : [
+        {
+          "id" : "channel",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Twitch",
+                "type" : "stat",
+                "value" : "1,300"
+              },
+              {
+                "text" : "viewers",
+                "type" : "text"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Twitch viewers",
+                "type" : "stat",
+                "value" : "1,300"
+              },
+              {
+                "text" : "Peak 1,300",
+                "type" : "text"
+              },
+              {
+                "text" : "1,235 followers",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  0,
+                  1300
+                ],
+                "type" : "chart"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Twitch viewers",
+                "type" : "stat",
+                "value" : "1,300"
+              },
+              {
+                "text" : "Peak 1,300",
+                "type" : "text"
+              },
+              {
+                "text" : "1,235 followers",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  0,
+                  1300
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "tint" : "purple",
+          "title" : "Twitch",
+          "url" : "https://www.twitch.tv/examplechannel"
+        }
+      ]
+    },
+    {
+      "activities" : [
+        {
+          "history" : [
+            0,
+            1300,
+            1210
+          ],
+          "icon" : "dot.radiowaves.left.and.right",
+          "id" : "stream",
+          "state" : "running",
+          "status" : "Live on Twitch",
+          "subtitle" : "Building a game, part 4",
+          "template" : "counter",
+          "tint" : "purple",
+          "title" : "ExampleChannel",
+          "ttl" : 240,
+          "url" : "https://www.twitch.tv/examplechannel",
+          "value" : "1,210"
+        }
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "headers" : {
+            "Authorization" : "Bearer example-token",
+            "Client-Id" : "exampleclientid"
+          },
+          "method" : "GET",
+          "url" : "https://api.twitch.tv/helix/channels/followers?broadcaster_id=1001&first=20"
+        },
+        {
+          "headers" : {
+            "Authorization" : "Bearer example-token",
+            "Client-Id" : "exampleclientid"
+          },
+          "method" : "GET",
+          "url" : "https://api.twitch.tv/helix/streams?user_id=1001"
+        },
+        {
+          "headers" : {
+            "Authorization" : "OAuth example-token"
+          },
+          "method" : "GET",
+          "url" : "https://id.twitch.tv/oauth2/validate"
+        }
+      ],
+      "storage" : {
+        "channel" : {
+          "followedAt" : "2026-12-23T12:00:30Z",
+          "stream" : {
+            "history" : [
+              0,
+              1300,
+              1210
+            ],
+            "id" : "9001",
+            "peak" : 1300
+          },
+          "user" : "1001"
+        }
+      },
+      "widgets" : [
+        {
+          "id" : "channel",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Twitch",
+                "type" : "stat",
+                "value" : "1,210"
+              },
+              {
+                "text" : "viewers",
+                "type" : "text"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Twitch viewers",
+                "type" : "stat",
+                "value" : "1,210"
+              },
+              {
+                "text" : "Peak 1,300",
+                "type" : "text"
+              },
+              {
+                "text" : "1,235 followers",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  0,
+                  1300,
+                  1210
+                ],
+                "type" : "chart"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Twitch viewers",
+                "type" : "stat",
+                "value" : "1,210"
+              },
+              {
+                "text" : "Peak 1,300",
+                "type" : "text"
+              },
+              {
+                "text" : "1,235 followers",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  0,
+                  1300,
+                  1210
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "tint" : "purple",
+          "title" : "Twitch",
+          "url" : "https://www.twitch.tv/examplechannel"
+        }
+      ]
+    },
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+        {
+          "id" : "stream",
+          "state" : "done",
+          "value" : "1,300"
+        }
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "headers" : {
+            "Authorization" : "Bearer example-token",
+            "Client-Id" : "exampleclientid"
+          },
+          "method" : "GET",
+          "url" : "https://api.twitch.tv/helix/channels/followers?broadcaster_id=1001&first=20"
+        },
+        {
+          "headers" : {
+            "Authorization" : "Bearer example-token",
+            "Client-Id" : "exampleclientid"
+          },
+          "method" : "GET",
+          "url" : "https://api.twitch.tv/helix/streams?user_id=1001"
+        },
+        {
+          "headers" : {
+            "Authorization" : "OAuth example-token"
+          },
+          "method" : "GET",
+          "url" : "https://id.twitch.tv/oauth2/validate"
+        }
+      ],
+      "storage" : {
+        "channel" : {
+          "followedAt" : "2026-12-23T12:00:30Z",
+          "peak" : 1300,
+          "user" : "1001"
+        }
+      },
+      "widgets" : [
+        {
+          "id" : "channel",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Twitch",
+                "type" : "stat",
+                "value" : "1,235"
+              },
+              {
+                "text" : "followers",
+                "type" : "text"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Twitch followers",
+                "type" : "stat",
+                "value" : "1,235"
+              },
+              {
+                "text" : "Not live. Last peak 1,300",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Twitch followers",
+                "type" : "stat",
+                "value" : "1,235"
+              },
+              {
+                "text" : "Not live. Last peak 1,300",
+                "type" : "text"
+              }
+            ]
+          },
+          "tint" : "purple",
+          "title" : "Twitch",
+          "url" : "https://www.twitch.tv/examplechannel"
+        }
+      ]
+    },
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "headers" : {
+            "Authorization" : "Bearer example-token",
+            "Client-Id" : "exampleclientid"
+          },
+          "method" : "GET",
+          "url" : "https://api.twitch.tv/helix/channels/followers?broadcaster_id=1001&first=20"
+        },
+        {
+          "headers" : {
+            "Authorization" : "Bearer example-token",
+            "Client-Id" : "exampleclientid"
+          },
+          "method" : "GET",
+          "url" : "https://api.twitch.tv/helix/streams?user_id=1001"
+        },
+        {
+          "headers" : {
+            "Authorization" : "OAuth example-token"
+          },
+          "method" : "GET",
+          "url" : "https://id.twitch.tv/oauth2/validate"
+        }
+      ],
+      "storage" : {
+        "channel" : {
+          "followedAt" : "2026-12-23T12:00:30Z",
+          "peak" : 1300,
+          "user" : "1001"
+        }
+      },
+      "widgets" : [
+        {
+          "id" : "channel",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Twitch",
+                "type" : "stat",
+                "value" : "1,235"
+              },
+              {
+                "text" : "followers",
+                "type" : "text"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Twitch followers",
+                "type" : "stat",
+                "value" : "1,235"
+              },
+              {
+                "text" : "Not live. Last peak 1,300",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Twitch followers",
+                "type" : "stat",
+                "value" : "1,235"
+              },
+              {
+                "text" : "Not live. Last peak 1,300",
+                "type" : "text"
+              }
+            ]
+          },
+          "tint" : "purple",
+          "title" : "Twitch",
+          "url" : "https://www.twitch.tv/examplechannel"
+        }
+      ]
+    },
+    {
+      "activities" : [
+        {
+          "history" : [
+            25
+          ],
+          "icon" : "dot.radiowaves.left.and.right",
+          "id" : "stream",
+          "state" : "running",
+          "status" : "Live on Twitch",
+          "subtitle" : "",
+          "template" : "counter",
+          "tint" : "purple",
+          "title" : "ExampleChannel",
+          "ttl" : 240,
+          "url" : "https://www.twitch.tv/examplechannel",
+          "value" : "25"
+        }
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "headers" : {
+            "Authorization" : "Bearer example-token",
+            "Client-Id" : "exampleclientid"
+          },
+          "method" : "GET",
+          "url" : "https://api.twitch.tv/helix/channels/followers?broadcaster_id=1001&first=20"
+        },
+        {
+          "headers" : {
+            "Authorization" : "Bearer example-token",
+            "Client-Id" : "exampleclientid"
+          },
+          "method" : "GET",
+          "url" : "https://api.twitch.tv/helix/streams?user_id=1001"
+        },
+        {
+          "headers" : {
+            "Authorization" : "OAuth example-token"
+          },
+          "method" : "GET",
+          "url" : "https://id.twitch.tv/oauth2/validate"
+        }
+      ],
+      "storage" : {
+        "channel" : {
+          "followedAt" : "2026-12-23T12:00:30Z",
+          "peak" : 1300,
+          "stream" : {
+            "history" : [
+              25
+            ],
+            "id" : "9002",
+            "peak" : 25
+          },
+          "user" : "1001"
+        }
+      },
+      "widgets" : [
+        {
+          "id" : "channel",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Twitch",
+                "type" : "stat",
+                "value" : "25"
+              },
+              {
+                "text" : "viewers",
+                "type" : "text"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Twitch viewers",
+                "type" : "stat",
+                "value" : "25"
+              },
+              {
+                "text" : "Peak 25",
+                "type" : "text"
+              },
+              {
+                "text" : "1,235 followers",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  25
+                ],
+                "type" : "chart"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Twitch viewers",
+                "type" : "stat",
+                "value" : "25"
+              },
+              {
+                "text" : "Peak 25",
+                "type" : "text"
+              },
+              {
+                "text" : "1,235 followers",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  25
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "tint" : "purple",
+          "title" : "Twitch",
+          "url" : "https://www.twitch.tv/examplechannel"
+        }
+      ]
+    }
+  ]
+}

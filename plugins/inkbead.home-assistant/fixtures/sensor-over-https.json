@@ -1,0 +1,29 @@
+{
+  "title": "it is a sensor",
+  "now": "2026-12-22T12:00:00Z",
+  "settings": {
+    "host": "home.example.com",
+    "https": true,
+    "entity": "sensor.living_room"
+  },
+  "secrets": {
+    "token": "t"
+  },
+  "steps": [
+    {
+      "responses": [
+        {
+          "url": "https://home.example.com/api/states/sensor.living_room",
+          "body": {
+            "entity_id": "sensor.living_room",
+            "state": "21.4",
+            "attributes": {
+              "friendly_name": "Living room",
+              "unit_of_measurement": "°C"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

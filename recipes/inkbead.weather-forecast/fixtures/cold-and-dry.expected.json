@@ -1,0 +1,152 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "icon" : "cloud.snow.fill",
+          "id" : "forecast",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Longyearbyen",
+                "type" : "stat",
+                "value" : "-11°"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Longyearbyen",
+                "type" : "stat",
+                "value" : "-11°"
+              },
+              {
+                "lines" : 1,
+                "text" : "0 mm at 4:00 PM",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Longyearbyen",
+                "type" : "stat",
+                "value" : "-11°"
+              },
+              {
+                "lines" : 1,
+                "text" : "0 mm at 4:00 PM",
+                "type" : "text"
+              },
+              {
+                "lines" : 1,
+                "text" : "Wind: 10.9 m/s",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  -11,
+                  -10.6,
+                  -10.4,
+                  -10.4,
+                  -10.6,
+                  -10.5,
+                  -10.4,
+                  -10.7,
+                  -11,
+                  -11,
+                  -10.9,
+                  -10.7,
+                  -10.5,
+                  -11
+                ],
+                "type" : "chart"
+              }
+            ],
+            "4x2" : [
+              {
+                "items" : [
+                  {
+                    "label" : "Longyearbyen",
+                    "type" : "stat",
+                    "value" : "-11°"
+                  },
+                  {
+                    "items" : [
+                      {
+                        "title" : "7:00 PM",
+                        "value" : "-10°"
+                      },
+                      {
+                        "title" : "10:00 PM",
+                        "value" : "-10°"
+                      },
+                      {
+                        "title" : "4:00 AM",
+                        "value" : "-11°"
+                      }
+                    ],
+                    "max_rows" : 3,
+                    "type" : "list"
+                  }
+                ],
+                "type" : "row"
+              },
+              {
+                "lines" : 1,
+                "text" : "0 mm at 4:00 PM · Wind: 10.9 m/s",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  -11,
+                  -10.6,
+                  -10.4,
+                  -10.4,
+                  -10.6,
+                  -10.5,
+                  -10.4,
+                  -10.7,
+                  -11,
+                  -11,
+                  -10.9,
+                  -10.7,
+                  -10.5,
+                  -11
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x2",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2",
+            "4x2"
+          ],
+          "tint" : "cyan",
+          "title" : "Longyearbyen",
+          "url" : "https://www.yr.no/en/forecast/daily-table/78.22,15.65"
+        }
+      },
+      "request" : {
+        "query" : {
+          "lat" : "78.22",
+          "lon" : "15.65"
+        },
+        "url" : "https://api.met.no/weatherapi/locationforecast/2.0/compact"
+      }
+    }
+  ]
+}

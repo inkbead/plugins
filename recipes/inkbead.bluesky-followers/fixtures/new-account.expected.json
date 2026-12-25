@@ -1,0 +1,82 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "followers",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Bluesky",
+                "type" : "stat",
+                "value" : "0"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Bluesky followers",
+                "type" : "stat",
+                "value" : "0"
+              },
+              {
+                "lines" : 1,
+                "text" : "kate.example.com",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Bluesky followers",
+                "type" : "stat",
+                "value" : "0"
+              },
+              {
+                "lines" : 1,
+                "text" : "kate.example.com",
+                "type" : "text"
+              },
+              {
+                "lines" : 1,
+                "text" : "Posts: 0",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  0
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "blue",
+          "title" : "kate.example.com",
+          "url" : "https://bsky.app/profile/kate.example.com"
+        }
+      },
+      "request" : {
+        "query" : {
+          "actor" : "kate.example.com"
+        },
+        "url" : "https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile"
+      }
+    }
+  ]
+}

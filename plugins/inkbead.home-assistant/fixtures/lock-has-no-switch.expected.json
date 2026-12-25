@@ -1,0 +1,56 @@
+{
+  "steps" : [
+    {
+      "activities" : [
+        {
+          "icon" : "house",
+          "id" : "entity",
+          "state" : "running",
+          "status" : "Unlocked",
+          "template" : "status",
+          "title" : "lock.front_door",
+          "ttl" : 90
+        }
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "headers" : {
+            "Authorization" : "Bearer {{secrets.token}}"
+          },
+          "method" : "GET",
+          "url" : "http://homeassistant.local:8123/api/states/lock.front_door"
+        }
+      ],
+      "storage" : {
+
+      },
+      "widgets" : [
+        {
+          "id" : "entity",
+          "layout" : [
+            {
+              "label" : "lock.front_door",
+              "type" : "stat",
+              "value" : "Unlocked"
+            }
+          ],
+          "tint" : "grey",
+          "title" : "lock.front_door"
+        }
+      ]
+    }
+  ]
+}

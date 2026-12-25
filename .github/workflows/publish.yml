@@ -1,0 +1,85 @@
+# Builds the gallery from the main branch, signs it and puts it on the branch "published", which the website serves.
+# The key is in the environment "gallery" and nowhere else. That environment allows the main branch only and waits for a
+# reviewer, so no pull request can reach it. gallery/README.md says how to set it up.
+name: Publish the gallery
+on:
+  push:
+    branches: [main]
+    paths: [plugins/**, recipes/**, gallery/**, schema/**, tools/**]
+  schedule:
+    # The app stops installing from a list that is two weeks old, so there is a new one every Monday. GitHub ends
+    # schedules in a repository where nothing happened for 60 days; any change on main, or a run by hand, will do then.
+    - cron: "0 8 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+# At most one run waits for its approval, and it is the newest.
+concurrency:
+  group: publish
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && !github.event.repository.fork
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: gallery
+    permissions:
+      contents: write
+    steps:
+      # The tools need Node 24, and the runner's own may be older. It carries several, so nothing has to be fetched.
+      - name: Use the newest Node of this runner
+        run: ls -d "$RUNNER_TOOL_CACHE"/node/*/x64/bin | sort -V | tail -n 1 >> "$GITHUB_PATH"
+
+      - name: Get the main branch and what is published now
+        run: |
+          repository="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          git init --quiet kit
+          git -C kit fetch --quiet --depth 1 "$repository" main
+          # An old run that is started again would bring back a plugin that has been blocked since.
+          if [ "$(git -C kit rev-parse FETCH_HEAD)" != "$GITHUB_SHA" ]; then
+            echo "::error::The main branch has moved on since this run began. Approve the newest run, or start one by hand."
+            exit 1
+          fi
+          git -C kit checkout --quiet --detach FETCH_HEAD
+          git init --quiet --initial-branch published published
+          if git ls-remote --exit-code --heads "$repository" published > /dev/null; then
+            git -C published pull --quiet --depth 1 "$repository" published
+          fi
+
+      - name: Build and sign
+        env:
+          GALLERY_KEY: ${{ secrets.GALLERY_KEY }}
+        run: |
+          if [ -z "$GALLERY_KEY" ]; then
+            echo "::error::The environment gallery has no secret GALLERY_KEY. gallery/README.md says how to make it."
+            exit 1
+          fi
+          node kit/tools/gallery/build.mjs --out published
+
+      # Bundles of earlier versions stay: an app that has not seen the new list yet still asks for them.
+      - name: Publish
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd published
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all
+          git commit --quiet --message "Gallery built from $GITHUB_SHA"
+          login="$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')"
+          git -c http.extraHeader="Authorization: Basic $login" push --quiet "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" published
+
+      # The website draws the pages of new plugins from the branch above. WEBSITE is its repository, as in "owner/name", and
+      # the token can start and stop workflows there, but reads and changes no code. The list is out already, so nothing here may fail the run.
+      - name: Tell the website
+        env:
+          WEBSITE: ${{ vars.WEBSITE }}
+          WEBSITE_TOKEN: ${{ secrets.WEBSITE_TOKEN }}
+        run: |
+          if [ -z "$WEBSITE" ] || [ -z "$WEBSITE_TOKEN" ]; then
+            echo "::notice::Nobody told the website, because the environment gallery has no WEBSITE or no WEBSITE_TOKEN. It looks for a new list once a day."
+          elif ! curl --fail --silent --show-error --max-time 30 --retry 3 --request POST --header "Authorization: Bearer $WEBSITE_TOKEN" --header "Accept: application/vnd.github+json" --data '{"ref":"main"}' "$GITHUB_API_URL/repos/$WEBSITE/actions/workflows/website.yml/dispatches"; then
+            echo "::warning::The website could not be told. WEBSITE_TOKEN may have run out. It looks for a new list once a day."
+          fi

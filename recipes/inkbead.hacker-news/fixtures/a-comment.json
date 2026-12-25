@@ -1,0 +1,19 @@
+{
+  "title": "the number is not a story",
+  "unverified": "Written from the documentation: a comment has no title and no points.",
+  "settings": {
+    "story": "2921983"
+  },
+  "now": "2026-12-23T16:02:15Z",
+  "steps": [
+    {
+      "body": {
+        "id": 2921983,
+        "parent": 2921506,
+        "text": "A reply.",
+        "time": 1314211127,
+        "type": "comment"
+      }
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "inkbead": "recipe",
+  "v": 1,
+  "id": "inkbead.rocket-launch",
+  "name": "Next rocket launch",
+  "version": "1.0.2",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Home",
+  "description": "The next rocket launch anywhere, or of one company, and an alert when its time changes.",
+  "icon": "flame.fill",
+  "settings": [
+    {
+      "key": "company",
+      "label": "Company",
+      "type": "text",
+      "placeholder": "SpaceX",
+      "help": "Exactly as Launch Library writes it, such as SpaceX, Rocket Lab or Arianespace. Empty means every launch. \"Nothing found\" can also mean that the company has no launch planned."
+    },
+    {
+      "key": "showInNotch",
+      "label": "Keep the launch in the notch",
+      "type": "toggle",
+      "default": false,
+      "help": "From the moment its time is confirmed."
+    },
+    {
+      "key": "tell",
+      "label": "Alert when the time changes",
+      "type": "toggle",
+      "default": false
+    }
+  ],
+  "source": {
+    "type": "poll",
+    "url": "https://ll.thespacedevs.com/2.3.0/launches/upcoming/",
+    "query": {
+      "limit": "1",
+      "mode": "list",
+      "hide_recent_previous": "true",
+      "lsp__name": "{{settings.company}}"
+    },
+    "interval": 900,
+    "minInterval": 900
+  },
+  "extract": {
+    "launch": "$.results[0].id",
+    "name": "$.results[0].name",
+    "net": "$.results[0].net",
+    "state": "$.results[0].status.name",
+    "short": "$.results[0].status.abbrev"
+  },
+  "widget": {
+    "id": "launch",
+    "title": "Next launch",
+    "size": "2x2",
+    "sizes": [
+      "2x1",
+      "2x2"
+    ],
+    "tint": "orange",
+    "layout": {
+      "2x1": [
+        {
+          "type": "stat",
+          "label": "Next launch",
+          "value": "{{net | relative}}"
+        },
+        {
+          "type": "text",
+          "text": "{{name}}",
+          "lines": 1
+        }
+      ],
+      "2x2": [
+        {
+          "type": "stat",
+          "label": "Next launch",
+          "value": "{{net | relative}}"
+        },
+        {
+          "type": "text",
+          "text": "{{name}}",
+          "lines": 3
+        },
+        {
+          "type": "text",
+          "text": "{{net | time}}",
+          "lines": 1
+        },
+        {
+          "type": "text",
+          "text": "{{state}}",
+          "lines": 1,
+          "style": "caption"
+        }
+      ]
+    }
+  },
+  "activity": {
+    "when": "settings.showInNotch and short == 'Go'",
+    "id": "launch",
+    "template": "counter",
+    "title": "{{name}}",
+    "value": "{{net | relative}}",
+    "subtitle": "Launch at {{net | time}}",
+    "status": "Next launch",
+    "icon": "flame.fill",
+    "tint": "orange",
+    "state": "running"
+  },
+  "rules": [
+    {
+      "when": "settings.tell and prev.launch == launch and prev.net != net",
+      "alert": {
+        "title": "{{name}}",
+        "body": "New time: {{net | relative}}, at {{net | time}}"
+      },
+      "cooldown": 0
+    }
+  ]
+}

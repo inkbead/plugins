@@ -1,0 +1,22 @@
+{
+  "title": "nobody has starred it",
+  "unverified": "A recorded answer with other names and numbers.",
+  "settings": {
+    "owner": "octocat",
+    "repo": "hello-world"
+  },
+  "now": "2026-12-23T16:02:03Z",
+  "steps": [
+    {
+      "body": {
+        "id": 1296269,
+        "name": "hello-world",
+        "full_name": "octocat/hello-world",
+        "private": false,
+        "stargazers_count": 0,
+        "forks_count": 0,
+        "open_issues_count": 0
+      }
+    }
+  ]
+}

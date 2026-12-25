@@ -1,0 +1,17 @@
+{
+  "title": "the key is refused",
+  "settings": {
+    "host": "api.example.com",
+    "address": "v1/stats",
+    "valuePath": "$.count"
+  },
+  "now": "2026-12-22T14:02:00Z",
+  "steps": [
+    {
+      "status": 401,
+      "body": {
+        "message": "Bad credentials"
+      }
+    }
+  ]
+}

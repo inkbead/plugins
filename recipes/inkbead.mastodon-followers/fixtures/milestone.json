@@ -1,0 +1,43 @@
+{
+  "title": "you reach 500",
+  "unverified": "A recorded answer with another name and other numbers.",
+  "settings": {
+    "user": "kate",
+    "host": "social.example.com",
+    "milestone": 500
+  },
+  "now": "2026-12-23T16:02:14Z",
+  "steps": [
+    {
+      "body": {
+        "id": "13179",
+        "username": "kate",
+        "acct": "kate",
+        "display_name": "Kate",
+        "locked": false,
+        "bot": false,
+        "created_at": "2016-11-23T00:00:00.000Z",
+        "followers_count": 499,
+        "following_count": 51,
+        "statuses_count": 31,
+        "last_status_at": "2026-12-21"
+      }
+    },
+    {
+      "after": 900,
+      "body": {
+        "id": "13179",
+        "username": "kate",
+        "acct": "kate",
+        "display_name": "Kate",
+        "locked": false,
+        "bot": false,
+        "created_at": "2016-11-23T00:00:00.000Z",
+        "followers_count": 500,
+        "following_count": 51,
+        "statuses_count": 31,
+        "last_status_at": "2026-12-21"
+      }
+    }
+  ]
+}

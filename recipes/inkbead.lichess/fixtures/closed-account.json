@@ -1,0 +1,17 @@
+{
+  "title": "the account is closed",
+  "unverified": "Written from Lichess's documentation.",
+  "settings": {
+    "player": "kate"
+  },
+  "now": "2026-12-23T16:02:25Z",
+  "steps": [
+    {
+      "body": {
+        "id": "kate",
+        "username": "kate",
+        "disabled": true
+      }
+    }
+  ]
+}

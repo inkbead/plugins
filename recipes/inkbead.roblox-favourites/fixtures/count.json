@@ -1,0 +1,16 @@
+{
+  "title": "people like it",
+  "unverified": "A recorded answer with another name and other numbers.",
+  "settings": {
+    "universeId": "1234567890",
+    "label": "Skyline Obby"
+  },
+  "now": "2026-12-23T15:59:34Z",
+  "steps": [
+    {
+      "body": {
+        "favoritesCount": 1240000
+      }
+    }
+  ]
+}

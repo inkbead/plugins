@@ -1,0 +1,26 @@
+{
+  "title": "Training job",
+  "for": "Anybody who trains a model or waits for a long computation",
+  "shows": "The epoch beside the notch, and the loss when the island is open.",
+  "order": 3,
+  "docs": "client-libraries.md",
+  "card": {
+    "id": "training",
+    "title": "Training",
+    "subtitle": "Loss 0.143",
+    "value": "7/10",
+    "progress": 0.7
+  },
+  "languages": [
+    {
+      "language": "python",
+      "label": "Python",
+      "code": "from inkbead import Inkbead\n\nepochs = 10\nwith Inkbead().activity(\"Training\") as card:\n    for epoch in range(1, epochs + 1):\n        loss = 1 / epoch  # your training step\n        card.update(progress=epoch / epochs, value=f\"{epoch}/{epochs}\", subtitle=f\"Loss {loss:.3f}\")"
+    },
+    {
+      "language": "sh",
+      "label": "Any program that prints 3/10",
+      "code": "python3 train.py 2>&1 | inkbead pipe \"Training\" --format fraction"
+    }
+  ]
+}

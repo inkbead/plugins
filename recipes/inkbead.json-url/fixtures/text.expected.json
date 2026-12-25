@@ -1,0 +1,74 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "value",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Value",
+                "type" : "stat",
+                "value" : "All Systems…"
+              }
+            ],
+            "2x1" : [
+              {
+                "lines" : 1,
+                "style" : "caption",
+                "text" : "Value",
+                "type" : "text"
+              },
+              {
+                "lines" : 2,
+                "style" : "title",
+                "text" : "All Systems Operational",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "lines" : 1,
+                "style" : "caption",
+                "text" : "Value",
+                "type" : "text"
+              },
+              {
+                "lines" : 2,
+                "style" : "title",
+                "text" : "All Systems Operational",
+                "type" : "text"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "accent",
+          "title" : "status.example.com"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://status.example.com/api/v2/status.json"
+      }
+    }
+  ]
+}

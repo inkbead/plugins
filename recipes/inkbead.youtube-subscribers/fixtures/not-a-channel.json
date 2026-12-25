@@ -1,0 +1,20 @@
+{
+  "title": "what you typed is no channel",
+  "unverified": "Written from the contract of our cloud. The names and numbers are invented.",
+  "settings": {
+    "channel": "https://example.com/"
+  },
+  "now": "2026-12-24T14:02:00Z",
+  "steps": [
+    {
+      "status": 422,
+      "body": {
+        "error": {
+          "code": "invalid_field",
+          "message": "This is not a channel. Type its @name or paste its link from YouTube.",
+          "field": "channel"
+        }
+      }
+    }
+  ]
+}

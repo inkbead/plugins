@@ -1,0 +1,28 @@
+{
+  "title": "you reach 50,000",
+  "unverified": "Written by hand in the shape of a recorded answer.",
+  "settings": {
+    "universeId": "1234567890",
+    "milestone": 50000
+  },
+  "now": "2026-12-22T14:02:00Z",
+  "steps": [
+    {
+      "body": {
+        "favoritesCount": 49990
+      }
+    },
+    {
+      "after": 300,
+      "body": {
+        "favoritesCount": 50004
+      }
+    },
+    {
+      "after": 300,
+      "body": {
+        "favoritesCount": 50010
+      }
+    }
+  ]
+}

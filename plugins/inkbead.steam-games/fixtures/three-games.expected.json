@@ -1,0 +1,250 @@
+{
+  "steps" : [
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "method" : "GET",
+          "url" : "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1234"
+        },
+        {
+          "method" : "GET",
+          "url" : "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=480"
+        },
+        {
+          "method" : "GET",
+          "url" : "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=999999"
+        }
+      ],
+      "storage" : {
+        "players" : {
+          "1234" : 1250000,
+          "480" : 8200,
+          "999999" : null
+        }
+      },
+      "widgets" : [
+        {
+          "id" : "players",
+          "layout" : {
+            "2x1" : [
+              {
+                "items" : [
+                  {
+                    "tint" : "grey",
+                    "title" : "A Quiet Farm",
+                    "value" : "1.3M"
+                  },
+                  {
+                    "tint" : "grey",
+                    "title" : "Spacewar",
+                    "value" : "8,200"
+                  },
+                  {
+                    "tint" : "grey",
+                    "title" : "Game 999999",
+                    "value" : "Not found"
+                  }
+                ],
+                "max_rows" : 3,
+                "type" : "list"
+              }
+            ],
+            "2x2" : [
+              {
+                "items" : [
+                  {
+                    "icon" : "equal",
+                    "tint" : "grey",
+                    "title" : "A Quiet Farm",
+                    "value" : "1.3M"
+                  },
+                  {
+                    "icon" : "equal",
+                    "tint" : "grey",
+                    "title" : "Spacewar",
+                    "value" : "8,200"
+                  },
+                  {
+                    "icon" : "questionmark.circle",
+                    "tint" : "grey",
+                    "title" : "Game 999999",
+                    "value" : "Not found"
+                  }
+                ],
+                "type" : "list"
+              }
+            ],
+            "3x2" : [
+              {
+                "items" : [
+                  {
+                    "icon" : "equal",
+                    "tint" : "grey",
+                    "title" : "A Quiet Farm",
+                    "value" : "1.3M"
+                  },
+                  {
+                    "icon" : "equal",
+                    "tint" : "grey",
+                    "title" : "Spacewar",
+                    "value" : "8,200"
+                  },
+                  {
+                    "icon" : "questionmark.circle",
+                    "tint" : "grey",
+                    "title" : "Game 999999",
+                    "value" : "Not found"
+                  }
+                ],
+                "type" : "list"
+              }
+            ]
+          },
+          "size" : "3x2",
+          "tint" : "blue",
+          "title" : "Playing now",
+          "url" : "https://store.steampowered.com/app/1234"
+        }
+      ]
+    },
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "method" : "GET",
+          "url" : "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1234"
+        },
+        {
+          "method" : "GET",
+          "url" : "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=480"
+        },
+        {
+          "method" : "GET",
+          "url" : "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=999999"
+        }
+      ],
+      "storage" : {
+        "players" : {
+          "1234" : 1190000,
+          "480" : 12480,
+          "999999" : null
+        }
+      },
+      "widgets" : [
+        {
+          "id" : "players",
+          "layout" : {
+            "2x1" : [
+              {
+                "items" : [
+                  {
+                    "tint" : "red",
+                    "title" : "A Quiet Farm",
+                    "value" : "1.2M"
+                  },
+                  {
+                    "tint" : "green",
+                    "title" : "Spacewar",
+                    "value" : "12.5K"
+                  },
+                  {
+                    "tint" : "grey",
+                    "title" : "Game 999999",
+                    "value" : "Not found"
+                  }
+                ],
+                "max_rows" : 3,
+                "type" : "list"
+              }
+            ],
+            "2x2" : [
+              {
+                "items" : [
+                  {
+                    "icon" : "arrow.down",
+                    "tint" : "red",
+                    "title" : "A Quiet Farm",
+                    "value" : "1.2M"
+                  },
+                  {
+                    "icon" : "arrow.up",
+                    "tint" : "green",
+                    "title" : "Spacewar",
+                    "value" : "12.5K"
+                  },
+                  {
+                    "icon" : "questionmark.circle",
+                    "tint" : "grey",
+                    "title" : "Game 999999",
+                    "value" : "Not found"
+                  }
+                ],
+                "type" : "list"
+              }
+            ],
+            "3x2" : [
+              {
+                "items" : [
+                  {
+                    "icon" : "arrow.down",
+                    "tint" : "red",
+                    "title" : "A Quiet Farm",
+                    "value" : "1.2M"
+                  },
+                  {
+                    "icon" : "arrow.up",
+                    "tint" : "green",
+                    "title" : "Spacewar",
+                    "value" : "12.5K"
+                  },
+                  {
+                    "icon" : "questionmark.circle",
+                    "tint" : "grey",
+                    "title" : "Game 999999",
+                    "value" : "Not found"
+                  }
+                ],
+                "type" : "list"
+              }
+            ]
+          },
+          "size" : "3x2",
+          "tint" : "blue",
+          "title" : "Playing now",
+          "url" : "https://store.steampowered.com/app/1234"
+        }
+      ]
+    }
+  ]
+}

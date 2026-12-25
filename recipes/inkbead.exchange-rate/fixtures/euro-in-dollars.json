@@ -1,0 +1,18 @@
+{
+  "title": "nothing special happens",
+  "settings": {
+    "base": "EUR",
+    "quote": "USD"
+  },
+  "now": "2026-12-23T16:05:44Z",
+  "steps": [
+    {
+      "body": {
+        "date": "2026-12-23",
+        "base": "EUR",
+        "quote": "USD",
+        "rate": 1.0695
+      }
+    }
+  ]
+}

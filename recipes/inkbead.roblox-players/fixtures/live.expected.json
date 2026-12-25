@@ -1,0 +1,88 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+          {
+            "history" : [
+              3640
+            ],
+            "icon" : "gamecontroller.fill",
+            "id" : "players",
+            "state" : "running",
+            "subtitle" : "184,000,000 visits",
+            "template" : "counter",
+            "tint" : "green",
+            "title" : "Skyline Obby",
+            "url" : "https://www.roblox.com/games/100000000000001",
+            "value" : "3,640"
+          }
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "players",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Playing",
+                "type" : "stat",
+                "value" : "3,640"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Playing",
+                "type" : "stat",
+                "value" : "3,640"
+              },
+              {
+                "text" : "184M visits",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Playing",
+                "type" : "stat",
+                "value" : "3,640"
+              },
+              {
+                "text" : "184M visits",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  3640
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "green",
+          "title" : "Skyline Obby",
+          "url" : "https://www.roblox.com/games/100000000000001"
+        }
+      },
+      "request" : {
+        "query" : {
+          "universeIds" : "1234567890"
+        },
+        "url" : "https://games.roblox.com/v1/games"
+      }
+    }
+  ]
+}

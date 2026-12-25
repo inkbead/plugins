@@ -1,0 +1,14 @@
+{
+  "settings": {
+    "player": "no-such-player-at-all"
+  },
+  "now": "2026-12-23T16:02:25Z",
+  "steps": [
+    {
+      "status": 404,
+      "body": {
+        "error": "Not found"
+      }
+    }
+  ]
+}

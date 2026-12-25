@@ -1,0 +1,71 @@
+{
+  "title": "part of it is down",
+  "unverified": "The trouble is a recorded answer with other words.",
+  "settings": {
+    "host": "status.example.com",
+    "tell": "major"
+  },
+  "now": "2026-12-23T16:02:50Z",
+  "steps": [
+    {
+      "body": {
+        "page": {
+          "id": "examplehost1",
+          "name": "Example Host",
+          "url": "https://status.example.com",
+          "time_zone": "Etc/UTC",
+          "updated_at": "2026-12-23T15:34:11.536Z"
+        },
+        "status": {
+          "indicator": "none",
+          "description": "All Systems Operational"
+        },
+        "incidents": [],
+        "scheduled_maintenances": []
+      }
+    },
+    {
+      "after": 120,
+      "body": {
+        "page": {
+          "id": "examplehost1",
+          "name": "Example Host",
+          "url": "https://status.example.com",
+          "time_zone": "Etc/UTC",
+          "updated_at": "2026-12-23T15:34:11.536Z"
+        },
+        "status": {
+          "indicator": "major",
+          "description": "Partial System Outage"
+        },
+        "incidents": [
+          {
+            "id": "inc0",
+            "name": "Requests to the API fail",
+            "status": "investigating",
+            "impact": "major"
+          }
+        ],
+        "scheduled_maintenances": []
+      }
+    },
+    {
+      "after": 1500,
+      "body": {
+        "page": {
+          "id": "examplehost1",
+          "name": "Example Host",
+          "url": "https://status.example.com",
+          "time_zone": "Etc/UTC",
+          "updated_at": "2026-12-23T15:34:11.536Z"
+        },
+        "status": {
+          "indicator": "none",
+          "description": "All Systems Operational"
+        },
+        "incidents": [],
+        "scheduled_maintenances": []
+      }
+    }
+  ]
+}

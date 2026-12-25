@@ -1,0 +1,30 @@
+{
+  "about": "URL-scheme cases, local target `url` only. A step opens `url` as `sender` (app: an identified app the user allowed; browser; unknown); `json` is base64url-encoded into the `json=` parameter. `expect.outcome` is pushed, ended or failed; `expect.activity` is a subset of the sender's live activity with the pushed id, where null means absent.",
+  "cases": [
+    {"name": "links cannot send approvals", "targets": ["url"],
+     "steps": [{"url": "inkbead://push?title=A&template=approval", "sender": "app", "expect": {"outcome": "failed"}}]},
+    {"name": "links cannot carry actions", "targets": ["url"],
+     "steps": [{"url": "inkbead://push", "json": {"title": "A", "actions": [{"id": "ok", "label": "OK"}]}, "sender": "app", "expect": {"outcome": "failed"}}]},
+    {"name": "links cannot carry a buttons block", "targets": ["url"],
+     "steps": [{"url": "inkbead://push", "json": {"title": "A", "template": "custom", "layout": [{"type": "buttons", "items": [{"id": "ok", "label": "OK"}]}]},
+                "sender": "app", "expect": {"outcome": "failed"}}]},
+    {"name": "priority is capped at normal", "targets": ["url"],
+     "steps": [{"url": "inkbead://push?id=hot&title=Hot&priority=high", "sender": "app",
+                "expect": {"outcome": "pushed", "activity": {"priority": "normal", "source": {"kind": "url_app"}}}}]},
+    {"name": "a url must be https", "targets": ["url"],
+     "steps": [{"url": "inkbead://push?title=A&url=http%3A%2F%2Fexample.com", "sender": "app", "expect": {"outcome": "failed"}}]},
+    {"name": "remote images are always refused", "targets": ["url"],
+     "steps": [{"url": "inkbead://push?id=pic&title=Pic&icon=https%3A%2F%2Fexample.com%2Fa.png", "sender": "app",
+                "expect": {"outcome": "pushed", "activity": {"icon": null}}}]},
+    {"name": "an allowed app ends its own activity", "targets": ["url"],
+     "steps": [{"url": "inkbead://push?id=job&title=Job", "sender": "app", "expect": {"outcome": "pushed"}},
+               {"url": "inkbead://end?id=job", "sender": "app", "expect": {"outcome": "ended"}}]},
+    {"name": "install only asks, and only for an id", "targets": ["url"],
+     "steps": [{"url": "inkbead://install?plugin=inkbead.steam-players", "sender": "app", "expect": {"outcome": "asked"}},
+               {"url": "inkbead://install?url=https%3A%2F%2Fexample.com%2Fa.zip", "sender": "app", "expect": {"outcome": "failed"}}]},
+    {"name": "a browser cannot end what another page showed", "targets": ["url"],
+     "steps": [{"url": "inkbead://push?id=page&title=Page", "sender": "browser", "expect": {"outcome": "pushed"}},
+               {"url": "inkbead://end?id=page", "sender": "browser", "expect": {"outcome": "failed"}},
+               {"url": "inkbead://end?id=page", "sender": "unknown", "expect": {"outcome": "failed"}}]}
+  ]
+}

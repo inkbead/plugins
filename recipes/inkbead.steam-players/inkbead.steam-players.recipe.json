@@ -1,0 +1,112 @@
+{
+  "inkbead": "recipe",
+  "v": 1,
+  "id": "inkbead.steam-players",
+  "name": "Steam players",
+  "version": "1.0.3",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Games",
+  "description": "How many people are playing one game on Steam right now.",
+  "icon": "gamecontroller",
+  "settings": [
+    {
+      "key": "appId",
+      "label": "App ID",
+      "type": "text",
+      "required": true,
+      "pattern": "^[0-9]+$",
+      "help": "The number in the game's address on store.steampowered.com. \"Nothing found\" means that Steam has no player count for it."
+    },
+    {
+      "key": "label",
+      "label": "Name on the widget",
+      "type": "text",
+      "placeholder": "My Game",
+      "help": "Stands over the number. Steam does not send the name with this number."
+    },
+    {
+      "key": "alertAbove",
+      "label": "Alert when players exceed",
+      "type": "number",
+      "min": 1
+    }
+  ],
+  "source": {
+    "type": "poll",
+    "url": "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/",
+    "query": {
+      "appid": "{{settings.appId}}"
+    },
+    "interval": 60,
+    "minInterval": 30
+  },
+  "openHosts": [
+    "store.steampowered.com"
+  ],
+  "extract": {
+    "players": {
+      "path": "$.response.player_count",
+      "as": "number"
+    }
+  },
+  "widget": {
+    "id": "players",
+    "title": "{{settings.label | default:'Steam players'}}",
+    "size": "2x1",
+    "sizes": [
+      "1x1",
+      "2x1",
+      "2x2"
+    ],
+    "tint": "blue",
+    "url": "https://store.steampowered.com/app/{{settings.appId}}",
+    "layout": {
+      "1x1": [
+        {
+          "type": "stat",
+          "label": "Playing",
+          "value": "{{players | compact}}"
+        }
+      ],
+      "2x1": [
+        {
+          "type": "stat",
+          "label": "{{settings.label | default:'Steam players'}}",
+          "value": "{{players | number}}"
+        },
+        {
+          "type": "text",
+          "text": "playing now"
+        }
+      ],
+      "2x2": [
+        {
+          "type": "stat",
+          "label": "{{settings.label | default:'Steam players'}}",
+          "value": "{{players | number}}"
+        },
+        {
+          "type": "text",
+          "text": "playing now"
+        },
+        {
+          "type": "chart",
+          "data": {
+            "from": "players",
+            "window": 86400
+          }
+        }
+      ]
+    }
+  },
+  "rules": [
+    {
+      "when": "settings.alertAbove and players > settings.alertAbove",
+      "alert": {
+        "title": "{{settings.label | default:'Your game'}} passed {{settings.alertAbove | number}} players"
+      },
+      "cooldown": 3600
+    }
+  ]
+}

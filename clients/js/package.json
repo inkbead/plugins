@@ -1,0 +1,17 @@
+{
+  "name": "inkbead",
+  "version": "1.0.0",
+  "description": "Live activities for the notch of a Mac, from JavaScript",
+  "type": "module",
+  "exports": { ".": { "types": "./src/index.d.ts", "default": "./src/index.js" } },
+  "types": "./src/index.d.ts",
+  "browser": { "./src/local.js": false },
+  "files": ["src"],
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test --test-force-exit test/client.test.js" },
+  "license": "MIT",
+  "homepage": "https://inkbead.app/docs/client-libraries",
+  "repository": { "type": "git", "url": "git+https://github.com/inkbead/plugins.git", "directory": "clients/js" },
+  "bugs": "https://github.com/inkbead/plugins/issues",
+  "author": "The Inkbead authors"
+}

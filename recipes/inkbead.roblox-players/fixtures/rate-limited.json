@@ -1,0 +1,24 @@
+{
+  "title": "Roblox asks it to wait",
+  "unverified": "The refusal is written by hand.",
+  "settings": {
+    "universeId": "1234567890"
+  },
+  "now": "2026-12-22T14:02:00Z",
+  "steps": [
+    {
+      "status": 429,
+      "headers": {
+        "Retry-After": "30"
+      },
+      "body": {
+        "errors": [
+          {
+            "code": 0,
+            "message": "Too many requests"
+          }
+        ]
+      }
+    }
+  ]
+}

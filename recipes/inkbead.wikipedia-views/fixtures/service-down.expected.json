@@ -1,0 +1,112 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "views",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Views",
+                "type" : "stat",
+                "value" : "7,201"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Earth",
+                "type" : "stat",
+                "value" : "7,201"
+              },
+              {
+                "lines" : 1,
+                "text" : "views in a day",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Earth",
+                "type" : "stat",
+                "value" : "7,201"
+              },
+              {
+                "lines" : 1,
+                "text" : "views in a day",
+                "type" : "text"
+              },
+              {
+                "lines" : 1,
+                "text" : "Day before: 5,627",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  6908,
+                  6589,
+                  6597,
+                  6387,
+                  5419,
+                  5597,
+                  6329,
+                  6642,
+                  6307,
+                  6479,
+                  6340,
+                  5357,
+                  5294,
+                  6395,
+                  18552,
+                  12241,
+                  6132,
+                  6052,
+                  5398,
+                  5246,
+                  5627,
+                  7201
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "teal",
+          "title" : "Earth",
+          "url" : "https://pageviews.wmcloud.org/?project=en.wikipedia.org&pages=Earth"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Earth/daily/20261201/20991231"
+      }
+    },
+    {
+      "problem" : "The service answered 503.",
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Earth/daily/20261201/20991231"
+      }
+    }
+  ]
+}

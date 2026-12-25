@@ -1,0 +1,21 @@
+{
+  "title": "Build script",
+  "for": "Anybody who starts a build or its tests and then does something else",
+  "shows": "How long it has been running, then a tick or a cross. When it fails, the last three lines of what it printed.",
+  "order": 1,
+  "docs": "command-line.md",
+  "card": {
+    "id": "build",
+    "title": "Build",
+    "subtitle": "3 min 07 s",
+    "status": "Done",
+    "state": "done"
+  },
+  "languages": [
+    {
+      "language": "sh",
+      "label": "Terminal",
+      "code": "inkbead run --title \"Build\" --alert-on-fail --tail 3 -- make"
+    }
+  ]
+}

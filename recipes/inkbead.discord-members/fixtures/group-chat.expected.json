@@ -1,0 +1,13 @@
+{
+  "steps" : [
+    {
+      "problem" : "Nothing found. Check: Invite code",
+      "request" : {
+        "query" : {
+          "with_counts" : "true"
+        },
+        "url" : "https://discord.com/api/v10/invites/example"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "title": "the invite has expired",
+  "settings": {
+    "invite": "expired"
+  },
+  "now": "2026-12-23T16:02:15Z",
+  "steps": [
+    {
+      "status": 404,
+      "body": {
+        "message": "Unknown Invite",
+        "code": 10006
+      }
+    }
+  ]
+}

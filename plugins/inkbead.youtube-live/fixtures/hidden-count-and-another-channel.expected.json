@@ -1,0 +1,231 @@
+{
+  "steps" : [
+    {
+      "activities" : [
+        {
+          "history" : [
+
+          ],
+          "icon" : "video.fill",
+          "id" : "stream",
+          "state" : "running",
+          "status" : "YouTube live",
+          "subtitle" : "Building a game, part 4",
+          "template" : "counter",
+          "tint" : "red",
+          "title" : "Example Channel",
+          "url" : "https://www.youtube.com/watch?v=live1",
+          "value" : "Live"
+        }
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "body" : "{\"live\":\"@example\"}",
+          "headers" : {
+            "Content-Type" : "application/json"
+          },
+          "method" : "POST",
+          "url" : "https://api.inkbead.app/youtube"
+        }
+      ],
+      "storage" : {
+        "due" : 1798113660000,
+        "stream" : {
+          "asOf" : "2026-12-24T12:00:00.000Z",
+          "history" : [
+
+          ],
+          "id" : "live1"
+        }
+      },
+      "widgets" : [
+        {
+          "id" : "viewers",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "YouTube",
+                "type" : "stat",
+                "value" : "Live"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "YouTube viewers",
+                "type" : "stat",
+                "value" : "Live"
+              },
+              {
+                "text" : "YouTube gives no viewer count",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "YouTube viewers",
+                "type" : "stat",
+                "value" : "Live"
+              },
+              {
+                "text" : "YouTube gives no viewer count",
+                "type" : "text"
+              }
+            ]
+          },
+          "tint" : "red",
+          "title" : "YouTube live",
+          "url" : "https://www.youtube.com/watch?v=live1"
+        }
+      ]
+    },
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+        {
+          "id" : "stream"
+        }
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+
+      ],
+      "storage" : {
+
+      },
+      "widgets" : [
+
+      ]
+    },
+    {
+      "activities" : [
+        {
+          "history" : [
+            3
+          ],
+          "icon" : "video.fill",
+          "id" : "stream",
+          "state" : "running",
+          "status" : "YouTube live",
+          "subtitle" : "Building a game, part 4",
+          "template" : "counter",
+          "tint" : "red",
+          "title" : "Example Channel",
+          "url" : "https://www.youtube.com/watch?v=live1",
+          "value" : "3"
+        }
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "body" : "{\"live\":\"@example\"}",
+          "headers" : {
+            "Content-Type" : "application/json"
+          },
+          "method" : "POST",
+          "url" : "https://api.inkbead.app/youtube"
+        }
+      ],
+      "storage" : {
+        "due" : 1798113665000,
+        "stream" : {
+          "asOf" : "2026-12-24T12:00:05.000Z",
+          "history" : [
+            3
+          ],
+          "id" : "live1"
+        }
+      },
+      "widgets" : [
+        {
+          "id" : "viewers",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "YouTube",
+                "type" : "stat",
+                "value" : "3"
+              },
+              {
+                "text" : "viewers",
+                "type" : "text"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "YouTube viewers",
+                "type" : "stat",
+                "value" : "3"
+              },
+              {
+                "data" : [
+                  3
+                ],
+                "type" : "chart"
+              },
+              {
+                "text" : "Building a game, part 4",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "YouTube viewers",
+                "type" : "stat",
+                "value" : "3"
+              },
+              {
+                "data" : [
+                  3
+                ],
+                "type" : "chart"
+              },
+              {
+                "text" : "Building a game, part 4",
+                "type" : "text"
+              }
+            ]
+          },
+          "tint" : "red",
+          "title" : "YouTube live",
+          "url" : "https://www.youtube.com/watch?v=live1"
+        }
+      ]
+    }
+  ]
+}

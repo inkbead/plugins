@@ -1,0 +1,162 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+          {
+            "icon" : "cloud.rain.fill",
+            "id" : "rain",
+            "state" : "running",
+            "status" : "0.8 mm",
+            "subtitle" : "from 17:00",
+            "template" : "status",
+            "tint" : "blue",
+            "title" : "Oslo",
+            "url" : "https://www.yr.no/en/forecast/daily-table/59.91,10.75",
+            "value" : "0.8 mm"
+          }
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "forecast",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Oslo",
+                "type" : "stat",
+                "value" : "5°"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Oslo",
+                "type" : "stat",
+                "value" : "5°"
+              },
+              {
+                "lines" : 1,
+                "text" : "0.8 mm at 17:00",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Oslo",
+                "type" : "stat",
+                "value" : "5°"
+              },
+              {
+                "lines" : 1,
+                "text" : "0.8 mm at 17:00",
+                "type" : "text"
+              },
+              {
+                "lines" : 1,
+                "text" : "Wind: 3.7 m/s",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  5.4,
+                  5.4,
+                  5.2,
+                  5.1,
+                  5,
+                  4.9,
+                  4.8,
+                  4.9,
+                  4.9,
+                  4.8,
+                  4.7,
+                  4.6,
+                  4.4,
+                  4.3
+                ],
+                "type" : "chart"
+              }
+            ],
+            "4x2" : [
+              {
+                "items" : [
+                  {
+                    "label" : "Oslo",
+                    "type" : "stat",
+                    "value" : "5°"
+                  },
+                  {
+                    "items" : [
+                      {
+                        "title" : "20:00",
+                        "value" : "5°"
+                      },
+                      {
+                        "title" : "23:00",
+                        "value" : "5°"
+                      },
+                      {
+                        "title" : "5:00",
+                        "value" : "4°"
+                      }
+                    ],
+                    "max_rows" : 3,
+                    "type" : "list"
+                  }
+                ],
+                "type" : "row"
+              },
+              {
+                "lines" : 1,
+                "text" : "0.8 mm at 17:00 · Wind: 3.7 m/s",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  5.4,
+                  5.4,
+                  5.2,
+                  5.1,
+                  5,
+                  4.9,
+                  4.8,
+                  4.9,
+                  4.9,
+                  4.8,
+                  4.7,
+                  4.6,
+                  4.4,
+                  4.3
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x2",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2",
+            "4x2"
+          ],
+          "tint" : "cyan",
+          "title" : "Oslo",
+          "url" : "https://www.yr.no/en/forecast/daily-table/59.91,10.75"
+        }
+      },
+      "request" : {
+        "query" : {
+          "lat" : "59.91",
+          "lon" : "10.75"
+        },
+        "url" : "https://api.met.no/weatherapi/locationforecast/2.0/compact"
+      }
+    }
+  ]
+}

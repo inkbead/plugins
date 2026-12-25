@@ -1,0 +1,24 @@
+{
+  "title": "it is a Bedrock server",
+  "unverified": "A recorded answer with another name and other numbers.",
+  "settings": {
+    "address": "play.example.com:19132",
+    "edition": "bedrock/3"
+  },
+  "now": "2026-12-23T16:02:24Z",
+  "steps": [
+    {
+      "body": {
+        "ip": "203.0.113.7",
+        "port": 25565,
+        "online": true,
+        "version": "1.21.50",
+        "players": {
+          "online": 7,
+          "max": 30
+        },
+        "hostname": "play.example.com"
+      }
+    }
+  ]
+}

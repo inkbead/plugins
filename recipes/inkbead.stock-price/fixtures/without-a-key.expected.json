@@ -1,0 +1,13 @@
+{
+  "steps" : [
+    {
+      "problem" : "Please use an API key.",
+      "request" : {
+        "query" : {
+          "symbol" : "ACME"
+        },
+        "url" : "https://finnhub.io/api/v1/quote"
+      }
+    }
+  ]
+}

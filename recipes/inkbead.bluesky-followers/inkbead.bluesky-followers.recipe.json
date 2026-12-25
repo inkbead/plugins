@@ -1,0 +1,129 @@
+{
+  "inkbead": "recipe",
+  "v": 1,
+  "id": "inkbead.bluesky-followers",
+  "name": "Follower count for Bluesky",
+  "version": "1.0.2",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Creators",
+  "description": "A Bluesky account: its followers and posts, and a card at a number you choose.",
+  "icon": "person.2.fill",
+  "settings": [
+    {
+      "key": "handle",
+      "label": "Handle",
+      "type": "text",
+      "required": true,
+      "placeholder": "yourname.bsky.social",
+      "pattern": "^[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+$",
+      "help": "The whole handle without the @, such as yourname.bsky.social. If a pasted one is refused, type it by hand."
+    },
+    {
+      "key": "milestone",
+      "label": "Celebrate at",
+      "type": "number",
+      "min": 1,
+      "help": "A card opens when the count reaches this number. Empty means never."
+    }
+  ],
+  "source": {
+    "type": "poll",
+    "url": "https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile",
+    "query": {
+      "actor": "{{settings.handle}}"
+    },
+    "interval": 600,
+    "minInterval": 120
+  },
+  "openHosts": [
+    "bsky.app"
+  ],
+  "extract": {
+    "followers": {
+      "path": "$.followersCount",
+      "as": "number"
+    },
+    "posts": {
+      "path": "$.postsCount",
+      "as": "number",
+      "default": 0
+    }
+  },
+  "widget": {
+    "id": "followers",
+    "title": "{{settings.handle}}",
+    "size": "2x1",
+    "sizes": [
+      "1x1",
+      "2x1",
+      "2x2"
+    ],
+    "tint": "blue",
+    "url": "https://bsky.app/profile/{{settings.handle}}",
+    "layout": {
+      "1x1": [
+        {
+          "type": "stat",
+          "label": "Bluesky",
+          "value": "{{followers | compact}}"
+        }
+      ],
+      "2x1": [
+        {
+          "type": "stat",
+          "label": "Bluesky followers",
+          "value": "{{followers | compact}}"
+        },
+        {
+          "type": "text",
+          "text": "{{settings.handle}}",
+          "lines": 1
+        }
+      ],
+      "2x2": [
+        {
+          "type": "stat",
+          "label": "Bluesky followers",
+          "value": "{{followers | compact}}"
+        },
+        {
+          "type": "text",
+          "text": "{{settings.handle}}",
+          "lines": 1
+        },
+        {
+          "type": "text",
+          "text": "Posts: {{posts | compact}}",
+          "lines": 1
+        },
+        {
+          "type": "chart",
+          "data": {
+            "from": "followers",
+            "window": 604800
+          }
+        }
+      ]
+    }
+  },
+  "rules": [
+    {
+      "when": "settings.milestone and prev.followers < settings.milestone and followers >= settings.milestone",
+      "push": {
+        "id": "milestone",
+        "template": "status",
+        "title": "{{settings.handle}}",
+        "subtitle": "Milestone reached",
+        "value": "{{followers | compact}}",
+        "status": "{{followers | compact}} followers",
+        "icon": "person.2.fill",
+        "tint": "blue",
+        "state": "done",
+        "priority": "high",
+        "ttl": 60
+      },
+      "cooldown": 86400
+    }
+  ]
+}

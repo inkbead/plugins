@@ -1,0 +1,22 @@
+{
+  "title": "you are far past your goal",
+  "unverified": "Written by hand in the shape of a recorded answer.",
+  "settings": {
+    "universeId": "1234567890",
+    "milestone": 50000
+  },
+  "now": "2026-12-22T14:02:00Z",
+  "steps": [
+    {
+      "body": {
+        "favoritesCount": 61200
+      }
+    },
+    {
+      "after": 300,
+      "body": {
+        "favoritesCount": 61204
+      }
+    }
+  ]
+}

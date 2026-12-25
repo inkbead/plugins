@@ -1,0 +1,18 @@
+{
+  "title": "you send a test order",
+  "unverified": "Taken from the sample in Shopify's documentation, not from a real delivery.",
+  "now": "2026-12-22T14:02:00Z",
+  "locale": "de_DE",
+  "timeZone": "Europe/Berlin",
+  "steps": [
+    {
+      "body": {
+        "order_number": 1234,
+        "name": "#9999",
+        "total_price": "404.95",
+        "currency": "USD",
+        "test": true
+      }
+    }
+  ]
+}

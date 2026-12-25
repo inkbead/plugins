@@ -1,0 +1,116 @@
+{
+  "inkbead": "recipe",
+  "v": 1,
+  "id": "inkbead.roblox-favourites",
+  "name": "Game favourites",
+  "version": "1.0.3",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Games",
+  "description": "Your Roblox game: how many players have made it a favourite.",
+  "icon": "star.fill",
+  "settings": [
+    {
+      "key": "universeId",
+      "label": "Universe ID",
+      "type": "text",
+      "required": true,
+      "pattern": "^[0-9]+$",
+      "help": "The universe ID, not the place ID in the game's address. In the Creator Hub, point at your experience's picture → ⋯ → Copy Universe ID."
+    },
+    {
+      "key": "label",
+      "label": "Name on the widget",
+      "type": "text",
+      "placeholder": "My Obby",
+      "help": "Stands over the number. Roblox does not send the name with this number."
+    },
+    {
+      "key": "milestone",
+      "label": "Celebrate at",
+      "type": "number",
+      "min": 1,
+      "help": "A card opens when the count reaches this number. Empty means never."
+    }
+  ],
+  "source": {
+    "type": "poll",
+    "url": "https://games.roblox.com/v1/games/{{settings.universeId}}/favorites/count",
+    "interval": 300,
+    "minInterval": 60
+  },
+  "extract": {
+    "favourites": {
+      "path": "$.favoritesCount",
+      "as": "number"
+    }
+  },
+  "widget": {
+    "id": "favourites",
+    "title": "{{settings.label | default:'Game favourites'}}",
+    "size": "2x1",
+    "sizes": [
+      "1x1",
+      "2x1",
+      "2x2"
+    ],
+    "tint": "yellow",
+    "layout": {
+      "1x1": [
+        {
+          "type": "stat",
+          "label": "Favourites",
+          "value": "{{favourites | compact}}"
+        }
+      ],
+      "2x1": [
+        {
+          "type": "stat",
+          "label": "{{settings.label | default:'Your game'}}",
+          "value": "{{favourites | number}}"
+        },
+        {
+          "type": "text",
+          "text": "favourites"
+        }
+      ],
+      "2x2": [
+        {
+          "type": "stat",
+          "label": "{{settings.label | default:'Your game'}}",
+          "value": "{{favourites | number}}"
+        },
+        {
+          "type": "text",
+          "text": "favourites"
+        },
+        {
+          "type": "chart",
+          "data": {
+            "from": "favourites",
+            "window": 86400
+          }
+        }
+      ]
+    }
+  },
+  "rules": [
+    {
+      "when": "settings.milestone and prev.favourites < settings.milestone and favourites >= settings.milestone",
+      "push": {
+        "id": "milestone",
+        "template": "status",
+        "title": "{{settings.label | default:'Game favourites'}}",
+        "subtitle": "Milestone reached",
+        "value": "{{favourites | compact}}",
+        "status": "{{favourites | compact}} favourites",
+        "icon": "star.fill",
+        "tint": "yellow",
+        "state": "done",
+        "priority": "high",
+        "ttl": 60
+      },
+      "cooldown": 86400
+    }
+  ]
+}

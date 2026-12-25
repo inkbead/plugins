@@ -1,0 +1,36 @@
+# The only permitted divergences between the app (targets socket and http, here `local`) and the cloud. Reviewed like code.
+# The runners check /health and the caps against `limits`. open/schema/openapi.yaml prints both lists, so write for readers.
+
+limits:
+  local:
+    payload_bytes: 65536
+    live_per_source: 20
+    streams_per_source: 8
+    requests_per_second: 50
+    creates_per_minute: 120
+  cloud:
+    payload_bytes: 8192
+    live_per_source: 10
+    streams_per_source: 8
+    requests_per_second: 1
+    creates_per_minute: 60
+
+differences:
+  - base_url: "On the Mac every path starts with `/api`, over HTTP and on the Unix socket. In the cloud none does."
+  - credential: "The Mac takes a local token (`ink_local_`) and needs none on the socket. The cloud takes a key (`ink_live_`, `ink_test_`)."
+  - permissions: "Only a cloud key has permissions: Push, Read and Actions. On the Mac `?scope=all`, on the socket, reaches the cards of every sender. Only those of our plugins for YouTube and Twitch are left out of the list and of the events: those services do not let us hand them on."
+  - request_rate: "The cloud counts all requests of a key together, 60 a minute. `/health` gives that as 1 a second and 60 new cards a minute. One Mac takes at most 180 pushes a minute, whoever sends them."
+  - device: "The cloud takes `device` to choose a Mac, and adds it to events and to the cards it returns."
+  - results: "The cloud says in `results` what happened on each Mac."
+  - offline: "The cloud answers 202 while every Mac is away, and holds the request for up to 24 hours."
+  - allowance: "Only the cloud has a monthly allowance, and refuses with `allowance_exhausted` when it is used up."
+  - tap_route: "The app refuses a button that has no `url` unless a stream of the sender is open, with `no_delivery_route`. The cloud keeps each press for 24 hours, so a key with the permission Actions may send such buttons at any time. Without that permission it is refused in the same way."
+  - event_buffer: "Events can be asked for again for 10 minutes on the Mac, and for 24 hours in the cloud."
+  - hold: "The cloud ignores `Inkbead-Hold`: no stream keeps a card alive there."
+  - content_type: "The app takes a body only with `Content-Type: application/json`. The cloud looks at the body alone."
+  - events_transport: "The cloud also offers `/events` as a WebSocket."
+  - browser_rules: "Only the app refuses requests that carry `Origin` or `Sec-Fetch-Site`, or a foreign `Host`."
+  - local_only: "Widgets and `/sources` are only on the Mac."
+  - cloud_only: "`/devices`, webhook addresses and callbacks are only in the cloud."
+  - socket_streams: "On the socket any number of streams may be open, because every command there is the same sender."
+  - test_hook: "`POST /_test/tap` presses a button. It exists only in debug builds of the app that were started with `--test-mode`."

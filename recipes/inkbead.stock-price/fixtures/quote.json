@@ -1,0 +1,22 @@
+{
+  "title": "nothing special happens",
+  "unverified": "Written from Finnhub's documentation, because a real answer needs a key. The share and its prices are invented.",
+  "settings": {
+    "symbol": "ACME"
+  },
+  "now": "2026-12-22T15:00:00Z",
+  "steps": [
+    {
+      "body": {
+        "c": 101.31,
+        "d": -2.11,
+        "dp": -2.0402,
+        "h": 103.82,
+        "l": 98.8,
+        "o": 103.1,
+        "pc": 103.42,
+        "t": 1797951600
+      }
+    }
+  ]
+}

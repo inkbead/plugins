@@ -1,0 +1,208 @@
+{
+  "steps" : [
+    {
+      "activities" : [
+        {
+          "icon" : "cart",
+          "id" : "sale-d1",
+          "state" : "done",
+          "status" : "R$99",
+          "subtitle" : "Gold sword",
+          "template" : "status",
+          "tint" : "green",
+          "title" : "Sale",
+          "ttl" : 20,
+          "value" : "R$99"
+        }
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+
+      ],
+      "storage" : {
+        "today" : {
+          "day" : "Tue Dec 22 2026",
+          "joins" : 2,
+          "purchases" : 1,
+          "robux" : 99
+        }
+      },
+      "widgets" : [
+        {
+          "id" : "joins",
+          "layout" : [
+            {
+              "label" : "Joins today",
+              "type" : "stat",
+              "value" : "2"
+            }
+          ],
+          "refresh" : 86400,
+          "tint" : "blue",
+          "title" : "Joins today"
+        },
+        {
+          "id" : "robux",
+          "layout" : [
+            {
+              "label" : "Robux today",
+              "type" : "stat",
+              "value" : "R$99"
+            },
+            {
+              "text" : "1 purchase",
+              "type" : "text"
+            }
+          ],
+          "refresh" : 86400,
+          "tint" : "green",
+          "title" : "Robux today"
+        }
+      ]
+    },
+    {
+      "activities" : [
+        {
+          "icon" : "cart",
+          "id" : "sale-d2",
+          "state" : "done",
+          "status" : "R$1,250",
+          "template" : "status",
+          "tint" : "green",
+          "title" : "2 sales",
+          "ttl" : 20,
+          "value" : "R$1,250"
+        }
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+
+      ],
+      "storage" : {
+        "today" : {
+          "day" : "Tue Dec 22 2026",
+          "joins" : 3,
+          "purchases" : 3,
+          "robux" : 1349
+        }
+      },
+      "widgets" : [
+        {
+          "id" : "joins",
+          "layout" : [
+            {
+              "label" : "Joins today",
+              "type" : "stat",
+              "value" : "3"
+            }
+          ],
+          "refresh" : 86400,
+          "tint" : "blue",
+          "title" : "Joins today"
+        },
+        {
+          "id" : "robux",
+          "layout" : [
+            {
+              "label" : "Robux today",
+              "type" : "stat",
+              "value" : "R$1,349"
+            },
+            {
+              "text" : "3 purchases",
+              "type" : "text"
+            }
+          ],
+          "refresh" : 86400,
+          "tint" : "green",
+          "title" : "Robux today"
+        }
+      ]
+    },
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+
+      ],
+      "storage" : {
+        "today" : {
+          "day" : "Thu Dec 24 2026",
+          "joins" : 1,
+          "purchases" : 0,
+          "robux" : 0
+        }
+      },
+      "widgets" : [
+        {
+          "id" : "joins",
+          "layout" : [
+            {
+              "label" : "Joins today",
+              "type" : "stat",
+              "value" : "1"
+            }
+          ],
+          "refresh" : 86400,
+          "tint" : "blue",
+          "title" : "Joins today"
+        },
+        {
+          "id" : "robux",
+          "layout" : [
+            {
+              "label" : "Robux today",
+              "type" : "stat",
+              "value" : "R$0"
+            },
+            {
+              "text" : "0 purchases",
+              "type" : "text"
+            }
+          ],
+          "refresh" : 86400,
+          "tint" : "green",
+          "title" : "Robux today"
+        }
+      ]
+    }
+  ]
+}

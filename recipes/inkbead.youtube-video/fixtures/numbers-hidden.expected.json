@@ -1,0 +1,100 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+          {
+            "history" : [
+              512
+            ],
+            "icon" : "eye.fill",
+            "id" : "views",
+            "state" : "running",
+            "status" : "YouTube views",
+            "subtitle" : "Likes: – · Comments: –",
+            "template" : "counter",
+            "tint" : "red",
+            "title" : "A title that goes on and on, as titles…",
+            "url" : "https://www.youtube.com/watch?v=aaaaaaaaaaa",
+            "value" : "512"
+          }
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "views",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "YouTube",
+                "type" : "stat",
+                "value" : "512"
+              },
+              {
+                "text" : "views",
+                "type" : "text"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "YouTube views",
+                "type" : "stat",
+                "value" : "512"
+              },
+              {
+                "lines" : 1,
+                "text" : "A title that goes on and on, as titles of videos like to do these days",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "YouTube views",
+                "type" : "stat",
+                "value" : "512"
+              },
+              {
+                "lines" : 1,
+                "text" : "A title that goes on and on, as titles of videos like to do these days",
+                "type" : "text"
+              },
+              {
+                "lines" : 1,
+                "text" : "Likes: –",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  512
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "red",
+          "title" : "A title that goes on and on, as titles…",
+          "url" : "https://www.youtube.com/watch?v=aaaaaaaaaaa"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.inkbead.app/youtube"
+      }
+    }
+  ]
+}

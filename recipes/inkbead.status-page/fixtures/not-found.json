@@ -1,0 +1,13 @@
+{
+  "title": "the page is not found",
+  "unverified": "Written by hand.",
+  "settings": {
+    "host": "status.example.com"
+  },
+  "now": "2026-12-23T16:02:50Z",
+  "steps": [
+    {
+      "status": 404
+    }
+  ]
+}

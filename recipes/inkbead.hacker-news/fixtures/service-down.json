@@ -1,0 +1,25 @@
+{
+  "unverified": "The failure is written by hand.",
+  "settings": {
+    "story": "99999999",
+    "showInNotch": true
+  },
+  "now": "2026-12-23T16:02:15Z",
+  "steps": [
+    {
+      "body": {
+        "id": 99999999,
+        "score": 104,
+        "descendants": 71,
+        "time": 1798012800,
+        "title": "I built a clock that shows the tide",
+        "type": "story",
+        "url": "https://example.com/tide-clock"
+      }
+    },
+    {
+      "after": 120,
+      "status": 503
+    }
+  ]
+}

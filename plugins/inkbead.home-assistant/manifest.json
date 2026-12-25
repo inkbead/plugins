@@ -1,0 +1,25 @@
+{
+  "id": "inkbead.home-assistant",
+  "name": "Home Assistant",
+  "version": "1.0.2",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Home",
+  "description": "One entity of your Home Assistant as a widget, with a switch if it has one, and a card while it is in a state you choose.",
+  "icon": "house",
+  "refresh": 30,
+  "minInterval": 10,
+  "pollClass": "local_polling",
+  "localNetwork": true,
+  "network": { "allowedHosts": ["{settings.host}"], "reasoning": "Talks only to the Home Assistant whose address you type, on your own network or elsewhere." },
+  "secrets": [
+    { "key": "token", "label": "Long-lived access token", "required": true, "help": "Home Assistant → your profile → Security → Long-lived access tokens → Create token." }
+  ],
+  "settings": [
+    { "key": "host", "label": "Address", "type": "host", "required": true, "placeholder": "homeassistant.local:8123", "help": "The host and port only, without http://." },
+    { "key": "https", "label": "Use https", "type": "toggle", "default": false },
+    { "key": "entity", "label": "Entity", "type": "text", "required": true, "placeholder": "sensor.living_room_temperature", "pattern": "^[a-z0-9_]+\\.[a-z0-9_]+$", "help": "Home Assistant → Settings → Devices and services → Entities. It looks like light.kitchen." },
+    { "key": "cardWhen", "label": "Show a card while it is", "type": "text", "placeholder": "on", "help": "The state as Home Assistant stores it, such as on, playing or not_home. A door or motion sensor is on or off, even where Home Assistant shows Open or Detected." }
+  ],
+  "widgets": [{ "id": "entity", "name": "Entity", "sizes": ["2x1", "1x1", "2x2"] }]
+}

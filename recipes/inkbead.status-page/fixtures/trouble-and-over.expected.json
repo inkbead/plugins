@@ -1,0 +1,191 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "status",
+          "layout" : {
+            "2x1" : [
+              {
+                "icon" : "checkmark.circle.fill",
+                "text" : "Example Host",
+                "type" : "header"
+              },
+              {
+                "lines" : 1,
+                "style" : "caption",
+                "text" : "Operational",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "icon" : "checkmark.circle.fill",
+                "text" : "Example Host",
+                "type" : "header"
+              },
+              {
+                "text" : "All Systems Operational",
+                "type" : "text"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "green",
+          "title" : "Example Host"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://status.example.com/api/v2/summary.json"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+          {
+            "detail" : "Requests to the API fail",
+            "icon" : "exclamationmark.triangle.fill",
+            "id" : "trouble",
+            "state" : "running",
+            "status" : "Trouble",
+            "subtitle" : "Partial System Outage",
+            "template" : "status",
+            "tint" : "red",
+            "title" : "Example Host",
+            "value" : "Trouble"
+          }
+        ],
+        "alerts" : [
+          {
+            "activity" : "trouble",
+            "body" : "Partial System Outage",
+            "title" : "Example Host has trouble"
+          }
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "status",
+          "layout" : [
+            {
+              "icon" : "exclamationmark.triangle.fill",
+              "text" : "Example Host",
+              "type" : "header"
+            },
+            {
+              "lines" : 1,
+              "style" : "caption",
+              "text" : "Trouble: major",
+              "type" : "text"
+            },
+            {
+              "lines" : 4,
+              "style" : "caption",
+              "text" : "Requests to the API fail",
+              "type" : "text"
+            }
+          ],
+          "size" : "2x1",
+          "sizes" : [
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "red",
+          "title" : "Example Host"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://status.example.com/api/v2/summary.json"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+          {
+            "title" : "Example Host is back to normal"
+          }
+        ],
+        "ended" : [
+          {
+            "id" : "trouble",
+            "state" : "none"
+          }
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "status",
+          "layout" : {
+            "2x1" : [
+              {
+                "icon" : "checkmark.circle.fill",
+                "text" : "Example Host",
+                "type" : "header"
+              },
+              {
+                "lines" : 1,
+                "style" : "caption",
+                "text" : "Operational",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "icon" : "checkmark.circle.fill",
+                "text" : "Example Host",
+                "type" : "header"
+              },
+              {
+                "text" : "All Systems Operational",
+                "type" : "text"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "green",
+          "title" : "Example Host"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://status.example.com/api/v2/summary.json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "you never played that kind",
+  "unverified": "A recorded answer with other numbers and only one kind of game.",
+  "settings": {
+    "player": "kate",
+    "game": "$.chess_blitz.last.rating"
+  },
+  "now": "2026-12-23T16:02:24Z",
+  "steps": [
+    {
+      "body": {
+        "chess_rapid": {
+          "last": {
+            "rating": 1194,
+            "date": 1798035672,
+            "rd": 60
+          },
+          "record": {
+            "win": 30,
+            "loss": 28,
+            "draw": 2
+          }
+        }
+      }
+    }
+  ]
+}

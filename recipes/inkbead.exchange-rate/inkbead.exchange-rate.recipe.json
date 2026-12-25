@@ -1,0 +1,154 @@
+{
+  "inkbead": "recipe",
+  "v": 1,
+  "id": "inkbead.exchange-rate",
+  "name": "Exchange rate",
+  "version": "1.0.1",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Finance",
+  "description": "What one currency is worth in another: an average of central bank rates, once a day.",
+  "icon": "arrow.left.arrow.right.circle.fill",
+  "settings": [
+    {
+      "key": "base",
+      "label": "From",
+      "type": "text",
+      "required": true,
+      "default": "EUR",
+      "pattern": "^[A-Za-z]{3}$",
+      "help": "The three letters of a currency, such as EUR."
+    },
+    {
+      "key": "quote",
+      "label": "To",
+      "type": "text",
+      "required": true,
+      "default": "USD",
+      "pattern": "^[A-Za-z]{3}$",
+      "help": "The three letters of the other one, such as USD, GBP or JPY."
+    },
+    {
+      "key": "alertAbove",
+      "label": "Alert when the rate rises above",
+      "type": "number",
+      "min": 0
+    },
+    {
+      "key": "alertBelow",
+      "label": "Alert when the rate falls below",
+      "type": "number",
+      "min": 0
+    }
+  ],
+  "source": {
+    "type": "poll",
+    "url": "https://api.frankfurter.dev/v2/rate/{{settings.base | upper}}/{{settings.quote | upper}}",
+    "interval": 3600,
+    "minInterval": 3600
+  },
+  "extract": {
+    "rate": {
+      "path": "$.rate",
+      "as": "number"
+    },
+    "date": "$.date"
+  },
+  "widget": {
+    "id": "rate",
+    "title": "{{settings.base | upper}} to {{settings.quote | upper}}",
+    "size": "2x1",
+    "sizes": [
+      "1x1",
+      "2x1",
+      "2x2"
+    ],
+    "tint": "mint",
+    "layout": {
+      "1x1": [
+        {
+          "type": "stat",
+          "label": "{{settings.quote | upper}}",
+          "value": "{{rate | compact}}"
+        }
+      ],
+      "2x1": [
+        {
+          "type": "stat",
+          "label": "1 {{settings.base | upper}} in {{settings.quote | upper}}",
+          "value": "{{rate | round:4}}"
+        },
+        {
+          "type": "text",
+          "text": "Rate of {{date}}"
+        },
+        {
+          "type": "chart",
+          "data": {
+            "from": "rate",
+            "window": 2592000
+          }
+        }
+      ],
+      "2x2": [
+        {
+          "type": "stat",
+          "label": "1 {{settings.base | upper}} in {{settings.quote | upper}}",
+          "value": "{{rate | round:4}}"
+        },
+        {
+          "type": "text",
+          "text": "Rate of {{date}}"
+        },
+        {
+          "type": "chart",
+          "data": {
+            "from": "rate",
+            "window": 2592000
+          }
+        }
+      ]
+    }
+  },
+  "rules": [
+    {
+      "when": "rate < 0.01",
+      "set": {
+        "layout": [
+          {
+            "type": "stat",
+            "label": "1 {{settings.base | upper}} in {{settings.quote | upper}}",
+            "value": "{{rate | compact}}"
+          },
+          {
+            "type": "text",
+            "text": "Rate of {{date}}"
+          },
+          {
+            "type": "chart",
+            "data": {
+              "from": "rate",
+              "window": 2592000
+            }
+          }
+        ]
+      }
+    },
+    {
+      "when": "settings.alertAbove and rate > settings.alertAbove",
+      "alert": {
+        "title": "1 {{settings.base | upper}} is above {{settings.alertAbove}} {{settings.quote | upper}}",
+        "body": "Now {{rate | round:4}}"
+      },
+      "cooldown": 3600
+    },
+    {
+      "when": "settings.alertBelow and rate < settings.alertBelow",
+      "alert": {
+        "title": "1 {{settings.base | upper}} is below {{settings.alertBelow}} {{settings.quote | upper}}",
+        "body": "Now {{rate | round:4}}"
+      },
+      "cooldown": 3600
+    }
+  ]
+}

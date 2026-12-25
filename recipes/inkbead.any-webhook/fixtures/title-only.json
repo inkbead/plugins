@@ -1,0 +1,6 @@
+{
+  "title": "only a title is sent",
+  "now": "2026-12-23T12:00:00Z",
+  "settings": { "titleAt": "$.monitor" },
+  "steps": [{ "body": { "monitor": "example.com is down" } }, { "after": 60, "body": { "monitor": "example.com is up" } }]
+}

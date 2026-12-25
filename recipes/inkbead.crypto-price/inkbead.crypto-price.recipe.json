@@ -1,0 +1,176 @@
+{
+  "inkbead": "recipe",
+  "v": 1,
+  "id": "inkbead.crypto-price",
+  "name": "Crypto price",
+  "version": "1.1.0",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Finance",
+  "description": "The price of one coin and its change over 24 hours, from CoinLore.",
+  "icon": "bitcoinsign.circle.fill",
+  "settings": [
+    {
+      "key": "coin",
+      "label": "Coin number",
+      "type": "text",
+      "required": true,
+      "default": "90",
+      "pattern": "^[1-9][0-9]*$",
+      "help": "Bitcoin is 90, Ethereum 80, XRP 58, Solana 48543, Dogecoin 2. For any other coin it is the API ID on its page on coinlore.com."
+    },
+    {
+      "key": "currency",
+      "label": "Currency",
+      "type": "select",
+      "default": "usd",
+      "options": [
+        {
+          "value": "usd",
+          "label": "US dollar"
+        },
+        {
+          "value": "eur",
+          "label": "Euro"
+        },
+        {
+          "value": "gbp",
+          "label": "British pound"
+        },
+        {
+          "value": "jpy",
+          "label": "Japanese yen"
+        },
+        {
+          "value": "inr",
+          "label": "Indian rupee"
+        },
+        {
+          "value": "cad",
+          "label": "Canadian dollar"
+        },
+        {
+          "value": "aud",
+          "label": "Australian dollar"
+        },
+        {
+          "value": "chf",
+          "label": "Swiss franc"
+        }
+      ]
+    },
+    {
+      "key": "alertAbove",
+      "label": "Alert when the price rises above",
+      "type": "number",
+      "min": 0
+    },
+    {
+      "key": "alertBelow",
+      "label": "Alert when the price falls below",
+      "type": "number",
+      "min": 0
+    }
+  ],
+  "source": {
+    "type": "poll",
+    "url": "https://api.coinlore.net/api/v2/ticker/",
+    "query": {
+      "id": "{{settings.coin}}",
+      "currency": "{{settings.currency}}"
+    },
+    "interval": 300,
+    "minInterval": 300
+  },
+  "openHosts": [
+    "www.coinlore.com"
+  ],
+  "extract": {
+    "name": "$.data[0].name",
+    "symbol": "$.data[0].symbol",
+    "page": "$.data[0].nameid",
+    "price": {
+      "path": "$.data[0].price",
+      "as": "number"
+    },
+    "change": {
+      "path": "$.data[0].percent_change_24h",
+      "as": "number",
+      "default": null
+    }
+  },
+  "widget": {
+    "id": "price",
+    "title": "{{name}}",
+    "size": "2x1",
+    "sizes": [
+      "1x1",
+      "2x1",
+      "2x2"
+    ],
+    "tint": "green",
+    "url": "https://www.coinlore.com/coin/{{page}}",
+    "layout": {
+      "1x1": [
+        {
+          "type": "stat",
+          "label": "{{symbol | upper}}",
+          "value": "{{price | compact}}"
+        }
+      ],
+      "2x1": [
+        {
+          "type": "stat",
+          "label": "{{symbol | upper}}",
+          "value": "{{price | currency:settings.currency}}"
+        },
+        {
+          "type": "text",
+          "text": "{{change | round:1 | sign | default:'–'}}% in 24 h"
+        }
+      ],
+      "2x2": [
+        {
+          "type": "stat",
+          "label": "{{symbol | upper}}",
+          "value": "{{price | currency:settings.currency}}"
+        },
+        {
+          "type": "text",
+          "text": "{{change | round:1 | sign | default:'–'}}% in 24 h"
+        },
+        {
+          "type": "chart",
+          "data": {
+            "from": "price",
+            "window": 86400
+          }
+        }
+      ]
+    }
+  },
+  "rules": [
+    {
+      "when": "change < 0",
+      "set": {
+        "tint": "red"
+      }
+    },
+    {
+      "when": "settings.alertAbove and price > settings.alertAbove",
+      "alert": {
+        "title": "{{name}} is above {{settings.alertAbove | currency:settings.currency}}",
+        "body": "Now {{price | currency:settings.currency}}"
+      },
+      "cooldown": 3600
+    },
+    {
+      "when": "settings.alertBelow and price < settings.alertBelow",
+      "alert": {
+        "title": "{{name}} is below {{settings.alertBelow | currency:settings.currency}}",
+        "body": "Now {{price | currency:settings.currency}}"
+      },
+      "cooldown": 3600
+    }
+  ]
+}

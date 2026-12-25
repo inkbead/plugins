@@ -1,0 +1,298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://inkbead.app/schema/event.v1.json",
+  "title": "Event",
+  "description": "What happened to a card of yours: the data of one message of GET /events, or the body of a callback.",
+  "type": "object",
+  "required": [
+    "type"
+  ],
+  "properties": {
+    "type": {
+      "description": "What happened. More kinds may come, so skip one you do not know."
+    }
+  },
+  "anyOf": [
+    {
+      "description": "The user pressed a button of a widget.",
+      "type": "object",
+      "required": [
+        "type",
+        "widget",
+        "action",
+        "event_id",
+        "at"
+      ],
+      "properties": {
+        "type": {
+          "description": "The user pressed a button of a widget.",
+          "const": "action"
+        },
+        "widget": {
+          "description": "The id of the widget.",
+          "type": "string"
+        },
+        "action": {
+          "description": "The id of the button.",
+          "type": "string"
+        },
+        "event_id": {
+          "description": "Different for each event. One event can arrive twice, so skip an id you have seen.",
+          "type": "string"
+        },
+        "at": {
+          "description": "When it happened.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "device": {
+          "description": "From the cloud only: the Mac where it happened.",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "description": "The user pressed a button of a card.",
+      "type": "object",
+      "required": [
+        "type",
+        "activity",
+        "action",
+        "event_id",
+        "at"
+      ],
+      "properties": {
+        "type": {
+          "description": "The user pressed a button of a card.",
+          "const": "action"
+        },
+        "activity": {
+          "description": "The id of the card.",
+          "type": "string"
+        },
+        "action": {
+          "description": "The id of the button.",
+          "type": "string"
+        },
+        "event_id": {
+          "description": "Different for each event. One event can arrive twice, so skip an id you have seen.",
+          "type": "string"
+        },
+        "at": {
+          "description": "When it happened.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "device": {
+          "description": "From the cloud only: the Mac where it happened.",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "description": "The user ended the card.",
+      "type": "object",
+      "required": [
+        "type",
+        "activity",
+        "event_id",
+        "at"
+      ],
+      "properties": {
+        "type": {
+          "description": "The user ended the card.",
+          "const": "dismiss"
+        },
+        "activity": {
+          "description": "The id of the card.",
+          "type": "string"
+        },
+        "event_id": {
+          "description": "Different for each event. One event can arrive twice, so skip an id you have seen.",
+          "type": "string"
+        },
+        "at": {
+          "description": "When it happened.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "device": {
+          "description": "From the cloud only: the Mac where it happened.",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "description": "The time in ttl ran out.",
+      "type": "object",
+      "required": [
+        "type",
+        "activity",
+        "event_id",
+        "at"
+      ],
+      "properties": {
+        "type": {
+          "description": "The time in ttl ran out.",
+          "const": "expired"
+        },
+        "activity": {
+          "description": "The id of the card.",
+          "type": "string"
+        },
+        "event_id": {
+          "description": "Different for each event. One event can arrive twice, so skip an id you have seen.",
+          "type": "string"
+        },
+        "at": {
+          "description": "When it happened.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "device": {
+          "description": "From the cloud only: the Mac where it happened.",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "description": "The card ended in any other way, such as by a request of yours.",
+      "type": "object",
+      "required": [
+        "type",
+        "activity",
+        "event_id",
+        "at"
+      ],
+      "properties": {
+        "type": {
+          "description": "The card ended in any other way, such as by a request of yours.",
+          "const": "ended"
+        },
+        "activity": {
+          "description": "The id of the card.",
+          "type": "string"
+        },
+        "event_id": {
+          "description": "Different for each event. One event can arrive twice, so skip an id you have seen.",
+          "type": "string"
+        },
+        "at": {
+          "description": "When it happened.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "device": {
+          "description": "From the cloud only: the Mac where it happened.",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "description": "The stream is open. Always the first message.",
+      "type": "object",
+      "required": [
+        "type",
+        "stream",
+        "api"
+      ],
+      "properties": {
+        "type": {
+          "description": "The stream is open. Always the first message.",
+          "const": "hello"
+        },
+        "stream": {
+          "description": "The id of this stream, for the header Inkbead-Hold.",
+          "type": "string"
+        },
+        "api": {
+          "description": "The version of the API.",
+          "type": "integer"
+        },
+        "event_id": {
+          "description": "From the cloud only: where to go on from when the stream is lost before its first event.",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "description": "From the cloud only: the key may reach other Macs now. A stream hears one Mac, so ask for the list again and open one for each new Mac.",
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "description": "From the cloud only: the key may reach other Macs now. A stream hears one Mac, so ask for the list again and open one for each new Mac.",
+          "const": "devices"
+        }
+      }
+    },
+    {
+      "description": "The stream cannot go on from the event you named. Events may be missing, so ask for your cards again.",
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "description": "The stream cannot go on from the event you named. Events may be missing, so ask for your cards again.",
+          "const": "reset"
+        }
+      }
+    },
+    {
+      "description": "An event of a newer app.",
+      "type": "object",
+      "properties": {
+        "type": {
+          "description": "What happened.",
+          "type": "string",
+          "not": {
+            "enum": [
+              "action",
+              "dismiss",
+              "expired",
+              "ended",
+              "hello",
+              "devices",
+              "reset"
+            ]
+          },
+          "errorMessage": "must be action, dismiss, expired, ended, hello, devices, reset or a newer kind",
+          "deprecationMessage": "Not a known event.",
+          "x-code": "hint"
+        }
+      }
+    }
+  ],
+  "examples": [
+    {
+      "type": "action",
+      "activity": "agent-42",
+      "action": "allow",
+      "event_id": "evt_01JFK2",
+      "at": "2026-12-21T19:30:00Z"
+    },
+    {
+      "type": "action",
+      "widget": "servers",
+      "action": "restart",
+      "event_id": "evt_01JFK5",
+      "at": "2026-12-21T19:30:30Z"
+    },
+    {
+      "type": "ended",
+      "activity": "export",
+      "event_id": "evt_01JFK9",
+      "at": "2026-12-21T19:31:00Z",
+      "device": "mac_studio"
+    },
+    {
+      "type": "hello",
+      "stream": "s_9c41",
+      "api": 1,
+      "event_id": "evt_01JFK1"
+    }
+  ]
+}

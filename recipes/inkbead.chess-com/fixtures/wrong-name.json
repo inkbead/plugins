@@ -1,0 +1,15 @@
+{
+  "settings": {
+    "player": "no-such-player-at-all-here"
+  },
+  "now": "2026-12-23T16:02:24Z",
+  "steps": [
+    {
+      "status": 404,
+      "body": {
+        "code": 0,
+        "message": "User \"no-such-player-at-all-here\" not found."
+      }
+    }
+  ]
+}

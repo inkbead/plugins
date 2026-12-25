@@ -1,0 +1,114 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "matches",
+          "layout" : {
+            "2x1" : [
+              {
+                "label" : "Kick-off",
+                "type" : "stat",
+                "value" : "in 2w"
+              },
+              {
+                "lines" : 1,
+                "style" : "caption",
+                "text" : "Stuttgart – Augsburg",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Kick-off",
+                "type" : "stat",
+                "value" : "in 2w"
+              },
+              {
+                "lines" : 2,
+                "text" : "Stuttgart – Augsburg",
+                "type" : "text"
+              },
+              {
+                "lines" : 1,
+                "text" : "At 2:30 PM",
+                "type" : "text"
+              },
+              {
+                "style" : "caption",
+                "text" : "1. Fußball-Bundesliga 2026/2027",
+                "type" : "text"
+              }
+            ],
+            "4x2" : [
+              {
+                "label" : "Kick-off",
+                "type" : "stat",
+                "value" : "in 2w"
+              },
+              {
+                "lines" : 1,
+                "text" : "Stuttgart – Augsburg",
+                "type" : "text"
+              },
+              {
+                "lines" : 1,
+                "text" : "At 2:30 PM",
+                "type" : "text"
+              },
+              {
+                "items" : [
+                  {
+                    "title" : "Leipzig – Stuttgart",
+                    "value" : "in 2w"
+                  },
+                  {
+                    "title" : "Stuttgart – Mainz",
+                    "value" : "in 3w"
+                  }
+                ],
+                "max_rows" : 2,
+                "type" : "list"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "2x1",
+            "2x2",
+            "4x2"
+          ],
+          "tint" : "green",
+          "title" : "Next matches"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.openligadb.de/getmatchesbyteamid/16/0/6"
+      }
+    },
+    {
+      "problem" : "The service answered 500.",
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.openligadb.de/getmatchesbyteamid/16/0/6"
+      }
+    }
+  ]
+}

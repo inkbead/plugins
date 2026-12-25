@@ -1,0 +1,20 @@
+{
+  "settings": {
+    "community": "999999999999"
+  },
+  "now": "2026-12-23T16:02:52Z",
+  "steps": [
+    {
+      "status": 400,
+      "body": {
+        "errors": [
+          {
+            "code": 1,
+            "message": "Group is invalid or does not exist.",
+            "userFacingMessage": "The community is invalid or does not exist."
+          }
+        ]
+      }
+    }
+  ]
+}

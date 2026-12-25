@@ -1,0 +1,28 @@
+{
+  "title": "the garage is open",
+  "now": "2026-12-22T12:00:00Z",
+  "settings": {
+    "host": "homeassistant.local:8123",
+    "entity": "cover.garage",
+    "cardWhen": "open"
+  },
+  "secrets": {
+    "token": "t"
+  },
+  "steps": [
+    {
+      "responses": [
+        {
+          "url": "http://homeassistant.local:8123/api/states/cover.garage",
+          "body": {
+            "entity_id": "cover.garage",
+            "state": "open",
+            "attributes": {
+              "device_class": "garage"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

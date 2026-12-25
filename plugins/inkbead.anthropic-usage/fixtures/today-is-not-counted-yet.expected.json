@@ -1,0 +1,131 @@
+{
+  "steps" : [
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "headers" : {
+            "anthropic-beta" : "analytics-usage-cost-2026-08-24",
+            "anthropic-version" : "2026-10-21",
+            "x-api-key" : "{{secrets.adminKey}}"
+          },
+          "method" : "GET",
+          "url" : "https://api.anthropic.com/v1/organizations/analytics/cost?starting_at=2026-12-17T00:00:00.000Z&ending_at=2026-12-23T00:00:00.000Z&time_bucket_width=1d"
+        },
+        {
+          "headers" : {
+            "anthropic-beta" : "analytics-usage-cost-2026-08-24",
+            "anthropic-version" : "2026-10-21",
+            "x-api-key" : "{{secrets.adminKey}}"
+          },
+          "method" : "GET",
+          "url" : "https://api.anthropic.com/v1/organizations/analytics/cost?starting_at=2026-12-23T00:00:00.000Z"
+        },
+        {
+          "headers" : {
+            "anthropic-beta" : "analytics-usage-cost-2026-08-24",
+            "anthropic-version" : "2026-10-21",
+            "x-api-key" : "{{secrets.adminKey}}"
+          },
+          "method" : "GET",
+          "url" : "https://api.anthropic.com/v1/organizations/analytics/usage?starting_at=2026-12-23T00:00:00.000Z"
+        }
+      ],
+      "storage" : {
+
+      },
+      "widgets" : [
+        {
+          "id" : "usage",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Claude",
+                "type" : "stat",
+                "value" : "–"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Claude today",
+                "type" : "stat",
+                "value" : "–"
+              },
+              {
+                "lines" : 1,
+                "text" : "Not counted yet",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  3.1,
+                  412.8,
+                  0,
+                  1.2,
+                  9.905,
+                  0.4525,
+                  0
+                ],
+                "kind" : "bar",
+                "max" : 412.8,
+                "min" : 0,
+                "type" : "chart"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Claude today",
+                "type" : "stat",
+                "value" : "–"
+              },
+              {
+                "lines" : 1,
+                "text" : "Not counted yet",
+                "type" : "text"
+              },
+              {
+                "lines" : 1,
+                "text" : "7 days $427.46",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  3.1,
+                  412.8,
+                  0,
+                  1.2,
+                  9.905,
+                  0.4525,
+                  0
+                ],
+                "kind" : "bar",
+                "max" : 412.8,
+                "min" : 0,
+                "type" : "chart"
+              }
+            ]
+          },
+          "sensitive" : true,
+          "tint" : "orange",
+          "title" : "Claude API",
+          "url" : "https://platform.claude.com/spending/cost"
+        }
+      ]
+    }
+  ]
+}

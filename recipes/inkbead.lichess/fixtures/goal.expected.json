@@ -1,0 +1,184 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "rating",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Lichess",
+                "type" : "stat",
+                "value" : "1596"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Lichess",
+                "type" : "stat",
+                "value" : "1596"
+              },
+              {
+                "lines" : 1,
+                "text" : "kate",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "kate",
+                "type" : "stat",
+                "value" : "1596"
+              },
+              {
+                "items" : [
+                  {
+                    "title" : "Bullet",
+                    "value" : "1500"
+                  },
+                  {
+                    "title" : "Blitz",
+                    "value" : "1596"
+                  },
+                  {
+                    "title" : "Rapid",
+                    "value" : "1587"
+                  },
+                  {
+                    "title" : "Classical",
+                    "value" : "1500"
+                  }
+                ],
+                "max_rows" : 4,
+                "type" : "list"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "orange",
+          "title" : "kate",
+          "url" : "https://lichess.org/@/kate"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://lichess.org/api/user/kate"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+          {
+            "icon" : "crown.fill",
+            "id" : "goal",
+            "priority" : "high",
+            "state" : "done",
+            "status" : "1603",
+            "subtitle" : "Goal reached on Lichess",
+            "template" : "status",
+            "tint" : "orange",
+            "title" : "kate",
+            "ttl" : 60,
+            "value" : "1603"
+          }
+        ],
+        "widget" : {
+          "id" : "rating",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Lichess",
+                "type" : "stat",
+                "value" : "1603"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Lichess",
+                "type" : "stat",
+                "value" : "1603"
+              },
+              {
+                "lines" : 1,
+                "text" : "kate",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "kate",
+                "type" : "stat",
+                "value" : "1603"
+              },
+              {
+                "items" : [
+                  {
+                    "title" : "Bullet",
+                    "value" : "1500"
+                  },
+                  {
+                    "title" : "Blitz",
+                    "value" : "1603"
+                  },
+                  {
+                    "title" : "Rapid",
+                    "value" : "1587"
+                  },
+                  {
+                    "title" : "Classical",
+                    "value" : "1500"
+                  }
+                ],
+                "max_rows" : 4,
+                "type" : "list"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "orange",
+          "title" : "kate",
+          "url" : "https://lichess.org/@/kate"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://lichess.org/api/user/kate"
+      }
+    }
+  ]
+}

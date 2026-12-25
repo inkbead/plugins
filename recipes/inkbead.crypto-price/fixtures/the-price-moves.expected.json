@@ -1,0 +1,298 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "price",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "BTC",
+                "type" : "stat",
+                "value" : "50K"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "BTC",
+                "type" : "stat",
+                "value" : "$50,000.12"
+              },
+              {
+                "text" : "+2.1% in 24 h",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "BTC",
+                "type" : "stat",
+                "value" : "$50,000.12"
+              },
+              {
+                "text" : "+2.1% in 24 h",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  50000.123456789
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "green",
+          "title" : "Bitcoin",
+          "url" : "https://www.coinlore.com/coin/bitcoin"
+        }
+      },
+      "request" : {
+        "query" : {
+          "currency" : "usd",
+          "id" : "90"
+        },
+        "url" : "https://api.coinlore.net/api/v2/ticker/"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "price",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "BTC",
+                "type" : "stat",
+                "value" : "50.4K"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "BTC",
+                "type" : "stat",
+                "value" : "$50,400.50"
+              },
+              {
+                "text" : "+2.9% in 24 h",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "BTC",
+                "type" : "stat",
+                "value" : "$50,400.50"
+              },
+              {
+                "text" : "+2.9% in 24 h",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  50000.123456789,
+                  50400.5
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "green",
+          "title" : "Bitcoin",
+          "url" : "https://www.coinlore.com/coin/bitcoin"
+        }
+      },
+      "request" : {
+        "query" : {
+          "currency" : "usd",
+          "id" : "90"
+        },
+        "url" : "https://api.coinlore.net/api/v2/ticker/"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "price",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "BTC",
+                "type" : "stat",
+                "value" : "50.2K"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "BTC",
+                "type" : "stat",
+                "value" : "$50,150.25"
+              },
+              {
+                "text" : "+2.4% in 24 h",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "BTC",
+                "type" : "stat",
+                "value" : "$50,150.25"
+              },
+              {
+                "text" : "+2.4% in 24 h",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  50000.123456789,
+                  50400.5,
+                  50150.25
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "green",
+          "title" : "Bitcoin",
+          "url" : "https://www.coinlore.com/coin/bitcoin"
+        }
+      },
+      "request" : {
+        "query" : {
+          "currency" : "usd",
+          "id" : "90"
+        },
+        "url" : "https://api.coinlore.net/api/v2/ticker/"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "price",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "BTC",
+                "type" : "stat",
+                "value" : "50.9K"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "BTC",
+                "type" : "stat",
+                "value" : "$50,900.75"
+              },
+              {
+                "text" : "+3.9% in 24 h",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "BTC",
+                "type" : "stat",
+                "value" : "$50,900.75"
+              },
+              {
+                "text" : "+3.9% in 24 h",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  50000.123456789,
+                  50400.5,
+                  50150.25,
+                  50900.75
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "green",
+          "title" : "Bitcoin",
+          "url" : "https://www.coinlore.com/coin/bitcoin"
+        }
+      },
+      "request" : {
+        "query" : {
+          "currency" : "usd",
+          "id" : "90"
+        },
+        "url" : "https://api.coinlore.net/api/v2/ticker/"
+      }
+    }
+  ]
+}

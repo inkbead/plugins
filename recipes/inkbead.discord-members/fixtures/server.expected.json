@@ -1,0 +1,91 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+          {
+            "history" : [
+              1260
+            ],
+            "icon" : "bubble.left.and.bubble.right.fill",
+            "id" : "online",
+            "state" : "running",
+            "status" : "Online",
+            "subtitle" : "online of 8,400",
+            "template" : "counter",
+            "tint" : "indigo",
+            "title" : "Paper Robots",
+            "url" : "https://discord.com/channels/100000000000000001",
+            "value" : "1,260"
+          }
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "members",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Online",
+                "type" : "stat",
+                "value" : "1,260"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Paper Robots",
+                "type" : "stat",
+                "value" : "1,260"
+              },
+              {
+                "lines" : 1,
+                "text" : "online of 8,400",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Paper Robots",
+                "type" : "stat",
+                "value" : "1,260"
+              },
+              {
+                "lines" : 1,
+                "text" : "online of 8,400",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  1260
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "indigo",
+          "title" : "Paper Robots",
+          "url" : "https://discord.com/channels/100000000000000001"
+        }
+      },
+      "request" : {
+        "query" : {
+          "with_counts" : "true"
+        },
+        "url" : "https://discord.com/api/v10/invites/paper-robots"
+      }
+    }
+  ]
+}

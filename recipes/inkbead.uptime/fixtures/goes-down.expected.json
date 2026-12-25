@@ -1,0 +1,246 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "uptime",
+          "layout" : [
+            {
+              "label" : "example.com",
+              "type" : "stat",
+              "value" : "Up"
+            },
+            {
+              "text" : "Answered 200",
+              "type" : "text"
+            }
+          ],
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1"
+          ],
+          "tint" : "green",
+          "title" : "example.com"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://example.com/health/live"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "uptime",
+          "layout" : [
+            {
+              "label" : "example.com",
+              "type" : "stat",
+              "value" : "Down"
+            },
+            {
+              "text" : "Answered 503",
+              "type" : "text"
+            }
+          ],
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1"
+          ],
+          "tint" : "red",
+          "title" : "example.com"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://example.com/health/live"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+          {
+            "icon" : "exclamationmark.triangle.fill",
+            "id" : "down",
+            "state" : "running",
+            "status" : "Down",
+            "subtitle" : "The last two checks failed",
+            "template" : "status",
+            "tint" : "red",
+            "title" : "example.com",
+            "value" : "Down"
+          }
+        ],
+        "alerts" : [
+          {
+            "activity" : "down",
+            "priority" : "high",
+            "title" : "example.com is down"
+          }
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "uptime",
+          "layout" : [
+            {
+              "label" : "example.com",
+              "type" : "stat",
+              "value" : "Down"
+            },
+            {
+              "text" : "No answer",
+              "type" : "text"
+            }
+          ],
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1"
+          ],
+          "tint" : "red",
+          "title" : "example.com"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://example.com/health/live"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+          {
+            "icon" : "exclamationmark.triangle.fill",
+            "id" : "down",
+            "state" : "running",
+            "status" : "Down",
+            "subtitle" : "The last two checks failed",
+            "template" : "status",
+            "tint" : "red",
+            "title" : "example.com",
+            "value" : "Down"
+          }
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "uptime",
+          "layout" : [
+            {
+              "label" : "example.com",
+              "type" : "stat",
+              "value" : "Down"
+            },
+            {
+              "text" : "No answer",
+              "type" : "text"
+            }
+          ],
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1"
+          ],
+          "tint" : "red",
+          "title" : "example.com"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://example.com/health/live"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+          {
+            "id" : "down",
+            "state" : "none"
+          }
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "uptime",
+          "layout" : [
+            {
+              "label" : "example.com",
+              "type" : "stat",
+              "value" : "Up"
+            },
+            {
+              "text" : "Answered 200",
+              "type" : "text"
+            }
+          ],
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1"
+          ],
+          "tint" : "green",
+          "title" : "example.com"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://example.com/health/live"
+      }
+    }
+  ]
+}

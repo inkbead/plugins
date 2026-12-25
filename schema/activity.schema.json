@@ -1,0 +1,2628 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://inkbead.app/schema/activity.v1.json",
+  "title": "Activity",
+  "description": "One live card on the island. Only title is needed.",
+  "type": "object",
+  "required": [
+    "title"
+  ],
+  "properties": {
+    "id": {
+      "description": "Names the card. Sending the same id again replaces the card. Left out, it is made from the title: Export video becomes export-video.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-text": "trim",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$",
+      "patternErrorMessage": "must be 1 to 64 letters, digits, dots, underscores, colons or hyphens, and start with a letter or digit"
+    },
+    "title": {
+      "description": "What is going on, such as Export or Deploy. One line, at most 40 characters.",
+      "type": "string",
+      "x-text": "clean",
+      "minLength": 1,
+      "maxLength": 40,
+      "pattern": "^[^\\n\\v\\f\\r\\u0085\\u2028\\u2029]*$",
+      "patternErrorMessage": "must be one line"
+    },
+    "subtitle": {
+      "description": "The headline of the open card. At most 200 characters on up to two lines; a line break is drawn as a space.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-text": "joined",
+      "maxLength": 200
+    },
+    "detail": {
+      "description": "A line in a fixed-width font, such as a file name. In an approval: the exact command or thing to approve. At most 500 characters and 6 lines.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-text": "clean",
+      "maxLength": 500,
+      "pattern": "^(?:[^\\n\\v\\f\\r\\u0085\\u2028\\u2029]*(?:\\r\\n|[\\n\\v\\f\\r\\u0085\\u2028\\u2029])){0,5}[^\\n\\v\\f\\r\\u0085\\u2028\\u2029]*$",
+      "patternErrorMessage": "must be at most 6 lines"
+    },
+    "value": {
+      "description": "The one thing beside the notch, such as 64% or $48. At most 16 characters; about 7 fit.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-text": "clean",
+      "maxLength": 16,
+      "pattern": "^[^\\n\\v\\f\\r\\u0085\\u2028\\u2029]*$",
+      "patternErrorMessage": "must be one line"
+    },
+    "progress": {
+      "description": "How far along it is, from 0 to 1. Draws a bar. A value outside is refused, not cut off.",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "template": {
+      "description": "How the card is drawn. Left out, the other fields decide, in this order: layout, timer, score, steps, actions with needs_action, history, progress.",
+      "anyOf": [
+        {
+          "enum": [
+            "progress",
+            "status",
+            "counter",
+            "steps",
+            "approval",
+            "timer",
+            "score",
+            "custom",
+            null
+          ],
+          "enumDescriptions": [
+            "A headline and a bar.",
+            "An icon, a headline and one large status word.",
+            "A number, with a chart of its history.",
+            "Dots joined by a line, for something with 2 to 8 stages.",
+            "A question with one or two buttons. Needs actions.",
+            "A clock that counts down or up by itself.",
+            "Two sides and their scores.",
+            "Your own blocks. Needs layout.",
+            "Left out."
+          ],
+          "errorMessage": "Not a known template: drawn as status."
+        },
+        {
+          "type": "string",
+          "deprecationMessage": "Not a known template: drawn as status.",
+          "x-code": "unknown_template"
+        }
+      ]
+    },
+    "icon": {
+      "$ref": "#/$defs/icon"
+    },
+    "tint": {
+      "description": "Colour of the title, the icon, bars and the main button: a palette name or #RRGGBB.",
+      "$ref": "#/$defs/tint"
+    },
+    "state": {
+      "description": "Where it stands. running unless you say otherwise.",
+      "enum": [
+        "running",
+        "needs_action",
+        "done",
+        "failed",
+        null
+      ],
+      "enumDescriptions": [
+        "Going on.",
+        "Waits for the user: the card moves to the front.",
+        "Finished: a tick, then the card ends.",
+        "Went wrong: a cross, then the card ends.",
+        "Left out."
+      ],
+      "errorMessage": "must be running, needs_action, done or failed"
+    },
+    "actions": {
+      "description": "Up to two buttons. An approval needs at least one. An empty list hides the Pause and Reset buttons of a timer.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "maxItems": 2,
+      "items": {
+        "$ref": "#/$defs/action"
+      },
+      "x-rule": "actions"
+    },
+    "priority": {
+      "description": "How much the card may interrupt. normal unless you say otherwise.",
+      "anyOf": [
+        {
+          "enum": [
+            "low",
+            "normal",
+            "high",
+            null
+          ],
+          "enumDescriptions": [
+            "Never opens the island.",
+            "Opens the island for a moment when it needs the user.",
+            "Also opens it when it starts, finishes or fails, with a sound where the user allows one.",
+            "Left out."
+          ],
+          "errorMessage": "Not a known priority: normal is used."
+        },
+        {
+          "type": "string",
+          "deprecationMessage": "Not a known priority: normal is used.",
+          "x-code": "ignored_field"
+        }
+      ]
+    },
+    "ttl": {
+      "description": "Seconds until the card ends by itself, counted from your last update. 1 to 604800 (7 days). An approval gets 600 unless you say otherwise.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 604800
+    },
+    "url": {
+      "description": "Opened when the card is clicked. https always works. Senders on this Mac may also use http, file and mailto, and schemes added in Settings > Sources. A plugin or recipe may open only the hosts it declares.",
+      "$ref": "#/$defs/link"
+    },
+    "status": {
+      "description": "A short word at the top right, such as Uploading. Left out, it follows the state. At most 16 characters.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-text": "clean",
+      "maxLength": 16,
+      "pattern": "^[^\\n\\v\\f\\r\\u0085\\u2028\\u2029]*$",
+      "patternErrorMessage": "must be one line"
+    },
+    "history": {
+      "description": "Recent values, oldest first, at most 120: drawn as a small chart. Left out on a counter, the app keeps them itself.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "maxItems": 120,
+      "items": {
+        "description": "One value.",
+        "type": "number"
+      }
+    },
+    "steps": {
+      "description": "Progress in whole steps, such as a parcel on its way.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "current",
+        "total"
+      ],
+      "properties": {
+        "current": {
+          "description": "How many steps are done, from 0 to total.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "total": {
+          "description": "How many steps there are, 2 to 8.",
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 8
+        },
+        "labels": {
+          "description": "One short name per step, each at most 16 characters. Give as many as total.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "description": "Name of the step.",
+            "type": "string",
+            "maxLength": 16
+          }
+        }
+      },
+      "additionalProperties": {
+        "deprecationMessage": "Not a known field: the app skips it.",
+        "x-code": "unknown_field"
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "total"
+            ],
+            "properties": {
+              "total": {
+                "const": 2
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "current": {
+                "maximum": 2,
+                "errorMessage": "must be 0 to total"
+              },
+              "labels": {
+                "minItems": 2,
+                "maxItems": 2,
+                "errorMessage": "must have as many entries as total"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "total"
+            ],
+            "properties": {
+              "total": {
+                "const": 3
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "current": {
+                "maximum": 3,
+                "errorMessage": "must be 0 to total"
+              },
+              "labels": {
+                "minItems": 3,
+                "maxItems": 3,
+                "errorMessage": "must have as many entries as total"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "total"
+            ],
+            "properties": {
+              "total": {
+                "const": 4
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "current": {
+                "maximum": 4,
+                "errorMessage": "must be 0 to total"
+              },
+              "labels": {
+                "minItems": 4,
+                "maxItems": 4,
+                "errorMessage": "must have as many entries as total"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "total"
+            ],
+            "properties": {
+              "total": {
+                "const": 5
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "current": {
+                "maximum": 5,
+                "errorMessage": "must be 0 to total"
+              },
+              "labels": {
+                "minItems": 5,
+                "maxItems": 5,
+                "errorMessage": "must have as many entries as total"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "total"
+            ],
+            "properties": {
+              "total": {
+                "const": 6
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "current": {
+                "maximum": 6,
+                "errorMessage": "must be 0 to total"
+              },
+              "labels": {
+                "minItems": 6,
+                "maxItems": 6,
+                "errorMessage": "must have as many entries as total"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "total"
+            ],
+            "properties": {
+              "total": {
+                "const": 7
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "current": {
+                "maximum": 7,
+                "errorMessage": "must be 0 to total"
+              },
+              "labels": {
+                "minItems": 7,
+                "maxItems": 7,
+                "errorMessage": "must have as many entries as total"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "total"
+            ],
+            "properties": {
+              "total": {
+                "const": 8
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "current": {
+                "maximum": 8,
+                "errorMessage": "must be 0 to total"
+              },
+              "labels": {
+                "minItems": 8,
+                "maxItems": 8,
+                "errorMessage": "must have as many entries as total"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "timer": {
+      "description": "A clock the app runs by itself. Give one of ends_at and started_at.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "ends_at": {
+          "description": "Counts down to this time.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|24:00:00)(?:\\.[0-9]+)?(?:[Zz]|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])$",
+          "patternErrorMessage": "must be a date and time with its offset, such as 2026-12-22T14:05:00Z",
+          "format": "date-time"
+        },
+        "started_at": {
+          "description": "Counts up from this time.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|24:00:00)(?:\\.[0-9]+)?(?:[Zz]|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])$",
+          "patternErrorMessage": "must be a date and time with its offset, such as 2026-12-22T14:05:00Z",
+          "format": "date-time"
+        },
+        "paused": {
+          "description": "true stops the clock where it is.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "paused_at": {
+          "description": "When the clock was stopped. Set by the app.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]|24:00:00)(?:\\.[0-9]+)?(?:[Zz]|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])$",
+          "patternErrorMessage": "must be a date and time with its offset, such as 2026-12-22T14:05:00Z",
+          "format": "date-time",
+          "deprecationMessage": "Set by the app: what you send is skipped.",
+          "x-code": "ignored_field"
+        }
+      },
+      "additionalProperties": {
+        "deprecationMessage": "Not a known field: the app skips it.",
+        "x-code": "unknown_field"
+      },
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "ends_at"
+          ],
+          "properties": {
+            "ends_at": {
+              "not": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "started_at"
+          ],
+          "properties": {
+            "started_at": {
+              "not": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ],
+      "errorMessage": "needs exactly one of ends_at and started_at"
+    },
+    "score": {
+      "description": "Two sides and their scores.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "home",
+        "away"
+      ],
+      "properties": {
+        "home": {
+          "description": "One side: a number, or its name and score.",
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "description": "One side with its name.",
+              "type": "object",
+              "required": [
+                "score"
+              ],
+              "properties": {
+                "name": {
+                  "description": "At most 12 characters.",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 12
+                },
+                "score": {
+                  "description": "A number, or a short text such as 6-4.",
+                  "type": [
+                    "number",
+                    "string"
+                  ]
+                },
+                "icon": {
+                  "$ref": "#/$defs/icon"
+                },
+                "tint": {
+                  "$ref": "#/$defs/tint"
+                }
+              },
+              "additionalProperties": {
+                "deprecationMessage": "Not a known field: the app skips it.",
+                "x-code": "unknown_field"
+              }
+            }
+          ],
+          "errorMessage": "must be a number, or an object with name and score"
+        },
+        "away": {
+          "description": "One side: a number, or its name and score.",
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "description": "One side with its name.",
+              "type": "object",
+              "required": [
+                "score"
+              ],
+              "properties": {
+                "name": {
+                  "description": "At most 12 characters.",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 12
+                },
+                "score": {
+                  "description": "A number, or a short text such as 6-4.",
+                  "type": [
+                    "number",
+                    "string"
+                  ]
+                },
+                "icon": {
+                  "$ref": "#/$defs/icon"
+                },
+                "tint": {
+                  "$ref": "#/$defs/tint"
+                }
+              },
+              "additionalProperties": {
+                "deprecationMessage": "Not a known field: the app skips it.",
+                "x-code": "unknown_field"
+              }
+            }
+          ],
+          "errorMessage": "must be a number, or an object with name and score"
+        },
+        "clock": {
+          "description": "The time of play, such as 67'. At most 10 characters.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 10
+        }
+      },
+      "additionalProperties": {
+        "deprecationMessage": "Not a known field: the app skips it.",
+        "x-code": "unknown_field"
+      }
+    },
+    "layout": {
+      "description": "Your own card, drawn by the custom template. At most 12 blocks, and 24 counting the ones inside rows. A buttons block comes last. Send a buttons block or actions, not both.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "maxItems": 12,
+      "items": {
+        "$ref": "#/$defs/block"
+      },
+      "x-rule": "layout"
+    },
+    "group": {
+      "description": "Cards of yours with the same group stay together. 1 to 32 letters, digits, dots, underscores, colons or hyphens.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Za-z0-9._:-]{1,32}$",
+      "patternErrorMessage": "must be 1 to 32 letters, digits, dots, underscores, colons or hyphens"
+    },
+    "sound": {
+      "description": "Played if this card may make a sound at all. A plugin can name a file at the top of its own folder: plugin:ding.wav, a wav, aiff, caf or m4a of at most 3 seconds.",
+      "x-text": "trim",
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 64,
+      "anyOf": [
+        {
+          "enum": [
+            "none",
+            "default",
+            "chime",
+            "ping",
+            "pop",
+            "knock",
+            "success",
+            "failure",
+            null
+          ],
+          "errorMessage": "Not a known sound: the default plays."
+        },
+        {
+          "type": "string",
+          "pattern": "^plugin:",
+          "x-rule": "sound"
+        },
+        {
+          "type": "string",
+          "deprecationMessage": "Not a known sound: the default plays.",
+          "x-code": "ignored_field"
+        }
+      ]
+    },
+    "sensitive": {
+      "description": "true hides the text where others could read it. true for an approval unless you say otherwise.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "device": {
+      "description": "For the cloud: which Mac shows the card. all, or the id or name of a Mac. On this Mac it means nothing.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "v": {
+      "description": "Version of this format. 1, or left out.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "source": {
+      "description": "Who sent the card. Set by the app.",
+      "deprecationMessage": "Set by the app: what you send is skipped.",
+      "x-code": "ignored_field"
+    },
+    "created_at": {
+      "description": "When the card was made. Set by the app.",
+      "deprecationMessage": "Set by the app: what you send is skipped.",
+      "x-code": "ignored_field"
+    },
+    "updated_at": {
+      "description": "When the card last changed. Set by the app.",
+      "deprecationMessage": "Set by the app: what you send is skipped.",
+      "x-code": "ignored_field"
+    }
+  },
+  "additionalProperties": {
+    "deprecationMessage": "Not a known field: the app skips it.",
+    "x-code": "unknown_field"
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "template"
+        ],
+        "properties": {
+          "template": {
+            "const": "custom"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "layout"
+        ],
+        "properties": {
+          "layout": {
+            "type": "array",
+            "errorMessage": "custom needs a layout"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "required": [
+              "template"
+            ],
+            "properties": {
+              "template": {
+                "const": "approval"
+              }
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "layout"
+              ],
+              "properties": {
+                "layout": {
+                  "not": {
+                    "type": "null"
+                  },
+                  "type": "array",
+                  "contains": {
+                    "type": "object",
+                    "required": [
+                      "type",
+                      "items"
+                    ],
+                    "properties": {
+                      "type": {
+                        "const": "buttons"
+                      },
+                      "items": {
+                        "type": "array",
+                        "minItems": 1
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "required": [
+          "actions"
+        ],
+        "properties": {
+          "actions": {
+            "type": "array",
+            "minItems": 1,
+            "errorMessage": "an approval needs 1 or 2 actions"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "required": [
+              "actions"
+            ],
+            "properties": {
+              "actions": {
+                "not": {
+                  "type": "null"
+                },
+                "type": "array"
+              }
+            }
+          },
+          {
+            "required": [
+              "state"
+            ],
+            "properties": {
+              "state": {
+                "const": "needs_action"
+              }
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "template"
+              ],
+              "properties": {
+                "template": {
+                  "not": {
+                    "type": "null"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "layout"
+              ],
+              "properties": {
+                "layout": {
+                  "not": {
+                    "type": "null"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "timer"
+              ],
+              "properties": {
+                "timer": {
+                  "not": {
+                    "type": "null"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "score"
+              ],
+              "properties": {
+                "score": {
+                  "not": {
+                    "type": "null"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "steps"
+              ],
+              "properties": {
+                "steps": {
+                  "not": {
+                    "type": "null"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "actions": {
+            "minItems": 1,
+            "errorMessage": "an approval needs 1 or 2 actions"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "required": [
+              "actions"
+            ],
+            "properties": {
+              "actions": {
+                "not": {
+                  "type": "null"
+                },
+                "type": "array"
+              }
+            }
+          },
+          {
+            "required": [
+              "layout"
+            ],
+            "properties": {
+              "layout": {
+                "not": {
+                  "type": "null"
+                },
+                "type": "array",
+                "contains": {
+                  "type": "object",
+                  "required": [
+                    "type"
+                  ],
+                  "properties": {
+                    "type": {
+                      "not": {
+                        "type": "null"
+                      },
+                      "const": "buttons"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "layout": {
+            "not": {
+              "contains": {
+                "type": "object",
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "not": {
+                      "type": "null"
+                    },
+                    "const": "buttons"
+                  }
+                }
+              }
+            },
+            "errorMessage": "send actions or a buttons block, not both"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "required": [
+              "layout"
+            ],
+            "properties": {
+              "layout": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "required": [
+              "template"
+            ],
+            "properties": {
+              "template": {
+                "not": {
+                  "const": "custom"
+                },
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "layout": {
+            "deprecationMessage": "Only the custom template draws a layout.",
+            "x-code": "ignored_field"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "anyOf": [
+              {
+                "required": [
+                  "template"
+                ],
+                "properties": {
+                  "template": {
+                    "const": "custom"
+                  }
+                }
+              },
+              {
+                "allOf": [
+                  {
+                    "required": [
+                      "layout"
+                    ],
+                    "properties": {
+                      "layout": {
+                        "not": {
+                          "type": "null"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "not": {
+                      "required": [
+                        "template"
+                      ],
+                      "properties": {
+                        "template": {
+                          "not": {
+                            "type": "null"
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "required": [
+              "detail"
+            ],
+            "properties": {
+              "detail": {
+                "not": {
+                  "type": "null"
+                },
+                "type": "string",
+                "x-text": "clean",
+                "minLength": 1
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "detail": {
+            "deprecationMessage": "The custom template does not draw detail: use a text block with style mono.",
+            "x-code": "ignored_field"
+          }
+        }
+      }
+    }
+  ],
+  "x-rule": "activity",
+  "examples": [
+    {
+      "title": "Export",
+      "status": "Rendering",
+      "progress": 0.64,
+      "subtitle": "final-cut.mov",
+      "detail": "2.1 of 3.3 GB"
+    },
+    {
+      "id": "players",
+      "title": "Players",
+      "value": "1,284",
+      "subtitle": "Peak today 2,012",
+      "history": [
+        1100,
+        1180,
+        1240,
+        1284
+      ]
+    },
+    {
+      "id": "parcel",
+      "title": "Parcel",
+      "status": "In transit",
+      "steps": {
+        "current": 3,
+        "total": 5,
+        "labels": [
+          "Ordered",
+          "Shipped",
+          "Transit",
+          "Out",
+          "Delivered"
+        ]
+      }
+    },
+    {
+      "id": "agent-42",
+      "title": "Agent",
+      "state": "needs_action",
+      "subtitle": "Wants to run",
+      "detail": "npm test",
+      "actions": [
+        {
+          "id": "deny",
+          "label": "Deny"
+        },
+        {
+          "id": "allow",
+          "label": "Allow once"
+        }
+      ]
+    },
+    {
+      "id": "tea",
+      "title": "Tea",
+      "timer": {
+        "ends_at": "2026-12-22T14:05:00Z"
+      }
+    },
+    {
+      "id": "final",
+      "title": "Final",
+      "status": "Live",
+      "score": {
+        "home": {
+          "name": "ARS",
+          "score": 2
+        },
+        "away": {
+          "name": "CHE",
+          "score": 1
+        },
+        "clock": "67'"
+      }
+    },
+    {
+      "id": "stream",
+      "title": "Stream",
+      "layout": [
+        {
+          "type": "header",
+          "icon": "video",
+          "text": "Live for 1h 12m"
+        },
+        {
+          "type": "row",
+          "items": [
+            {
+              "type": "stat",
+              "label": "Viewers",
+              "value": "412"
+            },
+            {
+              "type": "stat",
+              "label": "Followers",
+              "value": "+38"
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "data": [
+            380,
+            395,
+            401,
+            412
+          ]
+        }
+      ]
+    }
+  ],
+  "$defs": {
+    "icon": {
+      "description": "A system symbol name such as arrow.down.circle, one emoji, an https address of a PNG or JPEG of at most 1 MB, plugin:name.png for a file at the top of the plugin's folder, or file:// from this Mac. A symbol this Mac does not have draws the template's own icon.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-text": "optional",
+      "maxLength": 2048,
+      "pattern": "^(?:[Hh][Tt][Tt][Pp][Ss]://|[Ff][Ii][Ll][Ee]://|[Pp][Ll][Uu][Gg][Ii][Nn]:|(?![\\s\\S]*://))",
+      "patternErrorMessage": "must be a symbol name, one emoji or an https image",
+      "x-rule": "icon"
+    },
+    "tint": {
+      "description": "A palette name or #RRGGBB.",
+      "x-text": "trim",
+      "anyOf": [
+        {
+          "enum": [
+            "red",
+            "orange",
+            "yellow",
+            "green",
+            "mint",
+            "teal",
+            "cyan",
+            "blue",
+            "indigo",
+            "purple",
+            "pink",
+            "brown",
+            "gray",
+            "grey",
+            "white",
+            "accent",
+            null
+          ],
+          "errorMessage": "must be a palette name such as blue, or #RRGGBB"
+        },
+        {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        {
+          "type": "string",
+          "pattern": "^[a-z]+$",
+          "deprecationMessage": "Not in the palette: the default tint is used.",
+          "x-code": "ignored_field"
+        }
+      ],
+      "errorMessage": "must be a palette name such as blue, or #RRGGBB"
+    },
+    "link": {
+      "description": "Opened with a click. https always works. Senders on this Mac may also use http, file and mailto, and schemes added in Settings > Sources. A plugin or recipe may open only the hosts it declares.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-text": "trim",
+      "maxLength": 2048,
+      "pattern": "^(?:[Hh][Tt][Tt][Pp][Ss]?://[^\\s/?#]|(?![Hh][Tt][Tt][Pp][Ss]?:|[Jj][Aa][Vv][Aa][Ss][Cc][Rr][Ii][Pp][Tt]:|[Dd][Aa][Tt][Aa]:|[Ii][Nn][Kk][Bb][Ee][Aa][Dd]:)[A-Za-z][A-Za-z0-9+.-]*:)",
+      "patternErrorMessage": "must be a link such as https://example.com",
+      "x-rule": "link"
+    },
+    "action": {
+      "description": "A button.",
+      "type": "object",
+      "required": [
+        "id",
+        "label"
+      ],
+      "properties": {
+        "id": {
+          "description": "Comes back to you when the button is pressed. 1 to 32 of a-z, 0-9, _ and -, and different for each button.",
+          "type": "string",
+          "pattern": "^[a-z0-9_-]{1,32}$",
+          "patternErrorMessage": "must be 1 to 32 of a-z, 0-9, _ and -"
+        },
+        "label": {
+          "description": "Words on the button. At most 24 characters.",
+          "type": "string",
+          "x-text": "clean",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "style": {
+          "description": "How it looks. With no style on any button, the last one is primary.",
+          "anyOf": [
+            {
+              "enum": [
+                "default",
+                "primary",
+                "danger",
+                null
+              ],
+              "enumDescriptions": [
+                "Quiet.",
+                "In the tint.",
+                "Red, for something that cannot be undone.",
+                "Left out."
+              ],
+              "errorMessage": "Not a known value: the default is used."
+            },
+            {
+              "type": "string",
+              "deprecationMessage": "Not a known value: the default is used.",
+              "x-code": "ignored_field"
+            }
+          ]
+        },
+        "url": {
+          "description": "Opened when the button is pressed. Needed when nothing of yours is listening for the press: in a recipe, a webhook card or a plain push.",
+          "$ref": "#/$defs/link"
+        }
+      },
+      "additionalProperties": {
+        "deprecationMessage": "Not a known field: the app skips it.",
+        "x-code": "unknown_field"
+      }
+    },
+    "text": {
+      "description": "A paragraph.",
+      "type": "object",
+      "required": [
+        "type",
+        "text"
+      ],
+      "properties": {
+        "type": {
+          "description": "A paragraph.",
+          "const": "text"
+        },
+        "text": {
+          "description": "At most 280 characters.",
+          "type": "string",
+          "maxLength": 280
+        },
+        "style": {
+          "description": "How it looks. body unless you say otherwise.",
+          "anyOf": [
+            {
+              "enum": [
+                "body",
+                "caption",
+                "title",
+                "mono",
+                null
+              ],
+              "enumDescriptions": [
+                "Normal text.",
+                "Small and quiet.",
+                "Large.",
+                "Fixed width, for commands and file names.",
+                "Left out."
+              ],
+              "errorMessage": "Not a known value: the default is used."
+            },
+            {
+              "type": "string",
+              "deprecationMessage": "Not a known value: the default is used.",
+              "x-code": "ignored_field"
+            }
+          ]
+        },
+        "lines": {
+          "description": "Most lines to draw, 1 to 4. 2 unless you say otherwise.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 4
+        },
+        "key": {
+          "description": "Any name of your own. Give a block the same key in every update and it moves smoothly to its new place.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tint": {
+          "description": "Colour of this block, in place of the card's tint.",
+          "$ref": "#/$defs/tint"
+        },
+        "fallback": {
+          "description": "Text drawn in place of this block by an app too old to know its type.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": {
+        "deprecationMessage": "Not a known field: the app skips it.",
+        "x-code": "unknown_field"
+      }
+    },
+    "stat": {
+      "description": "One number with a small label.",
+      "type": "object",
+      "required": [
+        "type",
+        "value"
+      ],
+      "properties": {
+        "type": {
+          "description": "One number with a small label.",
+          "const": "stat"
+        },
+        "label": {
+          "description": "What the number is. At most 24 characters.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 24
+        },
+        "value": {
+          "description": "The number as text, such as 1,284 or 48.2K. At most 12 characters.",
+          "type": "string",
+          "maxLength": 12
+        },
+        "trend": {
+          "description": "A small arrow beside the number.",
+          "anyOf": [
+            {
+              "enum": [
+                "up",
+                "down",
+                "flat",
+                null
+              ],
+              "enumDescriptions": [
+                "Going up.",
+                "Going down.",
+                "No change.",
+                "Left out."
+              ],
+              "errorMessage": "Not a known value: the default is used."
+            },
+            {
+              "type": "string",
+              "deprecationMessage": "Not a known value: the default is used.",
+              "x-code": "ignored_field"
+            }
+          ]
+        },
+        "key": {
+          "description": "Any name of your own. Give a block the same key in every update and it moves smoothly to its new place.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tint": {
+          "description": "Colour of this block, in place of the card's tint.",
+          "$ref": "#/$defs/tint"
+        },
+        "fallback": {
+          "description": "Text drawn in place of this block by an app too old to know its type.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": {
+        "deprecationMessage": "Not a known field: the app skips it.",
+        "x-code": "unknown_field"
+      }
+    },
+    "progress": {
+      "description": "A bar.",
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "description": "A bar.",
+          "const": "progress"
+        },
+        "value": {
+          "description": "How full it is, 0 to 1. Leave it out for a dotted track that does not move.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "label": {
+          "description": "Words beside the bar.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "key": {
+          "description": "Any name of your own. Give a block the same key in every update and it moves smoothly to its new place.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tint": {
+          "description": "Colour of this block, in place of the card's tint.",
+          "$ref": "#/$defs/tint"
+        },
+        "fallback": {
+          "description": "Text drawn in place of this block by an app too old to know its type.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": {
+        "deprecationMessage": "Not a known field: the app skips it.",
+        "x-code": "unknown_field"
+      }
+    },
+    "image": {
+      "description": "A picture.",
+      "type": "object",
+      "required": [
+        "type",
+        "src"
+      ],
+      "properties": {
+        "type": {
+          "description": "A picture.",
+          "const": "image"
+        },
+        "src": {
+          "description": "An https address of a PNG or JPEG of at most 1 MB, plugin:name.png for a file at the top of the plugin's folder, or file:// from this Mac.",
+          "type": "string",
+          "maxLength": 2048,
+          "pattern": "^(?:[Hh][Tt][Tt][Pp][Ss]://|[Ff][Ii][Ll][Ee]://|(?![\\s\\S]*://))",
+          "patternErrorMessage": "must be an https address",
+          "x-rule": "image"
+        },
+        "size": {
+          "description": "medium unless you say otherwise.",
+          "anyOf": [
+            {
+              "enum": [
+                "small",
+                "medium",
+                "large",
+                null
+              ],
+              "enumDescriptions": [
+                "32 points.",
+                "56 points.",
+                "96 points.",
+                "Left out."
+              ],
+              "errorMessage": "Not a known value: the default is used."
+            },
+            {
+              "type": "string",
+              "deprecationMessage": "Not a known value: the default is used.",
+              "x-code": "ignored_field"
+            }
+          ]
+        },
+        "shape": {
+          "description": "rounded unless you say otherwise.",
+          "anyOf": [
+            {
+              "enum": [
+                "square",
+                "rounded",
+                "circle",
+                null
+              ],
+              "enumDescriptions": [
+                "Square corners.",
+                "Rounded corners.",
+                "A circle.",
+                "Left out."
+              ],
+              "errorMessage": "Not a known value: the default is used."
+            },
+            {
+              "type": "string",
+              "deprecationMessage": "Not a known value: the default is used.",
+              "x-code": "ignored_field"
+            }
+          ]
+        },
+        "alt": {
+          "description": "What the picture shows, for VoiceOver and for when it cannot be loaded.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "key": {
+          "description": "Any name of your own. Give a block the same key in every update and it moves smoothly to its new place.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tint": {
+          "description": "Colour of this block, in place of the card's tint.",
+          "$ref": "#/$defs/tint"
+        },
+        "fallback": {
+          "description": "Text drawn in place of this block by an app too old to know its type.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": {
+        "deprecationMessage": "Not a known field: the app skips it.",
+        "x-code": "unknown_field"
+      }
+    },
+    "spacer": {
+      "description": "Empty space.",
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "description": "Empty space.",
+          "const": "spacer"
+        },
+        "size": {
+          "description": "m unless you say otherwise.",
+          "anyOf": [
+            {
+              "enum": [
+                "s",
+                "m",
+                "l",
+                null
+              ],
+              "enumDescriptions": [
+                "4 points.",
+                "8 points.",
+                "16 points.",
+                "Left out."
+              ],
+              "errorMessage": "Not a known value: the default is used."
+            },
+            {
+              "type": "string",
+              "deprecationMessage": "Not a known value: the default is used.",
+              "x-code": "ignored_field"
+            }
+          ]
+        },
+        "key": {
+          "description": "Any name of your own. Give a block the same key in every update and it moves smoothly to its new place.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tint": {
+          "description": "Colour of this block, in place of the card's tint.",
+          "$ref": "#/$defs/tint"
+        },
+        "fallback": {
+          "description": "Text drawn in place of this block by an app too old to know its type.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": {
+        "deprecationMessage": "Not a known field: the app skips it.",
+        "x-code": "unknown_field"
+      }
+    },
+    "divider": {
+      "description": "A thin line. Inside a row it stands upright.",
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "description": "A thin line. Inside a row it stands upright.",
+          "const": "divider"
+        },
+        "key": {
+          "description": "Any name of your own. Give a block the same key in every update and it moves smoothly to its new place.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tint": {
+          "description": "Colour of this block, in place of the card's tint.",
+          "$ref": "#/$defs/tint"
+        },
+        "fallback": {
+          "description": "Text drawn in place of this block by an app too old to know its type.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": {
+        "deprecationMessage": "Not a known field: the app skips it.",
+        "x-code": "unknown_field"
+      }
+    },
+    "badge": {
+      "description": "A word or icon in a small coloured shape.",
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "description": "A word or icon in a small coloured shape.",
+          "const": "badge"
+        },
+        "text": {
+          "description": "At most 16 characters.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 16
+        },
+        "icon": {
+          "$ref": "#/$defs/icon"
+        },
+        "style": {
+          "description": "soft unless you say otherwise.",
+          "anyOf": [
+            {
+              "enum": [
+                "filled",
+                "soft",
+                null
+              ],
+              "enumDescriptions": [
+                "The full tint.",
+                "A pale tint.",
+                "Left out."
+              ],
+              "errorMessage": "Not a known value: the default is used."
+            },
+            {
+              "type": "string",
+              "deprecationMessage": "Not a known value: the default is used.",
+              "x-code": "ignored_field"
+            }
+          ]
+        },
+        "key": {
+          "description": "Any name of your own. Give a block the same key in every update and it moves smoothly to its new place.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tint": {
+          "description": "Colour of this block, in place of the card's tint.",
+          "$ref": "#/$defs/tint"
+        },
+        "fallback": {
+          "description": "Text drawn in place of this block by an app too old to know its type.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": {
+        "deprecationMessage": "Not a known field: the app skips it.",
+        "x-code": "unknown_field"
+      }
+    },
+    "gauge": {
+      "description": "A round meter.",
+      "type": "object",
+      "required": [
+        "type",
+        "value"
+      ],
+      "properties": {
+        "type": {
+          "description": "A round meter.",
+          "const": "gauge"
+        },
+        "value": {
+          "description": "How full it is, 0 to 1.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "text": {
+          "description": "Text in the middle, such as 72%. At most 6 characters.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 6
+        },
+        "label": {
+          "description": "What it measures.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "style": {
+          "description": "ring unless you say otherwise.",
+          "anyOf": [
+            {
+              "enum": [
+                "ring",
+                "arc",
+                null
+              ],
+              "enumDescriptions": [
+                "A full circle.",
+                "An open curve.",
+                "Left out."
+              ],
+              "errorMessage": "Not a known value: the default is used."
+            },
+            {
+              "type": "string",
+              "deprecationMessage": "Not a known value: the default is used.",
+              "x-code": "ignored_field"
+            }
+          ]
+        },
+        "key": {
+          "description": "Any name of your own. Give a block the same key in every update and it moves smoothly to its new place.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tint": {
+          "description": "Colour of this block, in place of the card's tint.",
+          "$ref": "#/$defs/tint"
+        },
+        "fallback": {
+          "description": "Text drawn in place of this block by an app too old to know its type.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": {
+        "deprecationMessage": "Not a known field: the app skips it.",
+        "x-code": "unknown_field"
+      }
+    },
+    "list": {
+      "description": "Up to 6 lines, each with an icon, a title and a value.",
+      "type": "object",
+      "required": [
+        "type",
+        "items"
+      ],
+      "properties": {
+        "type": {
+          "description": "Up to 6 lines, each with an icon, a title and a value.",
+          "const": "list"
+        },
+        "items": {
+          "description": "The lines, at most 6.",
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "description": "One line.",
+            "type": "object",
+            "required": [
+              "title"
+            ],
+            "properties": {
+              "icon": {
+                "$ref": "#/$defs/icon"
+              },
+              "title": {
+                "description": "At most 40 characters.",
+                "type": "string",
+                "maxLength": 40
+              },
+              "value": {
+                "description": "Drawn at the end of the line. At most 12 characters.",
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 12
+              },
+              "tint": {
+                "$ref": "#/$defs/tint"
+              }
+            },
+            "additionalProperties": {
+              "deprecationMessage": "Not a known field: the app skips it.",
+              "x-code": "unknown_field"
+            }
+          }
+        },
+        "max_rows": {
+          "description": "Most lines to draw.",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "key": {
+          "description": "Any name of your own. Give a block the same key in every update and it moves smoothly to its new place.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tint": {
+          "description": "Colour of this block, in place of the card's tint.",
+          "$ref": "#/$defs/tint"
+        },
+        "fallback": {
+          "description": "Text drawn in place of this block by an app too old to know its type.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": {
+        "deprecationMessage": "Not a known field: the app skips it.",
+        "x-code": "unknown_field"
+      }
+    },
+    "header": {
+      "description": "An icon with a headline and a quieter line.",
+      "type": "object",
+      "required": [
+        "type",
+        "text"
+      ],
+      "properties": {
+        "type": {
+          "description": "An icon with a headline and a quieter line.",
+          "const": "header"
+        },
+        "icon": {
+          "$ref": "#/$defs/icon"
+        },
+        "text": {
+          "description": "The headline. At most 60 characters.",
+          "type": "string",
+          "maxLength": 60
+        },
+        "detail": {
+          "description": "The quieter line. At most 80 characters.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 80
+        },
+        "key": {
+          "description": "Any name of your own. Give a block the same key in every update and it moves smoothly to its new place.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tint": {
+          "description": "Colour of this block, in place of the card's tint.",
+          "$ref": "#/$defs/tint"
+        },
+        "fallback": {
+          "description": "Text drawn in place of this block by an app too old to know its type.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": {
+        "deprecationMessage": "Not a known field: the app skips it.",
+        "x-code": "unknown_field"
+      }
+    },
+    "row": {
+      "description": "Two or three blocks side by side, equally wide. A row cannot hold a row, header, chart, steps or buttons block.",
+      "type": "object",
+      "required": [
+        "type",
+        "items"
+      ],
+      "properties": {
+        "type": {
+          "description": "Two or three blocks side by side, equally wide. A row cannot hold a row, header, chart, steps or buttons block.",
+          "const": "row"
+        },
+        "items": {
+          "description": "The blocks, from left to right.",
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/rowBlock"
+          }
+        },
+        "key": {
+          "description": "Any name of your own. Give a block the same key in every update and it moves smoothly to its new place.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tint": {
+          "description": "Colour of this block, in place of the card's tint.",
+          "$ref": "#/$defs/tint"
+        },
+        "fallback": {
+          "description": "Text drawn in place of this block by an app too old to know its type.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": {
+        "deprecationMessage": "Not a known field: the app skips it.",
+        "x-code": "unknown_field"
+      }
+    },
+    "chart": {
+      "description": "A small chart of up to 120 numbers.",
+      "type": "object",
+      "required": [
+        "type",
+        "data"
+      ],
+      "properties": {
+        "type": {
+          "description": "A small chart of up to 120 numbers.",
+          "const": "chart"
+        },
+        "data": {
+          "description": "The values, oldest first.",
+          "type": "array",
+          "maxItems": 120,
+          "items": {
+            "description": "One value.",
+            "type": "number"
+          }
+        },
+        "kind": {
+          "description": "line unless you say otherwise.",
+          "anyOf": [
+            {
+              "enum": [
+                "line",
+                "bar",
+                null
+              ],
+              "enumDescriptions": [
+                "A line.",
+                "Bars.",
+                "Left out."
+              ],
+              "errorMessage": "Not a known value: the default is used."
+            },
+            {
+              "type": "string",
+              "deprecationMessage": "Not a known value: the default is used.",
+              "x-code": "ignored_field"
+            }
+          ]
+        },
+        "min": {
+          "description": "Value at the bottom edge. The smallest value unless you give one.",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "max": {
+          "description": "Value at the top edge. The largest value unless you give one.",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "key": {
+          "description": "Any name of your own. Give a block the same key in every update and it moves smoothly to its new place.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tint": {
+          "description": "Colour of this block, in place of the card's tint.",
+          "$ref": "#/$defs/tint"
+        },
+        "fallback": {
+          "description": "Text drawn in place of this block by an app too old to know its type.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": {
+        "deprecationMessage": "Not a known field: the app skips it.",
+        "x-code": "unknown_field"
+      }
+    },
+    "stepsBlock": {
+      "description": "Dots joined by a line, filled up to the current step.",
+      "type": "object",
+      "required": [
+        "type",
+        "current",
+        "total"
+      ],
+      "properties": {
+        "type": {
+          "description": "Dots joined by a line, filled up to the current step.",
+          "const": "steps"
+        },
+        "current": {
+          "description": "How many steps are done, from 0 to total.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "total": {
+          "description": "How many steps there are, 2 to 8.",
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 8
+        },
+        "labels": {
+          "description": "One short name per step, each at most 16 characters. Give as many as total.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "description": "Name of the step.",
+            "type": "string",
+            "maxLength": 16
+          }
+        },
+        "key": {
+          "description": "Any name of your own. Give a block the same key in every update and it moves smoothly to its new place.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tint": {
+          "description": "Colour of this block, in place of the card's tint.",
+          "$ref": "#/$defs/tint"
+        },
+        "fallback": {
+          "description": "Text drawn in place of this block by an app too old to know its type.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": {
+        "deprecationMessage": "Not a known field: the app skips it.",
+        "x-code": "unknown_field"
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "total"
+            ],
+            "properties": {
+              "total": {
+                "const": 2
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "current": {
+                "maximum": 2,
+                "errorMessage": "must be 0 to total"
+              },
+              "labels": {
+                "minItems": 2,
+                "maxItems": 2,
+                "errorMessage": "must have as many entries as total"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "total"
+            ],
+            "properties": {
+              "total": {
+                "const": 3
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "current": {
+                "maximum": 3,
+                "errorMessage": "must be 0 to total"
+              },
+              "labels": {
+                "minItems": 3,
+                "maxItems": 3,
+                "errorMessage": "must have as many entries as total"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "total"
+            ],
+            "properties": {
+              "total": {
+                "const": 4
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "current": {
+                "maximum": 4,
+                "errorMessage": "must be 0 to total"
+              },
+              "labels": {
+                "minItems": 4,
+                "maxItems": 4,
+                "errorMessage": "must have as many entries as total"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "total"
+            ],
+            "properties": {
+              "total": {
+                "const": 5
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "current": {
+                "maximum": 5,
+                "errorMessage": "must be 0 to total"
+              },
+              "labels": {
+                "minItems": 5,
+                "maxItems": 5,
+                "errorMessage": "must have as many entries as total"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "total"
+            ],
+            "properties": {
+              "total": {
+                "const": 6
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "current": {
+                "maximum": 6,
+                "errorMessage": "must be 0 to total"
+              },
+              "labels": {
+                "minItems": 6,
+                "maxItems": 6,
+                "errorMessage": "must have as many entries as total"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "total"
+            ],
+            "properties": {
+              "total": {
+                "const": 7
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "current": {
+                "maximum": 7,
+                "errorMessage": "must be 0 to total"
+              },
+              "labels": {
+                "minItems": 7,
+                "maxItems": 7,
+                "errorMessage": "must have as many entries as total"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "total"
+            ],
+            "properties": {
+              "total": {
+                "const": 8
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "current": {
+                "maximum": 8,
+                "errorMessage": "must be 0 to total"
+              },
+              "labels": {
+                "minItems": 8,
+                "maxItems": 8,
+                "errorMessage": "must have as many entries as total"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "buttons": {
+      "description": "Up to two buttons. The last block of a layout, and not together with actions.",
+      "type": "object",
+      "required": [
+        "type",
+        "items"
+      ],
+      "properties": {
+        "type": {
+          "description": "Up to two buttons. The last block of a layout, and not together with actions.",
+          "const": "buttons"
+        },
+        "items": {
+          "description": "The buttons, at most 2.",
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/action"
+          },
+          "x-rule": "actions"
+        },
+        "key": {
+          "description": "Any name of your own. Give a block the same key in every update and it moves smoothly to its new place.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tint": {
+          "description": "Colour of this block, in place of the card's tint.",
+          "$ref": "#/$defs/tint"
+        },
+        "fallback": {
+          "description": "Text drawn in place of this block by an app too old to know its type.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": {
+        "deprecationMessage": "Not a known field: the app skips it.",
+        "x-code": "unknown_field"
+      }
+    },
+    "rowBlock": {
+      "description": "A block that fits in a row.",
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "description": "What the block is.",
+          "examples": [
+            "text",
+            "stat",
+            "progress",
+            "image",
+            "spacer",
+            "divider",
+            "badge",
+            "gauge",
+            "list"
+          ]
+        }
+      },
+      "anyOf": [
+        {
+          "$ref": "#/$defs/text"
+        },
+        {
+          "$ref": "#/$defs/stat"
+        },
+        {
+          "$ref": "#/$defs/progress"
+        },
+        {
+          "$ref": "#/$defs/image"
+        },
+        {
+          "$ref": "#/$defs/spacer"
+        },
+        {
+          "$ref": "#/$defs/divider"
+        },
+        {
+          "$ref": "#/$defs/badge"
+        },
+        {
+          "$ref": "#/$defs/gauge"
+        },
+        {
+          "$ref": "#/$defs/list"
+        },
+        {
+          "description": "A block of a newer app. Older ones draw its fallback text, or nothing.",
+          "type": "object",
+          "properties": {
+            "type": {
+              "description": "What kind of block it is.",
+              "type": "string",
+              "not": {
+                "enum": [
+                  "header",
+                  "text",
+                  "stat",
+                  "row",
+                  "progress",
+                  "chart",
+                  "steps",
+                  "image",
+                  "buttons",
+                  "spacer",
+                  "divider",
+                  "badge",
+                  "gauge",
+                  "list"
+                ]
+              },
+              "errorMessage": "a row cannot hold header, row, chart, steps or buttons",
+              "deprecationMessage": "Not a known block: its fallback text is drawn, or nothing.",
+              "x-code": "unknown_block"
+            },
+            "key": {
+              "description": "Any name of your own. Give a block the same key in every update and it moves smoothly to its new place.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "tint": {
+              "description": "Colour of this block, in place of the card's tint.",
+              "$ref": "#/$defs/tint"
+            },
+            "fallback": {
+              "description": "Text drawn in place of this block by an app too old to know its type.",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "block": {
+      "description": "One block of a layout.",
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "description": "What the block is.",
+          "examples": [
+            "header",
+            "text",
+            "stat",
+            "row",
+            "progress",
+            "chart",
+            "steps",
+            "image",
+            "buttons",
+            "spacer",
+            "divider",
+            "badge",
+            "gauge",
+            "list"
+          ]
+        }
+      },
+      "anyOf": [
+        {
+          "$ref": "#/$defs/header"
+        },
+        {
+          "$ref": "#/$defs/text"
+        },
+        {
+          "$ref": "#/$defs/stat"
+        },
+        {
+          "$ref": "#/$defs/row"
+        },
+        {
+          "$ref": "#/$defs/progress"
+        },
+        {
+          "$ref": "#/$defs/chart"
+        },
+        {
+          "$ref": "#/$defs/stepsBlock"
+        },
+        {
+          "$ref": "#/$defs/image"
+        },
+        {
+          "$ref": "#/$defs/buttons"
+        },
+        {
+          "$ref": "#/$defs/spacer"
+        },
+        {
+          "$ref": "#/$defs/divider"
+        },
+        {
+          "$ref": "#/$defs/badge"
+        },
+        {
+          "$ref": "#/$defs/gauge"
+        },
+        {
+          "$ref": "#/$defs/list"
+        },
+        {
+          "description": "A block of a newer app. Older ones draw its fallback text, or nothing.",
+          "type": "object",
+          "properties": {
+            "type": {
+              "description": "What kind of block it is.",
+              "type": "string",
+              "not": {
+                "enum": [
+                  "header",
+                  "text",
+                  "stat",
+                  "row",
+                  "progress",
+                  "chart",
+                  "steps",
+                  "image",
+                  "buttons",
+                  "spacer",
+                  "divider",
+                  "badge",
+                  "gauge",
+                  "list"
+                ]
+              },
+              "deprecationMessage": "Not a known block: its fallback text is drawn, or nothing.",
+              "x-code": "unknown_block"
+            },
+            "key": {
+              "description": "Any name of your own. Give a block the same key in every update and it moves smoothly to its new place.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "tint": {
+              "description": "Colour of this block, in place of the card's tint.",
+              "$ref": "#/$defs/tint"
+            },
+            "fallback": {
+              "description": "Text drawn in place of this block by an app too old to know its type.",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

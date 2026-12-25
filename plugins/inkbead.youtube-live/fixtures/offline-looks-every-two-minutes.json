@@ -1,0 +1,72 @@
+{
+  "title": "you are not live",
+  "unverified": "Written from the contract of our cloud. The names and numbers are invented.",
+  "settings": {
+    "channel": "@example"
+  },
+  "now": "2026-12-24T12:00:00Z",
+  "steps": [
+    {
+      "responses": [
+        {
+          "url": "https://api.inkbead.app/youtube",
+          "method": "POST",
+          "body": {
+            "channel": {
+              "id": "UCaaaaaaaaaaaaaaaaaaaaaa",
+              "title": "Example Channel",
+              "url": "https://www.youtube.com/channel/UCaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "live": null,
+            "as_of": "2026-12-24T12:00:00.000Z",
+            "next": 120
+          }
+        }
+      ]
+    },
+    {
+      "after": 60
+    },
+    {
+      "after": 50,
+      "responses": [
+        {
+          "url": "https://api.inkbead.app/youtube",
+          "method": "POST",
+          "body": {
+            "channel": {
+              "id": "UCaaaaaaaaaaaaaaaaaaaaaa",
+              "title": "Example Channel",
+              "url": "https://www.youtube.com/channel/UCaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "live": null,
+            "as_of": "2026-12-24T12:01:50.000Z",
+            "next": 300
+          }
+        }
+      ]
+    },
+    {
+      "after": 120
+    },
+    {
+      "after": 180,
+      "responses": [
+        {
+          "url": "https://api.inkbead.app/youtube",
+          "method": "POST",
+          "body": {
+            "channel": {
+              "id": "UCaaaaaaaaaaaaaaaaaaaaaa",
+              "title": "Example Channel",
+              "url": "https://www.youtube.com/channel/UCaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "live": null,
+            "as_of": "2026-12-24T12:06:50.000Z",
+            "next": 120
+          }
+        }
+      ]
+    }
+  ]
+}

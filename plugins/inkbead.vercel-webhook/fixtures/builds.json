@@ -1,0 +1,79 @@
+{
+  "title": "a build starts",
+  "unverified": "Written by hand. No real answer of this service has been recorded.",
+  "now": "2026-12-23T12:00:00Z",
+  "secrets": {
+    "signingSecret": "example-secret"
+  },
+  "steps": [
+    {
+      "webhook": {
+        "id": "d1",
+        "headers": {
+          "x-vercel-signature": "86be14a3ac41cfbdd8f7e9302098713cca106ad5"
+        },
+        "body": "{\"id\":\"evt_1\",\"type\":\"deployment.created\",\"createdAt\":1798027201000,\"region\":\"iad1\",\"payload\":{\"team\":{\"id\":\"team_example\"},\"user\":{\"id\":\"user_example\"},\"deployment\":{\"id\":\"dpl_a\",\"meta\":{\"githubCommitMessage\":\"Faster checkout\\n\\nMore words\"},\"url\":\"shop-a.vercel.app\",\"name\":\"shop\"},\"links\":{\"deployment\":\"https://vercel.com/example/shop/a\",\"project\":\"https://vercel.com/example/shop\"},\"target\":\"production\",\"project\":{\"id\":\"prj_shop\"},\"plan\":\"pro\",\"regions\":[\"iad1\"]}}"
+      }
+    },
+    {
+      "after": 5,
+      "webhook": {
+        "id": "d2",
+        "headers": {
+          "x-vercel-signature": "7cdff1cdea0fd7b33353daa4198f2ce90b4a1cef"
+        },
+        "body": "{\"id\":\"evt_2\",\"type\":\"deployment.created\",\"createdAt\":1798027202000,\"region\":\"iad1\",\"payload\":{\"team\":{\"id\":\"team_example\"},\"user\":{\"id\":\"user_example\"},\"deployment\":{\"id\":\"dpl_b\",\"meta\":{},\"url\":\"docs-b.vercel.app\",\"name\":\"docs\"},\"links\":{\"deployment\":\"https://vercel.com/example/docs/b\",\"project\":\"https://vercel.com/example/docs\"},\"target\":\"staging\",\"project\":{\"id\":\"prj_docs\"},\"plan\":\"pro\",\"regions\":[\"iad1\"]}}"
+      }
+    },
+    {
+      "after": 40,
+      "webhook": {
+        "id": "d3",
+        "headers": {
+          "x-vercel-signature": "ee44b663236cd2f346d11bd9add0280ea068310a"
+        },
+        "body": "{\"id\":\"evt_3\",\"type\":\"deployment.succeeded\",\"createdAt\":1798027203000,\"region\":\"iad1\",\"payload\":{\"team\":{\"id\":\"team_example\"},\"user\":{\"id\":\"user_example\"},\"deployment\":{\"id\":\"dpl_a\",\"meta\":{\"githubCommitMessage\":\"Faster checkout\"},\"url\":\"shop-a.vercel.app\",\"name\":\"shop\"},\"links\":{\"deployment\":\"https://vercel.com/example/shop/a\",\"project\":\"https://vercel.com/example/shop\"},\"target\":\"production\",\"project\":{\"id\":\"prj_shop\"},\"plan\":\"pro\",\"regions\":[\"iad1\"]}}"
+      }
+    },
+    {
+      "after": 20,
+      "webhook": {
+        "id": "d4",
+        "headers": {
+          "x-vercel-signature": "d9abf846328560a69bcf74d1f7852deb74f70bbd"
+        },
+        "body": "{\"id\":\"evt_4\",\"type\":\"deployment.error\",\"createdAt\":1798027204000,\"region\":\"iad1\",\"payload\":{\"team\":{\"id\":\"team_example\"},\"user\":{\"id\":\"user_example\"},\"deployment\":{\"id\":\"dpl_b\",\"meta\":{},\"url\":\"docs-b.vercel.app\",\"name\":\"docs\"},\"links\":{\"deployment\":\"https://vercel.com/example/docs/b\",\"project\":\"https://vercel.com/example/docs\"},\"target\":\"staging\",\"project\":{\"id\":\"prj_docs\"},\"plan\":\"pro\",\"regions\":[\"iad1\"]}}"
+      }
+    },
+    {
+      "after": 60,
+      "webhook": {
+        "id": "d5",
+        "headers": {
+          "x-vercel-signature": "f36677f18aca3c297ecbce2f9d6bf4d726d00989"
+        },
+        "body": "{\"id\":\"evt_5\",\"type\":\"deployment.created\",\"createdAt\":1798027205000,\"region\":\"iad1\",\"payload\":{\"team\":{\"id\":\"team_example\"},\"user\":{\"id\":\"user_example\"},\"deployment\":{\"id\":\"dpl_c\",\"meta\":{\"githubCommitMessage\":\"Try a banner\"},\"url\":\"shop-c.vercel.app\",\"name\":\"shop\"},\"links\":{\"deployment\":\"https://vercel.com/example/shop/c\",\"project\":\"https://vercel.com/example/shop\"},\"target\":null,\"project\":{\"id\":\"prj_shop\"},\"plan\":\"pro\",\"regions\":[\"iad1\"]}}"
+      }
+    },
+    {
+      "after": 10,
+      "webhook": {
+        "id": "d6",
+        "headers": {
+          "x-vercel-signature": "410104d2a29d5b0b7f2c8f999adf68deccdc67b0"
+        },
+        "body": "{\"id\":\"evt_6\",\"type\":\"deployment.canceled\",\"createdAt\":1798027206000,\"region\":\"iad1\",\"payload\":{\"team\":{\"id\":\"team_example\"},\"user\":{\"id\":\"user_example\"},\"deployment\":{\"id\":\"dpl_c\",\"meta\":{\"githubCommitMessage\":\"Try a banner\"},\"url\":\"shop-c.vercel.app\",\"name\":\"shop\"},\"links\":{\"deployment\":\"https://vercel.com/example/shop/c\",\"project\":\"https://vercel.com/example/shop\"},\"target\":null,\"project\":{\"id\":\"prj_shop\"},\"plan\":\"pro\",\"regions\":[\"iad1\"]}}"
+      }
+    },
+    {
+      "after": 5,
+      "webhook": {
+        "id": "d7",
+        "headers": {
+          "x-vercel-signature": "6c148512a231465cbdf7c1408ce98daa80d025d0"
+        },
+        "body": "{\"id\":\"evt_7\",\"type\":\"deployment.promoted\",\"createdAt\":1798027207000,\"region\":\"iad1\",\"payload\":{\"team\":{\"id\":\"team_example\"},\"user\":{\"id\":\"user_example\"},\"deployment\":{\"id\":\"dpl_a\",\"meta\":{},\"url\":\"shop-a.vercel.app\",\"name\":\"shop\"},\"links\":{\"deployment\":\"https://vercel.com/example/shop/a\",\"project\":\"https://vercel.com/example/shop\"},\"project\":{\"id\":\"prj_shop\"},\"plan\":\"pro\",\"regions\":[\"iad1\"]}}"
+      }
+    }
+  ]
+}

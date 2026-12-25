@@ -1,0 +1,12 @@
+{
+  "title": "it is not JSON",
+  "settings": {
+    "host": "example.com"
+  },
+  "now": "2026-12-22T14:02:00Z",
+  "steps": [
+    {
+      "status": 200
+    }
+  ]
+}

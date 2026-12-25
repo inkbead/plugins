@@ -1,0 +1,13 @@
+{
+  "steps" : [
+    {
+      "problem" : "Nothing found. Check: Rating to follow",
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://lichess.org/api/user/kate"
+      }
+    }
+  ]
+}

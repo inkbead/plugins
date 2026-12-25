@@ -1,0 +1,15 @@
+{
+  "steps" : [
+    {
+      "problem" : "Request was throttled. Expected available in 1800 seconds.",
+      "request" : {
+        "query" : {
+          "hide_recent_previous" : "true",
+          "limit" : "1",
+          "mode" : "list"
+        },
+        "url" : "https://ll.thespacedevs.com/2.3.0/launches/upcoming/"
+      }
+    }
+  ]
+}

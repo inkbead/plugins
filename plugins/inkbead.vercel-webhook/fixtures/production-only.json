@@ -1,0 +1,32 @@
+{
+  "title": "the real site is built",
+  "unverified": "Written by hand. No real answer of this service has been recorded.",
+  "now": "2026-12-23T12:00:00Z",
+  "secrets": {
+    "signingSecret": "example-secret"
+  },
+  "settings": {
+    "previews": false
+  },
+  "steps": [
+    {
+      "webhook": {
+        "id": "d12",
+        "headers": {
+          "x-vercel-signature": "8dc2725035b17b78e971c90171a7f3e17867c9d9"
+        },
+        "body": "{\"id\":\"evt_12\",\"type\":\"deployment.created\",\"createdAt\":1798027212000,\"region\":\"iad1\",\"payload\":{\"team\":{\"id\":\"team_example\"},\"user\":{\"id\":\"user_example\"},\"deployment\":{\"id\":\"dpl_a\",\"meta\":{},\"url\":\"shop-a.vercel.app\",\"name\":\"shop\"},\"links\":{\"deployment\":\"https://vercel.com/example/shop/a\",\"project\":\"https://vercel.com/example/shop\"},\"target\":null,\"project\":{\"id\":\"prj_shop\"},\"plan\":\"pro\",\"regions\":[\"iad1\"]}}"
+      }
+    },
+    {
+      "after": 5,
+      "webhook": {
+        "id": "d13",
+        "headers": {
+          "x-vercel-signature": "20b5a70240746aab057c2368358ac8bd294cb955"
+        },
+        "body": "{\"id\":\"evt_13\",\"type\":\"deployment.created\",\"createdAt\":1798027213000,\"region\":\"iad1\",\"payload\":{\"team\":{\"id\":\"team_example\"},\"user\":{\"id\":\"user_example\"},\"deployment\":{\"id\":\"dpl_b\",\"meta\":{},\"url\":\"shop-b.vercel.app\",\"name\":\"shop\"},\"links\":{\"deployment\":\"https://vercel.com/example/shop/b\",\"project\":\"https://vercel.com/example/shop\"},\"target\":\"production\",\"project\":{\"id\":\"prj_shop\"},\"plan\":\"pro\",\"regions\":[\"iad1\"]}}"
+      }
+    }
+  ]
+}

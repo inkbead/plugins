@@ -1,0 +1,13 @@
+{
+  "steps" : [
+    {
+      "problem" : "Nothing found. Check: App ID",
+      "request" : {
+        "query" : {
+          "appid" : "999999999"
+        },
+        "url" : "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/"
+      }
+    }
+  ]
+}

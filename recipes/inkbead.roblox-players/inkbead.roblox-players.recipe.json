@@ -1,0 +1,140 @@
+{
+  "inkbead": "recipe",
+  "v": 1,
+  "id": "inkbead.roblox-players",
+  "name": "Players in your game",
+  "version": "1.0.2",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Games",
+  "description": "Your Roblox game: how many people play right now, and its visits.",
+  "icon": "gamecontroller.fill",
+  "settings": [
+    {
+      "key": "universeId",
+      "label": "Universe ID",
+      "type": "text",
+      "required": true,
+      "pattern": "^[0-9]+$",
+      "help": "The universe ID, not the place ID in the game's address. In the Creator Hub, point at your experience's picture → ⋯ → Copy Universe ID."
+    },
+    {
+      "key": "showInNotch",
+      "label": "Keep the count in the notch",
+      "type": "toggle",
+      "default": false
+    },
+    {
+      "key": "alertAbove",
+      "label": "Alert when players exceed",
+      "type": "number",
+      "min": 1
+    }
+  ],
+  "source": {
+    "type": "poll",
+    "url": "https://games.roblox.com/v1/games",
+    "query": {
+      "universeIds": "{{settings.universeId}}"
+    },
+    "interval": 60,
+    "minInterval": 30
+  },
+  "openHosts": [
+    "www.roblox.com"
+  ],
+  "extract": {
+    "name": "$.data[0].name",
+    "playing": {
+      "path": "$.data[0].playing",
+      "as": "number"
+    },
+    "visits": {
+      "path": "$.data[0].visits",
+      "as": "number"
+    },
+    "place": "$.data[0].rootPlaceId"
+  },
+  "widget": {
+    "id": "players",
+    "title": "{{name}}",
+    "size": "2x1",
+    "sizes": [
+      "1x1",
+      "2x1",
+      "2x2"
+    ],
+    "tint": "green",
+    "url": "https://www.roblox.com/games/{{place}}",
+    "layout": {
+      "1x1": [
+        {
+          "type": "stat",
+          "label": "Playing",
+          "value": "{{playing | compact}}"
+        }
+      ],
+      "2x1": [
+        {
+          "type": "stat",
+          "label": "Playing",
+          "value": "{{playing | compact}}"
+        },
+        {
+          "type": "text",
+          "text": "{{visits | compact}} visits"
+        }
+      ],
+      "2x2": [
+        {
+          "type": "stat",
+          "label": "Playing",
+          "value": "{{playing | compact}}"
+        },
+        {
+          "type": "text",
+          "text": "{{visits | compact}} visits"
+        },
+        {
+          "type": "chart",
+          "data": {
+            "from": "playing",
+            "window": 3600
+          }
+        }
+      ]
+    }
+  },
+  "activity": {
+    "when": "settings.showInNotch or (settings.alertAbove and playing > settings.alertAbove)",
+    "id": "players",
+    "template": "counter",
+    "title": "{{name}}",
+    "value": "{{playing | compact}}",
+    "subtitle": "{{visits | number}} visits",
+    "icon": "gamecontroller.fill",
+    "tint": "green",
+    "url": "https://www.roblox.com/games/{{place}}",
+    "history": {
+      "from": "playing",
+      "window": 3600
+    },
+    "state": "running"
+  },
+  "rules": [
+    {
+      "when": "settings.alertAbove and playing > settings.alertAbove",
+      "alert": {
+        "title": "{{name}} passed {{settings.alertAbove | number}} players"
+      },
+      "cooldown": 3600
+    },
+    {
+      "when": "playing == 0",
+      "set": {
+        "tint": "grey",
+        "status": "Empty"
+      }
+    }
+  ]
+}

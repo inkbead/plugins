@@ -1,0 +1,111 @@
+{
+  "steps" : [
+    {
+      "activities" : [
+        {
+          "history" : [
+            412
+          ],
+          "icon" : "video.fill",
+          "id" : "stream",
+          "state" : "running",
+          "status" : "YouTube live",
+          "subtitle" : "",
+          "template" : "counter",
+          "tint" : "red",
+          "title" : "Example Channel",
+          "url" : "https://www.youtube.com/watch?v=live1",
+          "value" : "412"
+        }
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "body" : "{\"live\":\"@example\"}",
+          "headers" : {
+            "Content-Type" : "application/json"
+          },
+          "method" : "POST",
+          "url" : "https://api.inkbead.app/youtube"
+        }
+      ],
+      "storage" : {
+        "due" : 1798115400000,
+        "stream" : {
+          "asOf" : "2026-12-24T09:00:00.000Z",
+          "history" : [
+            412
+          ],
+          "id" : "live1"
+        }
+      },
+      "widgets" : [
+        {
+          "id" : "viewers",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "YouTube",
+                "type" : "stat",
+                "value" : "412"
+              },
+              {
+                "text" : "viewers",
+                "type" : "text"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "YouTube viewers",
+                "type" : "stat",
+                "value" : "412"
+              },
+              {
+                "data" : [
+                  412
+                ],
+                "type" : "chart"
+              },
+              {
+                "text" : "Live now",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "YouTube viewers",
+                "type" : "stat",
+                "value" : "412"
+              },
+              {
+                "data" : [
+                  412
+                ],
+                "type" : "chart"
+              },
+              {
+                "text" : "Live now",
+                "type" : "text"
+              }
+            ]
+          },
+          "tint" : "red",
+          "title" : "YouTube live",
+          "url" : "https://www.youtube.com/watch?v=live1"
+        }
+      ]
+    }
+  ]
+}

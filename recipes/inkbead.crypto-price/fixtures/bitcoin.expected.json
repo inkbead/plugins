@@ -1,0 +1,76 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "price",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "BTC",
+                "type" : "stat",
+                "value" : "50.1K"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "BTC",
+                "type" : "stat",
+                "value" : "€50,123.97"
+              },
+              {
+                "text" : "+2.5% in 24 h",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "BTC",
+                "type" : "stat",
+                "value" : "€50,123.97"
+              },
+              {
+                "text" : "+2.5% in 24 h",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  50123.96858517856
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "green",
+          "title" : "Bitcoin",
+          "url" : "https://www.coinlore.com/coin/bitcoin"
+        }
+      },
+      "request" : {
+        "query" : {
+          "currency" : "eur",
+          "id" : "90"
+        },
+        "url" : "https://api.coinlore.net/api/v2/ticker/"
+      }
+    }
+  ]
+}

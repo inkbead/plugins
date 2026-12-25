@@ -1,0 +1,14 @@
+{
+  "settings": {
+    "package": "no-such-package-here-at-all"
+  },
+  "now": "2026-12-23T16:02:04Z",
+  "steps": [
+    {
+      "status": 404,
+      "body": {
+        "error": "package no-such-package-here-at-all not found"
+      }
+    }
+  ]
+}

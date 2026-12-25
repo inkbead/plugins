@@ -1,0 +1,170 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "downloads",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "PyPI",
+                "type" : "stat",
+                "value" : "980"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Left-Turn",
+                "type" : "stat",
+                "value" : "980"
+              },
+              {
+                "lines" : 1,
+                "text" : "downloads a week",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Left-Turn",
+                "type" : "stat",
+                "value" : "980"
+              },
+              {
+                "lines" : 1,
+                "text" : "downloads a week",
+                "type" : "text"
+              },
+              {
+                "lines" : 1,
+                "text" : "Last day: 130",
+                "type" : "text"
+              },
+              {
+                "lines" : 1,
+                "text" : "Last month: 4,100",
+                "type" : "text"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "blue",
+          "title" : "Left-Turn",
+          "url" : "https://pypi.org/project/Left-Turn/"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://pypistats.org/api/packages/left-turn/recent"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+          {
+            "icon" : "tray.and.arrow.down.fill",
+            "id" : "milestone",
+            "priority" : "high",
+            "state" : "done",
+            "status" : "1,004 a week",
+            "subtitle" : "Milestone reached",
+            "template" : "status",
+            "tint" : "blue",
+            "title" : "Left-Turn",
+            "ttl" : 60,
+            "value" : "1,004"
+          }
+        ],
+        "widget" : {
+          "id" : "downloads",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "PyPI",
+                "type" : "stat",
+                "value" : "1,004"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Left-Turn",
+                "type" : "stat",
+                "value" : "1,004"
+              },
+              {
+                "lines" : 1,
+                "text" : "downloads a week",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Left-Turn",
+                "type" : "stat",
+                "value" : "1,004"
+              },
+              {
+                "lines" : 1,
+                "text" : "downloads a week",
+                "type" : "text"
+              },
+              {
+                "lines" : 1,
+                "text" : "Last day: 171",
+                "type" : "text"
+              },
+              {
+                "lines" : 1,
+                "text" : "Last month: 4,260",
+                "type" : "text"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "blue",
+          "title" : "Left-Turn",
+          "url" : "https://pypi.org/project/Left-Turn/"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://pypistats.org/api/packages/left-turn/recent"
+      }
+    }
+  ]
+}

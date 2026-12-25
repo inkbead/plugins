@@ -1,0 +1,14 @@
+{
+  "steps" : [
+    {
+      "problem" : "The service answered 400.",
+      "request" : {
+        "query" : {
+          "lat" : "59.91",
+          "lon" : "10.75"
+        },
+        "url" : "https://api.met.no/weatherapi/locationforecast/2.0/compact"
+      }
+    }
+  ]
+}

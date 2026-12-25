@@ -1,0 +1,36 @@
+{
+  "title": "a release has no title",
+  "unverified": "A recorded answer with other names and dates.",
+  "settings": {
+    "owner": "octocat",
+    "repo": "hello-world"
+  },
+  "now": "2026-12-23T16:02:03Z",
+  "locale": "de_DE",
+  "timeZone": "Europe/Berlin",
+  "steps": [
+    {
+      "body": {
+        "id": 1001,
+        "tag_name": "pkg/core@1.9.0",
+        "name": null,
+        "draft": false,
+        "prerelease": false,
+        "published_at": "2026-12-16T01:01:08Z",
+        "html_url": "https://github.com/octocat/hello-world/releases/tag/v3.0.0"
+      }
+    },
+    {
+      "after": 1800,
+      "body": {
+        "id": 1001,
+        "tag_name": "pkg/core@2.0.0",
+        "name": null,
+        "draft": false,
+        "prerelease": false,
+        "published_at": "2026-12-23T16:02:03Z",
+        "html_url": "https://github.com/octocat/hello-world/releases/tag/v3.0.0"
+      }
+    }
+  ]
+}

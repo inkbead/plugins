@@ -1,0 +1,83 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "points",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "HN points",
+                "type" : "stat",
+                "value" : "6"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Hacker News points",
+                "type" : "stat",
+                "value" : "6"
+              },
+              {
+                "lines" : 1,
+                "text" : "Comments: 0",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Hacker News points",
+                "type" : "stat",
+                "value" : "6"
+              },
+              {
+                "lines" : 1,
+                "text" : "Comments: 0",
+                "type" : "text"
+              },
+              {
+                "lines" : 1,
+                "style" : "caption",
+                "text" : "Example Games is looking for a level designer",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  6
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "orange",
+          "title" : "Example Games is looking for a level de…",
+          "url" : "https://news.ycombinator.com/item?id=99999998"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://hacker-news.firebaseio.com/v0/item/99999998.json"
+      }
+    }
+  ]
+}

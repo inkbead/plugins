@@ -1,0 +1,13 @@
+{
+  "steps" : [
+    {
+      "problem" : "Nothing found. Check: Sensor number",
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://data.sensor.community/airrohr/v1/sensor/12346/"
+      }
+    }
+  ]
+}

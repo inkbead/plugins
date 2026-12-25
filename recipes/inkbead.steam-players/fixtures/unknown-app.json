@@ -1,0 +1,17 @@
+{
+  "title": "the game is unknown",
+  "settings": {
+    "appId": "999999999"
+  },
+  "now": "2026-12-23T15:59:37Z",
+  "steps": [
+    {
+      "status": 404,
+      "body": {
+        "response": {
+          "result": 42
+        }
+      }
+    }
+  ]
+}

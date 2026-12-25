@@ -1,0 +1,37 @@
+{
+  "title": "New order",
+  "for": "Anybody with a shop. Stripe and Shopify need no code, only their plugin",
+  "shows": "The amount beside the notch, and the number of the order.",
+  "order": 6,
+  "docs": "webhooks.md",
+  "plugins": [
+    "inkbead.stripe-sales",
+    "inkbead.shopify-orders"
+  ],
+  "card": {
+    "id": "order-1001",
+    "title": "New order",
+    "subtitle": "Order 1001",
+    "value": "$48.00",
+    "icon": "cart.fill",
+    "state": "done",
+    "ttl": 30
+  },
+  "languages": [
+    {
+      "language": "js",
+      "label": "JavaScript",
+      "code": "const order = { number: 1001, total: \"$48.00\" };\n\nawait fetch(process.env.INKBEAD_WEBHOOK_URL, {\n  method: \"POST\",\n  headers: { \"Content-Type\": \"application/json\" },\n  body: JSON.stringify({\n    id: `order-${order.number}`, title: \"New order\", value: order.total, subtitle: `Order ${order.number}`,\n    icon: \"cart.fill\", state: \"done\", ttl: 30,\n  }),\n});"
+    },
+    {
+      "language": "python",
+      "label": "Python",
+      "code": "import json, os, urllib.request\n\norder = {\"number\": 1001, \"total\": \"$48.00\"}\ncard = {\"id\": f\"order-{order['number']}\", \"title\": \"New order\", \"value\": order[\"total\"], \"subtitle\": f\"Order {order['number']}\",\n        \"icon\": \"cart.fill\", \"state\": \"done\", \"ttl\": 30}\nurllib.request.urlopen(urllib.request.Request(\n    os.environ[\"INKBEAD_WEBHOOK_URL\"], json.dumps(card).encode(),\n    {\"Content-Type\": \"application/json\", \"User-Agent\": \"my-shop/1.0\"}))"
+    },
+    {
+      "language": "sh",
+      "label": "curl",
+      "code": "curl https://in.inkbead.app/h/ink_wh_… --json '{\n  \"id\": \"order-1001\", \"title\": \"New order\", \"value\": \"$48.00\", \"subtitle\": \"Order 1001\",\n  \"icon\": \"cart.fill\", \"state\": \"done\", \"ttl\": 30\n}'"
+    }
+  ]
+}

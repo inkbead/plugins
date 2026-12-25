@@ -1,0 +1,47 @@
+{
+  "title": "it passes 100 points",
+  "unverified": "A recorded answer with other numbers.",
+  "settings": {
+    "story": "99999999",
+    "showInNotch": true,
+    "alertAbove": 100
+  },
+  "now": "2026-12-23T16:02:15Z",
+  "steps": [
+    {
+      "body": {
+        "id": 99999999,
+        "score": 61,
+        "descendants": 14,
+        "time": 1798012800,
+        "title": "I built a clock that shows the tide",
+        "type": "story",
+        "url": "https://example.com/tide-clock"
+      }
+    },
+    {
+      "after": 120,
+      "body": {
+        "id": 99999999,
+        "score": 94,
+        "descendants": 41,
+        "time": 1798012800,
+        "title": "I built a clock that shows the tide",
+        "type": "story",
+        "url": "https://example.com/tide-clock"
+      }
+    },
+    {
+      "after": 120,
+      "body": {
+        "id": 99999999,
+        "score": 104,
+        "descendants": 71,
+        "time": 1798012800,
+        "title": "I built a clock that shows the tide",
+        "type": "story",
+        "url": "https://example.com/tide-clock"
+      }
+    }
+  ]
+}

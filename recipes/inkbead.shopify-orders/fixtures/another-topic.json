@@ -1,0 +1,13 @@
+{
+  "title": "Shopify sends something else",
+  "unverified": "Written by hand: the webhook was made for another event.",
+  "now": "2026-12-22T14:02:00Z",
+  "steps": [
+    {
+      "body": {
+        "id": 1,
+        "title": "A product, because the webhook was made for the wrong event"
+      }
+    }
+  ]
+}

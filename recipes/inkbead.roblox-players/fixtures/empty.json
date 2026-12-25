@@ -1,0 +1,25 @@
+{
+  "title": "nobody is on",
+  "unverified": "Written by hand in the shape of a recorded answer.",
+  "settings": {
+    "universeId": "1234567890",
+    "showInNotch": true
+  },
+  "now": "2026-12-22T14:02:00Z",
+  "steps": [
+    {
+      "body": {
+        "data": [
+          {
+            "id": 1234567890,
+            "rootPlaceId": 13822889,
+            "name": "My Obby",
+            "playing": 0,
+            "visits": 1234567,
+            "maxPlayers": 20
+          }
+        ]
+      }
+    }
+  ]
+}

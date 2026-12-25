@@ -1,0 +1,75 @@
+{
+  "about": "Cases for the cloud alone: what ../differences.yaml lets it do otherwise, and what only it has. The steps are those of requests.json. `scopes` are the permissions of the key, all three unless a case says otherwise. {{device}} is the Mac's name.",
+  "cases": [
+    {
+      "name": "a key that may hear taps can ask with no stream open, and hears the tap later",
+      "targets": ["cloud"],
+      "steps": [
+        {"request": {"method": "POST", "path": "/activities", "body": {"id": "patient", "title": "Agent", "state": "needs_action", "actions": [{"id": "no", "label": "No"}, {"id": "ok", "label": "OK"}]}}, "expect": {"status": 200, "body": {"id": "patient", "template": "approval"}}},
+        {"stream": "s", "request": {"method": "GET", "path": "/events"}},
+        {"request": {"method": "POST", "path": "/_test/tap", "body": {"activity": "patient", "action": "ok"}}, "expect": {"status": 200}},
+        {"read": "s", "expect_events": [{"event": "action", "data": {"activity": "patient", "action": "ok", "device": "{{device}}"}}]}
+      ]
+    },
+    {
+      "name": "a key that may not hear taps is refused a button without a link",
+      "targets": ["cloud"],
+      "scopes": ["push"],
+      "steps": [
+        {"request": {"method": "POST", "path": "/activities", "body": {"title": "Agent", "state": "needs_action", "actions": [{"id": "ok", "label": "OK"}]}}, "expect": {"status": 422, "body": {"error": {"code": "no_delivery_route", "field": "actions[0]"}}}},
+        {"request": {"method": "POST", "path": "/activities", "body": {"title": "Order", "actions": [{"id": "open", "label": "Open", "url": "https://example.com/1042"}]}}, "expect": {"status": 200}}
+      ]
+    },
+    {
+      "name": "Inkbead-Hold means nothing",
+      "targets": ["cloud"],
+      "steps": [
+        {"request": {"method": "POST", "path": "/activities", "headers": {"Inkbead-Hold": "s_nobody"}, "body": {"id": "build", "title": "Build"}}, "expect": {"status": 200, "body": {"state": "running", "warnings": []}}},
+        {"request": {"method": "GET", "path": "/activities/build"}, "expect": {"status": 200, "body": {"state": "running", "device": "{{device}}"}}}
+      ]
+    },
+    {
+      "name": "a JSON body is read whatever its content type says",
+      "targets": ["cloud"],
+      "steps": [
+        {"request": {"method": "POST", "path": "/activities", "headers": {"Content-Type": "text/plain"}, "raw_body": "{\"title\":\"Hi\"}"}, "expect": {"status": 200, "body": {"id": "hi"}}}
+      ]
+    },
+    {
+      "name": "device chooses a Mac, and results says what happened there",
+      "targets": ["cloud"],
+      "steps": [
+        {"request": {"method": "GET", "path": "/devices"}, "expect": {"status": 200, "body": {"devices": [{"slug": "{{device}}", "online": true}]}}},
+        {"request": {"method": "POST", "path": "/activities", "body": {"title": "Here", "device": "{{device}}"}}, "expect": {"status": 200, "body": {"id": "here", "results": [{"device": "{{device}}", "status": "delivered"}]}}},
+        {"request": {"method": "GET", "path": "/activities"}, "expect": {"status": 200, "body": {"activities": [{"id": "here", "device": "{{device}}"}]}}},
+        {"request": {"method": "POST", "path": "/activities", "body": {"title": "There", "device": "nobodys-mac"}}, "expect": {"status": 403, "body": {"error": {"code": "forbidden", "reason": "device"}}}}
+      ]
+    },
+    {
+      "name": "each permission opens its own doors",
+      "targets": ["cloud"],
+      "scopes": ["push"],
+      "steps": [
+        {"request": {"method": "GET", "path": "/activities"}, "expect": {"status": 403, "body": {"error": {"code": "forbidden", "reason": "scope"}}}},
+        {"request": {"method": "GET", "path": "/events"}, "expect": {"status": 403, "body": {"error": {"reason": "scope"}}}},
+        {"request": {"method": "GET", "path": "/devices"}, "expect": {"status": 200}}
+      ]
+    },
+    {
+      "name": "a missing key is 401, and so is a local token",
+      "targets": ["cloud"],
+      "steps": [
+        {"request": {"method": "GET", "path": "/activities", "auth": false}, "expect": {"status": 401, "body": {"error": {"code": "unauthorised"}}, "headers": {"www-authenticate": "Bearer"}}},
+        {"request": {"method": "GET", "path": "/activities", "auth": false, "headers": {"Authorization": "Bearer ink_local_000000000000000000000000000000000000"}}, "expect": {"status": 401}}
+      ]
+    },
+    {
+      "name": "what belongs to the app is not there",
+      "targets": ["cloud"],
+      "steps": [
+        {"request": {"method": "GET", "path": "/sources"}, "expect": {"status": 404, "body": {"error": {"code": "not_found"}}}},
+        {"request": {"method": "GET", "path": "/tokens"}, "expect": {"status": 404}}
+      ]
+    }
+  ]
+}

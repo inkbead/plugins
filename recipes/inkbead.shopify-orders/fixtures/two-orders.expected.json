@@ -1,0 +1,58 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+          {
+            "icon" : "cart",
+            "id" : "order-1001",
+            "state" : "done",
+            "status" : "$199.00",
+            "subtitle" : "Order 1001",
+            "template" : "status",
+            "tint" : "green",
+            "title" : "New order",
+            "ttl" : 30,
+            "value" : "$199.00"
+          }
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ]
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+          {
+            "icon" : "cart",
+            "id" : "order-1002",
+            "state" : "done",
+            "status" : "€12.50",
+            "subtitle" : "Order 1002",
+            "template" : "status",
+            "tint" : "green",
+            "title" : "New order",
+            "ttl" : 30,
+            "value" : "€12.50"
+          }
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ]
+      }
+    }
+  ]
+}

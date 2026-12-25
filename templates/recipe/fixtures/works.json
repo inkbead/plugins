@@ -1,0 +1,7 @@
+{
+  "now": "2026-12-23T12:00:00Z",
+  "steps": [
+    { "body": { "name": "swift", "full_name": "swiftlang/swift", "html_url": "https://github.com/swiftlang/swift", "stargazers_count": 70765 } },
+    { "after": 300, "body": { "name": "swift", "full_name": "swiftlang/swift", "html_url": "https://github.com/swiftlang/swift", "stargazers_count": 70766 } }
+  ]
+}

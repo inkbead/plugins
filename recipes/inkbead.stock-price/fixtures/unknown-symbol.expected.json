@@ -1,0 +1,48 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "price",
+          "layout" : [
+            {
+              "label" : "NOPE",
+              "type" : "stat",
+              "value" : "–"
+            },
+            {
+              "text" : "No price found",
+              "type" : "text"
+            }
+          ],
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "grey",
+          "title" : "NOPE"
+        }
+      },
+      "request" : {
+        "query" : {
+          "symbol" : "NOPE"
+        },
+        "url" : "https://finnhub.io/api/v1/quote"
+      }
+    }
+  ]
+}

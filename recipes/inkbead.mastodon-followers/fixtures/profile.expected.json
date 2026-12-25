@@ -1,0 +1,81 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "followers",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Mastodon",
+                "type" : "stat",
+                "value" : "3,150"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Mastodon followers",
+                "type" : "stat",
+                "value" : "3,150"
+              },
+              {
+                "lines" : 1,
+                "text" : "@kate",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Mastodon followers",
+                "type" : "stat",
+                "value" : "3,150"
+              },
+              {
+                "lines" : 1,
+                "text" : "@kate",
+                "type" : "text"
+              },
+              {
+                "lines" : 1,
+                "text" : "Posts: 640",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  3150
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "indigo",
+          "title" : "kate"
+        }
+      },
+      "request" : {
+        "query" : {
+          "acct" : "kate"
+        },
+        "url" : "https://social.example.com/api/v1/accounts/lookup"
+      }
+    }
+  ]
+}

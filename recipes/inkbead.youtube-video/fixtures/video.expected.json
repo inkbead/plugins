@@ -1,0 +1,400 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+          {
+            "history" : [
+              18342
+            ],
+            "icon" : "eye.fill",
+            "id" : "views",
+            "state" : "running",
+            "status" : "YouTube views",
+            "subtitle" : "Likes: 1,204 · Comments: 96",
+            "template" : "counter",
+            "tint" : "red",
+            "title" : "How I built it",
+            "url" : "https://www.youtube.com/watch?v=aaaaaaaaaaa",
+            "value" : "18.3K"
+          }
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "views",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "YouTube",
+                "type" : "stat",
+                "value" : "18.3K"
+              },
+              {
+                "text" : "views",
+                "type" : "text"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "YouTube views",
+                "type" : "stat",
+                "value" : "18.3K"
+              },
+              {
+                "lines" : 1,
+                "text" : "How I built it",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "YouTube views",
+                "type" : "stat",
+                "value" : "18.3K"
+              },
+              {
+                "lines" : 1,
+                "text" : "How I built it",
+                "type" : "text"
+              },
+              {
+                "lines" : 1,
+                "text" : "Likes: 1,204",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  18342
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "red",
+          "title" : "How I built it",
+          "url" : "https://www.youtube.com/watch?v=aaaaaaaaaaa"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.inkbead.app/youtube"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+          {
+            "history" : [
+              18342,
+              18367
+            ],
+            "icon" : "eye.fill",
+            "id" : "views",
+            "state" : "running",
+            "status" : "YouTube views",
+            "subtitle" : "Likes: 1,206 · Comments: 96",
+            "template" : "counter",
+            "tint" : "red",
+            "title" : "How I built it",
+            "url" : "https://www.youtube.com/watch?v=aaaaaaaaaaa",
+            "value" : "18.4K"
+          }
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "views",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "YouTube",
+                "type" : "stat",
+                "value" : "18.4K"
+              },
+              {
+                "text" : "views",
+                "type" : "text"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "YouTube views",
+                "type" : "stat",
+                "value" : "18.4K"
+              },
+              {
+                "lines" : 1,
+                "text" : "How I built it",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "YouTube views",
+                "type" : "stat",
+                "value" : "18.4K"
+              },
+              {
+                "lines" : 1,
+                "text" : "How I built it",
+                "type" : "text"
+              },
+              {
+                "lines" : 1,
+                "text" : "Likes: 1,206",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  18342,
+                  18367
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "red",
+          "title" : "How I built it",
+          "url" : "https://www.youtube.com/watch?v=aaaaaaaaaaa"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.inkbead.app/youtube"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+          {
+            "history" : [
+              18342,
+              18367,
+              18421
+            ],
+            "icon" : "eye.fill",
+            "id" : "views",
+            "state" : "running",
+            "status" : "YouTube views",
+            "subtitle" : "Likes: 1,209 · Comments: 96",
+            "template" : "counter",
+            "tint" : "red",
+            "title" : "How I built it",
+            "url" : "https://www.youtube.com/watch?v=aaaaaaaaaaa",
+            "value" : "18.4K"
+          }
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "views",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "YouTube",
+                "type" : "stat",
+                "value" : "18.4K"
+              },
+              {
+                "text" : "views",
+                "type" : "text"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "YouTube views",
+                "type" : "stat",
+                "value" : "18.4K"
+              },
+              {
+                "lines" : 1,
+                "text" : "How I built it",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "YouTube views",
+                "type" : "stat",
+                "value" : "18.4K"
+              },
+              {
+                "lines" : 1,
+                "text" : "How I built it",
+                "type" : "text"
+              },
+              {
+                "lines" : 1,
+                "text" : "Likes: 1,209",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  18342,
+                  18367,
+                  18421
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "red",
+          "title" : "How I built it",
+          "url" : "https://www.youtube.com/watch?v=aaaaaaaaaaa"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.inkbead.app/youtube"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+          {
+            "history" : [
+              18342,
+              18367,
+              18421,
+              18503
+            ],
+            "icon" : "eye.fill",
+            "id" : "views",
+            "state" : "running",
+            "status" : "YouTube views",
+            "subtitle" : "Likes: 1,215 · Comments: 96",
+            "template" : "counter",
+            "tint" : "red",
+            "title" : "How I built it",
+            "url" : "https://www.youtube.com/watch?v=aaaaaaaaaaa",
+            "value" : "18.5K"
+          }
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "views",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "YouTube",
+                "type" : "stat",
+                "value" : "18.5K"
+              },
+              {
+                "text" : "views",
+                "type" : "text"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "YouTube views",
+                "type" : "stat",
+                "value" : "18.5K"
+              },
+              {
+                "lines" : 1,
+                "text" : "How I built it",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "YouTube views",
+                "type" : "stat",
+                "value" : "18.5K"
+              },
+              {
+                "lines" : 1,
+                "text" : "How I built it",
+                "type" : "text"
+              },
+              {
+                "lines" : 1,
+                "text" : "Likes: 1,215",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  18342,
+                  18367,
+                  18421,
+                  18503
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "red",
+          "title" : "How I built it",
+          "url" : "https://www.youtube.com/watch?v=aaaaaaaaaaa"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.inkbead.app/youtube"
+      }
+    }
+  ]
+}

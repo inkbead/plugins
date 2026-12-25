@@ -1,0 +1,23 @@
+{
+  "title": "the invite is for a group chat",
+  "unverified": "Written from Discord's documentation: the invite of a group chat has no server.",
+  "settings": {
+    "invite": "example"
+  },
+  "now": "2026-12-23T16:02:15Z",
+  "steps": [
+    {
+      "body": {
+        "type": 1,
+        "code": "example",
+        "expires_at": null,
+        "channel": {
+          "id": "100000000000000002",
+          "type": 3,
+          "name": null
+        },
+        "approximate_member_count": 4
+      }
+    }
+  ]
+}

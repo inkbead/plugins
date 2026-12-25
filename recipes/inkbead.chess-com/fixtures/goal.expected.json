@@ -1,0 +1,184 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "rating",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Chess",
+                "type" : "stat",
+                "value" : "1194"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Chess.com",
+                "type" : "stat",
+                "value" : "1194"
+              },
+              {
+                "lines" : 1,
+                "text" : "kate",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "kate",
+                "type" : "stat",
+                "value" : "1194"
+              },
+              {
+                "items" : [
+                  {
+                    "title" : "Rapid",
+                    "value" : "1194"
+                  },
+                  {
+                    "title" : "Blitz",
+                    "value" : "–"
+                  },
+                  {
+                    "title" : "Bullet",
+                    "value" : "–"
+                  },
+                  {
+                    "title" : "Daily",
+                    "value" : "–"
+                  }
+                ],
+                "max_rows" : 4,
+                "type" : "list"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "green",
+          "title" : "kate",
+          "url" : "https://www.chess.com/member/kate"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.chess.com/pub/player/kate/stats"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+          {
+            "icon" : "checkerboard.rectangle",
+            "id" : "goal",
+            "priority" : "high",
+            "state" : "done",
+            "status" : "1202",
+            "subtitle" : "Goal reached on Chess.com",
+            "template" : "status",
+            "tint" : "green",
+            "title" : "kate",
+            "ttl" : 60,
+            "value" : "1202"
+          }
+        ],
+        "widget" : {
+          "id" : "rating",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Chess",
+                "type" : "stat",
+                "value" : "1202"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Chess.com",
+                "type" : "stat",
+                "value" : "1202"
+              },
+              {
+                "lines" : 1,
+                "text" : "kate",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "kate",
+                "type" : "stat",
+                "value" : "1202"
+              },
+              {
+                "items" : [
+                  {
+                    "title" : "Rapid",
+                    "value" : "1202"
+                  },
+                  {
+                    "title" : "Blitz",
+                    "value" : "–"
+                  },
+                  {
+                    "title" : "Bullet",
+                    "value" : "–"
+                  },
+                  {
+                    "title" : "Daily",
+                    "value" : "–"
+                  }
+                ],
+                "max_rows" : 4,
+                "type" : "list"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "green",
+          "title" : "kate",
+          "url" : "https://www.chess.com/member/kate"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.chess.com/pub/player/kate/stats"
+      }
+    }
+  ]
+}

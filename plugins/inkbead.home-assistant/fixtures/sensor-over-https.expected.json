@@ -1,0 +1,48 @@
+{
+  "steps" : [
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "headers" : {
+            "Authorization" : "Bearer {{secrets.token}}"
+          },
+          "method" : "GET",
+          "url" : "https://home.example.com/api/states/sensor.living_room"
+        }
+      ],
+      "storage" : {
+
+      },
+      "widgets" : [
+        {
+          "id" : "entity",
+          "layout" : [
+            {
+              "label" : "Living room",
+              "type" : "stat",
+              "value" : "21.4 °C"
+            }
+          ],
+          "tint" : "grey",
+          "title" : "Living room"
+        }
+      ]
+    }
+  ]
+}

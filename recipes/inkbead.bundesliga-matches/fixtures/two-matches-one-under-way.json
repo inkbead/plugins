@@ -1,0 +1,46 @@
+{
+  "title": "a match is on",
+  "unverified": "A recorded answer with another date.",
+  "settings": {
+    "club": "16"
+  },
+  "now": "2026-12-23T16:10:00Z",
+  "steps": [
+    {
+      "body": [
+        {
+          "matchID": 83283,
+          "matchDateTimeUTC": "2026-12-23T15:30:00Z",
+          "leagueName": "1. Fußball-Bundesliga 2026/2027",
+          "matchIsFinished": false,
+          "team1": {
+            "teamId": 16,
+            "teamName": "VfB Stuttgart",
+            "shortName": "Stuttgart"
+          },
+          "team2": {
+            "teamId": 95,
+            "teamName": "FC Augsburg",
+            "shortName": "Augsburg"
+          }
+        },
+        {
+          "matchID": 83292,
+          "matchDateTimeUTC": "2027-01-12T17:30:00Z",
+          "leagueName": "1. Fußball-Bundesliga 2026/2027",
+          "matchIsFinished": false,
+          "team1": {
+            "teamId": 1635,
+            "teamName": "RB Leipzig",
+            "shortName": "Leipzig"
+          },
+          "team2": {
+            "teamId": 16,
+            "teamName": "VfB Stuttgart",
+            "shortName": "Stuttgart"
+          }
+        }
+      ]
+    }
+  ]
+}

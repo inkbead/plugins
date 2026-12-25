@@ -1,0 +1,245 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "subs",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "YouTube",
+                "type" : "stat",
+                "value" : "14,900"
+              },
+              {
+                "text" : "subs",
+                "type" : "text"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "YouTube subscribers",
+                "type" : "stat",
+                "value" : "14,900"
+              },
+              {
+                "text" : "3.1M views",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "YouTube subscribers",
+                "type" : "stat",
+                "value" : "14,900"
+              },
+              {
+                "text" : "3.1M views",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  14900
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "red",
+          "title" : "My Channel",
+          "url" : "https://www.youtube.com/channel/UCabcdefghijklmnopqrstuv"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.inkbead.app/youtube"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+          {
+            "icon" : "person.fill.badge.plus",
+            "id" : "milestone",
+            "priority" : "high",
+            "state" : "done",
+            "status" : "YouTube subs",
+            "subtitle" : "Milestone reached on YouTube",
+            "template" : "status",
+            "tint" : "red",
+            "title" : "My Channel",
+            "ttl" : 60,
+            "url" : "https://www.youtube.com/channel/UCabcdefghijklmnopqrstuv",
+            "value" : "15,000"
+          }
+        ],
+        "widget" : {
+          "id" : "subs",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "YouTube",
+                "type" : "stat",
+                "value" : "15,000"
+              },
+              {
+                "text" : "subs",
+                "type" : "text"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "YouTube subscribers",
+                "type" : "stat",
+                "value" : "15,000"
+              },
+              {
+                "text" : "3.1M views",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "YouTube subscribers",
+                "type" : "stat",
+                "value" : "15,000"
+              },
+              {
+                "text" : "3.1M views",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  14900,
+                  15000
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "red",
+          "title" : "My Channel",
+          "url" : "https://www.youtube.com/channel/UCabcdefghijklmnopqrstuv"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.inkbead.app/youtube"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "subs",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "YouTube",
+                "type" : "stat",
+                "value" : "15,100"
+              },
+              {
+                "text" : "subs",
+                "type" : "text"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "YouTube subscribers",
+                "type" : "stat",
+                "value" : "15,100"
+              },
+              {
+                "text" : "3.1M views",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "YouTube subscribers",
+                "type" : "stat",
+                "value" : "15,100"
+              },
+              {
+                "text" : "3.1M views",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  14900,
+                  15000,
+                  15100
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "red",
+          "title" : "My Channel",
+          "url" : "https://www.youtube.com/channel/UCabcdefghijklmnopqrstuv"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.inkbead.app/youtube"
+      }
+    }
+  ]
+}

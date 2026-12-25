@@ -1,0 +1,15 @@
+{
+  "title": "the place is refused",
+  "unverified": "Recorded for a latitude of 590.91, which the settings do not allow.",
+  "settings": {
+    "place": "Oslo",
+    "lat": 59.91,
+    "lon": 10.75
+  },
+  "now": "2026-12-23T16:05:45Z",
+  "steps": [
+    {
+      "status": 400
+    }
+  ]
+}

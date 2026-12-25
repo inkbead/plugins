@@ -1,0 +1,22 @@
+{
+  "title": "the sign-in is refused",
+  "unverified": "Written by hand. No real answer of this service has been recorded.",
+  "now": "2026-12-23T12:00:00Z",
+  "secrets": {
+    "oauth": "example-token"
+  },
+  "steps": [
+    {
+      "responses": [
+        {
+          "url": "https://id.twitch.tv/oauth2/validate",
+          "status": 401,
+          "body": {
+            "status": 401,
+            "message": "invalid access token"
+          }
+        }
+      ]
+    }
+  ]
+}

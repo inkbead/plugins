@@ -1,0 +1,30 @@
+{
+  "title": "people are on",
+  "unverified": "A recorded answer with another name and other numbers.",
+  "settings": {
+    "address": "play.example.net",
+    "showInNotch": true
+  },
+  "now": "2026-12-23T16:02:24Z",
+  "steps": [
+    {
+      "body": {
+        "ip": "203.0.113.7",
+        "port": 25565,
+        "hostname": "play.example.net",
+        "online": true,
+        "version": "1.21",
+        "players": {
+          "online": 860,
+          "max": 2000
+        },
+        "motd": {
+          "clean": [
+            "A quiet world for builders",
+            "Open to everybody"
+          ]
+        }
+      }
+    }
+  ]
+}

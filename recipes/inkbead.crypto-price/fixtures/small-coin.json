@@ -1,0 +1,29 @@
+{
+  "title": "a coin costs very little",
+  "unverified": "An invented coin. CoinLore's documentation shows small prices like this one, and null for a number that is missing.",
+  "settings": {
+    "coin": "999999"
+  },
+  "now": "2026-12-24T14:02:00Z",
+  "locale": "de_DE",
+  "steps": [
+    {
+      "body": {
+        "data": [
+          {
+            "id": "999999",
+            "symbol": "TINY",
+            "name": "Tiny Coin",
+            "nameid": "tiny-coin",
+            "percent_change_24h": null,
+            "price": "1.234e-5"
+          }
+        ],
+        "meta": {
+          "synced_at": "2026-12-24T14:01:12Z",
+          "currency": "USD"
+        }
+      }
+    }
+  ]
+}

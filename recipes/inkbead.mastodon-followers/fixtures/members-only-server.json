@@ -1,0 +1,17 @@
+{
+  "title": "the server is closed to others",
+  "unverified": "Written by hand.",
+  "settings": {
+    "user": "kate",
+    "host": "social.example.com"
+  },
+  "now": "2026-12-23T16:02:14Z",
+  "steps": [
+    {
+      "status": 422,
+      "body": {
+        "error": "This method requires an authenticated user"
+      }
+    }
+  ]
+}

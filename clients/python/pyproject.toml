@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inkbead"
+version = "1.0.0"
+description = "Live activities for the notch of a Mac, from Python"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "The Inkbead authors" }]
+classifiers = ["Typing :: Typed"]
+
+[project.urls]
+Documentation = "https://inkbead.app/docs/client-libraries"
+Source = "https://github.com/inkbead/plugins"
+Issues = "https://github.com/inkbead/plugins/issues"
+
+[tool.setuptools]
+packages = ["inkbead"]
+
+[tool.setuptools.package-data]
+inkbead = ["py.typed"]

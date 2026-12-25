@@ -1,0 +1,65 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "matches",
+          "layout" : [
+            {
+              "label" : "Kick-off",
+              "type" : "stat",
+              "value" : "40m ago"
+            },
+            {
+              "lines" : 1,
+              "style" : "caption",
+              "text" : "Stuttgart – Augsburg",
+              "type" : "text"
+            },
+            {
+              "lines" : 1,
+              "text" : "At 3:30 PM",
+              "type" : "text"
+            },
+            {
+              "items" : [
+                {
+                  "title" : "Leipzig – Stuttgart",
+                  "value" : "in 2w"
+                }
+              ],
+              "max_rows" : 1,
+              "type" : "list"
+            }
+          ],
+          "size" : "2x1",
+          "sizes" : [
+            "2x1",
+            "2x2",
+            "4x2"
+          ],
+          "tint" : "green",
+          "title" : "Next matches"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.openligadb.de/getmatchesbyteamid/16/0/6"
+      }
+    }
+  ]
+}

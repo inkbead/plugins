@@ -1,0 +1,275 @@
+{
+  "steps" : [
+    {
+      "activities" : [
+        {
+          "icon" : "creditcard",
+          "id" : "sale-pi_1",
+          "sensitive" : true,
+          "state" : "done",
+          "status" : "$49.00",
+          "subtitle" : "Yearly plan",
+          "template" : "status",
+          "tint" : "green",
+          "title" : "Sale",
+          "ttl" : 20,
+          "url" : "https://dashboard.stripe.com/payments/pi_1",
+          "value" : "$49.00"
+        }
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+
+      ],
+      "storage" : {
+        "today" : {
+          "count" : 1,
+          "day" : "Tue Dec 22 2026",
+          "totals" : {
+            "usd" : 4900
+          }
+        }
+      },
+      "widgets" : [
+        {
+          "id" : "today",
+          "layout" : [
+            {
+              "label" : "Sales on Dec 22",
+              "type" : "stat",
+              "value" : "$49.00"
+            },
+            {
+              "text" : "1 sale",
+              "type" : "text"
+            }
+          ],
+          "refresh" : 86400,
+          "sensitive" : true,
+          "tint" : "green",
+          "title" : "Sales"
+        }
+      ]
+    },
+    {
+      "activities" : [
+        {
+          "icon" : "creditcard",
+          "id" : "sale-pi_2",
+          "sensitive" : true,
+          "state" : "done",
+          "status" : "$1,234.50",
+          "template" : "status",
+          "tint" : "green",
+          "title" : "Sale",
+          "ttl" : 20,
+          "url" : "https://dashboard.stripe.com/payments/pi_2",
+          "value" : "$1,234.50"
+        }
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+
+      ],
+      "storage" : {
+        "today" : {
+          "count" : 2,
+          "day" : "Tue Dec 22 2026",
+          "totals" : {
+            "usd" : 128350
+          }
+        }
+      },
+      "widgets" : [
+        {
+          "id" : "today",
+          "layout" : [
+            {
+              "label" : "Sales on Dec 22",
+              "type" : "stat",
+              "value" : "$1,283.50"
+            },
+            {
+              "text" : "2 sales",
+              "type" : "text"
+            }
+          ],
+          "refresh" : 86400,
+          "sensitive" : true,
+          "tint" : "green",
+          "title" : "Sales"
+        }
+      ]
+    },
+    {
+      "activities" : [
+        {
+          "icon" : "creditcard",
+          "id" : "sale-pi_3",
+          "sensitive" : true,
+          "state" : "done",
+          "status" : "¥1,500",
+          "template" : "status",
+          "tint" : "green",
+          "title" : "Sale",
+          "ttl" : 20,
+          "url" : "https://dashboard.stripe.com/payments/pi_3",
+          "value" : "¥1,500"
+        }
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+
+      ],
+      "storage" : {
+        "today" : {
+          "count" : 3,
+          "day" : "Tue Dec 22 2026",
+          "totals" : {
+            "jpy" : 1500,
+            "usd" : 128350
+          }
+        }
+      },
+      "widgets" : [
+        {
+          "id" : "today",
+          "layout" : [
+            {
+              "label" : "Sales on Dec 22",
+              "type" : "stat",
+              "value" : "¥1,500"
+            },
+            {
+              "text" : "3 sales · $1,283.50",
+              "type" : "text"
+            }
+          ],
+          "refresh" : 86400,
+          "sensitive" : true,
+          "tint" : "green",
+          "title" : "Sales"
+        }
+      ]
+    },
+    {
+      "activities" : [
+        {
+          "icon" : "creditcard",
+          "id" : "sale-pi_4",
+          "sensitive" : true,
+          "state" : "done",
+          "status" : "CHF 25.00",
+          "template" : "status",
+          "tint" : "green",
+          "title" : "Test sale",
+          "ttl" : 20,
+          "url" : "https://dashboard.stripe.com/test/payments/pi_4",
+          "value" : "CHF 25.00"
+        }
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+
+      ],
+      "storage" : {
+        "today" : {
+          "count" : 3,
+          "day" : "Tue Dec 22 2026",
+          "totals" : {
+            "jpy" : 1500,
+            "usd" : 128350
+          }
+        }
+      },
+      "widgets" : [
+
+      ]
+    },
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+        [
+          "info",
+          "Nothing to do for payment_intent.created"
+        ]
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+
+      ],
+      "storage" : {
+        "today" : {
+          "count" : 3,
+          "day" : "Tue Dec 22 2026",
+          "totals" : {
+            "jpy" : 1500,
+            "usd" : 128350
+          }
+        }
+      },
+      "widgets" : [
+
+      ]
+    }
+  ]
+}

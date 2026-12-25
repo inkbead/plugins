@@ -1,0 +1,13 @@
+{
+  "steps" : [
+    {
+      "problem" : "This is not a channel. Type its @name or paste its link from YouTube.",
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.inkbead.app/youtube"
+      }
+    }
+  ]
+}

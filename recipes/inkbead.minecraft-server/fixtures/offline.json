@@ -1,0 +1,23 @@
+{
+  "title": "it is offline",
+  "settings": {
+    "address": "offline.example.com",
+    "showInNotch": true
+  },
+  "now": "2026-12-23T16:02:24Z",
+  "locale": "de_DE",
+  "timeZone": "Europe/Berlin",
+  "steps": [
+    {
+      "body": {
+        "ip": "127.0.0.1",
+        "port": 25565,
+        "debug": {
+          "ping": false
+        },
+        "hostname": "offline.example.com",
+        "online": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "title": "people are playing",
+  "unverified": "A recorded answer with another name and other numbers.",
+  "settings": {
+    "appId": "480",
+    "label": "Example Game"
+  },
+  "now": "2026-12-23T15:59:36Z",
+  "steps": [
+    {
+      "body": {
+        "response": {
+          "player_count": 34600,
+          "result": 1
+        }
+      }
+    }
+  ]
+}

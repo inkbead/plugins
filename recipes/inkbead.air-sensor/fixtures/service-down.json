@@ -1,0 +1,30 @@
+{
+  "unverified": "The failure is written by hand.",
+  "settings": {
+    "sensor": "12345"
+  },
+  "now": "2026-12-23T16:07:03Z",
+  "steps": [
+    {
+      "body": [
+        {
+          "timestamp": "2026-12-23 16:04:47",
+          "sensordatavalues": [
+            {
+              "value": "18.60",
+              "value_type": "P1"
+            },
+            {
+              "value": "9.95",
+              "value_type": "P2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "after": 600,
+      "status": 502
+    }
+  ]
+}

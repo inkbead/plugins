@@ -1,0 +1,19 @@
+{
+  "settings": {
+    "universeId": "1"
+  },
+  "now": "2026-12-23T15:59:35Z",
+  "steps": [
+    {
+      "status": 404,
+      "body": {
+        "errors": [
+          {
+            "code": 2,
+            "message": "The requested universe does not exist."
+          }
+        ]
+      }
+    }
+  ]
+}

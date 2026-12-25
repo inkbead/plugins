@@ -1,0 +1,94 @@
+{
+  "inkbead": "recipe",
+  "v": 1,
+  "id": "inkbead.github-releases",
+  "name": "GitHub releases",
+  "version": "1.0.2",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Developer",
+  "description": "The newest release of one public GitHub repository, and a card when the next one is out.",
+  "icon": "shippingbox.fill",
+  "settings": [
+    {
+      "key": "owner",
+      "label": "Owner",
+      "type": "text",
+      "required": true,
+      "placeholder": "octocat",
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "help": "The first part of the address: github.com/owner/repository."
+    },
+    {
+      "key": "repo",
+      "label": "Repository with a release",
+      "type": "text",
+      "required": true,
+      "placeholder": "hello-world",
+      "pattern": "^[A-Za-z0-9._-]+$",
+      "help": "The second part of the address. Only public repositories work. One without a release, or with only tags or pre-releases, has nothing to show here yet."
+    },
+    {
+      "key": "tell",
+      "label": "Show a card for a new release",
+      "type": "toggle",
+      "default": true
+    }
+  ],
+  "source": {
+    "type": "poll",
+    "url": "https://api.github.com/repos/{{settings.owner}}/{{settings.repo}}/releases/latest",
+    "interval": 1800,
+    "minInterval": 300
+  },
+  "openHosts": [
+    "github.com"
+  ],
+  "extract": {
+    "tag": "$.tag_name",
+    "published": "$.published_at"
+  },
+  "widget": {
+    "id": "release",
+    "title": "{{settings.repo}}",
+    "size": "2x1",
+    "sizes": [
+      "1x1",
+      "2x1"
+    ],
+    "tint": "purple",
+    "url": "https://github.com/{{settings.owner}}/{{settings.repo}}/releases/latest",
+    "layout": [
+      {
+        "type": "stat",
+        "label": "{{settings.repo}}",
+        "value": "{{tag | truncate:12}}"
+      },
+      {
+        "type": "text",
+        "text": "{{published | relative}}",
+        "lines": 1
+      }
+    ]
+  },
+  "rules": [
+    {
+      "when": "settings.tell and prev.tag and tag != prev.tag",
+      "push": {
+        "id": "release",
+        "template": "status",
+        "title": "{{settings.repo}}",
+        "subtitle": "New release",
+        "value": "{{tag}}",
+        "status": "{{tag}}",
+        "icon": "shippingbox.fill",
+        "tint": "purple",
+        "state": "done",
+        "priority": "high",
+        "ttl": 600,
+        "url": "https://github.com/{{settings.owner}}/{{settings.repo}}/releases/tag/{{tag}}"
+      },
+      "cooldown": 0
+    }
+  ]
+}

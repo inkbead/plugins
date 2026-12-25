@@ -1,0 +1,13 @@
+{
+  "steps" : [
+    {
+      "problem" : "Nothing found. Check: Story number",
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://hacker-news.firebaseio.com/v0/item/2921983.json"
+      }
+    }
+  ]
+}

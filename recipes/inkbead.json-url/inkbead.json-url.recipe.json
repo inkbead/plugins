@@ -1,0 +1,208 @@
+{
+  "inkbead": "recipe",
+  "v": 1,
+  "id": "inkbead.json-url",
+  "name": "Any JSON URL",
+  "version": "1.0.1",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Developer",
+  "description": "Shows one value from any address that answers with JSON.",
+  "icon": "curlybraces",
+  "settings": [
+    {
+      "key": "host",
+      "label": "Host",
+      "type": "host",
+      "required": true,
+      "placeholder": "api.example.com",
+      "help": "Only the host name, without https://."
+    },
+    {
+      "key": "address",
+      "label": "Path",
+      "type": "text",
+      "placeholder": "v1/stats?range=day",
+      "help": "Everything after the first slash."
+    },
+    {
+      "key": "valuePath",
+      "label": "Path to the value",
+      "type": "text",
+      "required": true,
+      "default": "$.value",
+      "pattern": "^\\$.*$",
+      "help": "Where the value is in the answer, such as $.data[0].count."
+    },
+    {
+      "key": "label",
+      "label": "Label",
+      "type": "text",
+      "default": "Value"
+    },
+    {
+      "key": "showInNotch",
+      "label": "Keep the value in the notch",
+      "type": "toggle",
+      "default": false
+    }
+  ],
+  "secrets": [
+    {
+      "key": "authorization",
+      "label": "Authorization header",
+      "required": false,
+      "help": "Only if the address needs one, such as Bearer followed by your token."
+    }
+  ],
+  "source": {
+    "type": "poll",
+    "url": "https://{{settings.host}}/{{settings.address}}",
+    "headers": {
+      "Authorization": "{{secrets.authorization}}"
+    },
+    "interval": 60
+  },
+  "extract": {
+    "value": "{{settings.valuePath}}"
+  },
+  "widget": {
+    "id": "value",
+    "title": "{{settings.host}}",
+    "size": "2x1",
+    "sizes": [
+      "1x1",
+      "2x1",
+      "2x2"
+    ],
+    "tint": "accent",
+    "layout": {
+      "1x1": [
+        {
+          "type": "stat",
+          "label": "{{settings.label}}",
+          "value": "{{value | compact | truncate:12}}"
+        }
+      ],
+      "2x1": [
+        {
+          "type": "text",
+          "text": "{{settings.label}}",
+          "style": "caption",
+          "lines": 1
+        },
+        {
+          "type": "text",
+          "text": "{{value}}",
+          "style": "title",
+          "lines": 2
+        }
+      ],
+      "2x2": [
+        {
+          "type": "text",
+          "text": "{{settings.label}}",
+          "style": "caption",
+          "lines": 1
+        },
+        {
+          "type": "text",
+          "text": "{{value}}",
+          "style": "title",
+          "lines": 2
+        }
+      ]
+    }
+  },
+  "activity": {
+    "when": "settings.showInNotch",
+    "id": "value",
+    "template": "counter",
+    "title": "{{settings.label}}",
+    "value": "{{value | compact | truncate:12}}",
+    "icon": "curlybraces",
+    "history": {
+      "from": "value",
+      "window": 3600
+    },
+    "state": "running"
+  },
+  "rules": [
+    {
+      "when": "value > -1000000 and value < 10000000",
+      "set": {
+        "layout": {
+          "2x1": [
+            {
+              "type": "stat",
+              "label": "{{settings.label}}",
+              "value": "{{value | number}}"
+            },
+            {
+              "type": "text",
+              "text": "{{settings.host}}",
+              "lines": 1
+            }
+          ],
+          "2x2": [
+            {
+              "type": "stat",
+              "label": "{{settings.label}}",
+              "value": "{{value | number}}"
+            },
+            {
+              "type": "text",
+              "text": "{{settings.host}}",
+              "lines": 1
+            },
+            {
+              "type": "chart",
+              "data": {
+                "from": "value",
+                "window": 3600
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "when": "value <= -1000000 or value >= 10000000",
+      "set": {
+        "layout": {
+          "2x1": [
+            {
+              "type": "stat",
+              "label": "{{settings.label}}",
+              "value": "{{value | compact}}"
+            },
+            {
+              "type": "text",
+              "text": "{{settings.host}}",
+              "lines": 1
+            }
+          ],
+          "2x2": [
+            {
+              "type": "stat",
+              "label": "{{settings.label}}",
+              "value": "{{value | compact}}"
+            },
+            {
+              "type": "text",
+              "text": "{{settings.host}}",
+              "lines": 1
+            },
+            {
+              "type": "chart",
+              "data": {
+                "from": "value",
+                "window": 3600
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "price",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "ACME",
+                "type" : "stat",
+                "value" : "101"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "ACME",
+                "type" : "stat",
+                "value" : "$101.31"
+              },
+              {
+                "text" : "-2% today",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "ACME",
+                "type" : "stat",
+                "value" : "$101.31"
+              },
+              {
+                "text" : "-2% today",
+                "type" : "text"
+              },
+              {
+                "text" : "$98.80 to $103.82",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  101.31
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "red",
+          "title" : "ACME"
+        }
+      },
+      "request" : {
+        "query" : {
+          "symbol" : "ACME"
+        },
+        "url" : "https://finnhub.io/api/v1/quote"
+      }
+    }
+  ]
+}

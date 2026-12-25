@@ -1,0 +1,171 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "followers",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Mastodon",
+                "type" : "stat",
+                "value" : "499"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Mastodon followers",
+                "type" : "stat",
+                "value" : "499"
+              },
+              {
+                "lines" : 1,
+                "text" : "@kate",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Mastodon followers",
+                "type" : "stat",
+                "value" : "499"
+              },
+              {
+                "lines" : 1,
+                "text" : "@kate",
+                "type" : "text"
+              },
+              {
+                "lines" : 1,
+                "text" : "Posts: 31",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  499
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "indigo",
+          "title" : "kate"
+        }
+      },
+      "request" : {
+        "query" : {
+          "acct" : "kate"
+        },
+        "url" : "https://social.example.com/api/v1/accounts/lookup"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+          {
+            "icon" : "at.circle.fill",
+            "id" : "milestone",
+            "priority" : "high",
+            "state" : "done",
+            "status" : "500 followers",
+            "subtitle" : "Milestone reached",
+            "template" : "status",
+            "tint" : "indigo",
+            "title" : "@kate",
+            "ttl" : 60,
+            "value" : "500"
+          }
+        ],
+        "widget" : {
+          "id" : "followers",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Mastodon",
+                "type" : "stat",
+                "value" : "500"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Mastodon followers",
+                "type" : "stat",
+                "value" : "500"
+              },
+              {
+                "lines" : 1,
+                "text" : "@kate",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Mastodon followers",
+                "type" : "stat",
+                "value" : "500"
+              },
+              {
+                "lines" : 1,
+                "text" : "@kate",
+                "type" : "text"
+              },
+              {
+                "lines" : 1,
+                "text" : "Posts: 31",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  499,
+                  500
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "indigo",
+          "title" : "kate"
+        }
+      },
+      "request" : {
+        "query" : {
+          "acct" : "kate"
+        },
+        "url" : "https://social.example.com/api/v1/accounts/lookup"
+      }
+    }
+  ]
+}

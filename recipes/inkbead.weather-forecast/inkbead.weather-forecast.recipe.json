@@ -1,0 +1,245 @@
+{
+  "inkbead": "recipe",
+  "v": 1,
+  "id": "inkbead.weather-forecast",
+  "name": "Weather forecast",
+  "version": "1.1.1",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Home",
+  "description": "Temperature, rain and wind now and over the next two days, from the Norwegian Meteorological Institute. In Celsius.",
+  "icon": "cloud.sun.fill",
+  "settings": [
+    {
+      "key": "place",
+      "label": "Name of the place",
+      "type": "text",
+      "required": true,
+      "placeholder": "Oslo",
+      "help": "Only a label for the widget."
+    },
+    {
+      "key": "lat",
+      "label": "Latitude",
+      "type": "number",
+      "required": true,
+      "min": -90,
+      "max": 90,
+      "placeholder": "59.91",
+      "help": "On google.com/maps, right-click the place. The menu starts with two numbers: this is the first one."
+    },
+    {
+      "key": "lon",
+      "label": "Longitude",
+      "type": "number",
+      "required": true,
+      "min": -180,
+      "max": 180,
+      "placeholder": "10.75",
+      "help": "Only the second of the two numbers. A click in that menu copies both, so delete the first one and the comma."
+    },
+    {
+      "key": "tell",
+      "label": "Tell me before rain or snow",
+      "type": "toggle",
+      "default": false,
+      "help": "An alert a few hours ahead, and a card in the notch, from 0.2 mm in an hour."
+    }
+  ],
+  "source": {
+    "type": "poll",
+    "url": "https://api.met.no/weatherapi/locationforecast/2.0/compact",
+    "query": {
+      "lat": "{{settings.lat | round:2}}",
+      "lon": "{{settings.lon | round:2}}"
+    },
+    "interval": 12000,
+    "minInterval": 12000
+  },
+  "openHosts": [
+    "www.yr.no"
+  ],
+  "extract": {
+    "temp": {
+      "path": "$.properties.timeseries[0].data.instant.details.air_temperature",
+      "as": "number"
+    },
+    "wind": {
+      "path": "$.properties.timeseries[0].data.instant.details.wind_speed",
+      "as": "number"
+    },
+    "rain": {
+      "path": "$.properties.timeseries[?@.data.next_1_hours].data.next_1_hours.details.precipitation_amount",
+      "as": "number",
+      "default": 0
+    },
+    "at": {
+      "path": "$.properties.timeseries[?@.data.next_1_hours].time",
+      "default": null
+    },
+    "wet": {
+      "path": "$.properties.timeseries[?@.data.next_1_hours.details.precipitation_amount >= 0.2].data.next_1_hours.details.precipitation_amount",
+      "as": "number",
+      "default": null
+    },
+    "wetAt": {
+      "path": "$.properties.timeseries[?@.data.next_1_hours.details.precipitation_amount >= 0.2].time",
+      "default": null
+    },
+    "at4": {
+      "path": "$.properties.timeseries[4].time",
+      "default": null
+    },
+    "temps": "$.properties.timeseries[?@.data.next_1_hours][*].instant.details.air_temperature",
+    "temp3": {
+      "path": "$.properties.timeseries[3].data.instant.details.air_temperature",
+      "as": "number",
+      "default": null
+    },
+    "at3": {
+      "path": "$.properties.timeseries[3].time",
+      "default": null
+    },
+    "temp6": {
+      "path": "$.properties.timeseries[6].data.instant.details.air_temperature",
+      "as": "number",
+      "default": null
+    },
+    "at6": {
+      "path": "$.properties.timeseries[6].time",
+      "default": null
+    },
+    "temp12": {
+      "path": "$.properties.timeseries[12].data.instant.details.air_temperature",
+      "as": "number",
+      "default": null
+    },
+    "at12": {
+      "path": "$.properties.timeseries[12].time",
+      "default": null
+    }
+  },
+  "widget": {
+    "id": "forecast",
+    "title": "{{settings.place}}",
+    "size": "2x2",
+    "sizes": [
+      "1x1",
+      "2x1",
+      "2x2",
+      "4x2"
+    ],
+    "tint": "cyan",
+    "url": "https://www.yr.no/en/forecast/daily-table/{{settings.lat | round:2}},{{settings.lon | round:2}}",
+    "layout": {
+      "1x1": [
+        {
+          "type": "stat",
+          "label": "{{settings.place}}",
+          "value": "{{temp | round:0}}°"
+        }
+      ],
+      "2x1": [
+        {
+          "type": "stat",
+          "label": "{{settings.place}}",
+          "value": "{{temp | round:0}}°"
+        },
+        {
+          "type": "text",
+          "text": "{{rain}} mm at {{at | time}}",
+          "lines": 1
+        }
+      ],
+      "2x2": [
+        {
+          "type": "stat",
+          "label": "{{settings.place}}",
+          "value": "{{temp | round:0}}°"
+        },
+        {
+          "type": "text",
+          "text": "{{rain}} mm at {{at | time}}",
+          "lines": 1
+        },
+        {
+          "type": "text",
+          "text": "Wind: {{wind}} m/s",
+          "lines": 1
+        },
+        {
+          "type": "chart",
+          "data": "{{temps}}"
+        }
+      ],
+      "4x2": [
+        {
+          "type": "row",
+          "items": [
+            {
+              "type": "stat",
+              "label": "{{settings.place}}",
+              "value": "{{temp | round:0}}°"
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "title": "{{at3 | time | default:'–'}}",
+                  "value": "{{temp3 | round:0 | default:'–'}}°"
+                },
+                {
+                  "title": "{{at6 | time | default:'–'}}",
+                  "value": "{{temp6 | round:0 | default:'–'}}°"
+                },
+                {
+                  "title": "{{at12 | time | default:'–'}}",
+                  "value": "{{temp12 | round:0 | default:'–'}}°"
+                }
+              ],
+              "max_rows": 3
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "{{rain}} mm at {{at | time}} · Wind: {{wind}} m/s",
+          "lines": 1
+        },
+        {
+          "type": "chart",
+          "data": "{{temps}}"
+        }
+      ]
+    }
+  },
+  "activity": {
+    "when": "settings.tell and wetAt <= at4",
+    "id": "rain",
+    "template": "status",
+    "title": "{{settings.place}}",
+    "status": "{{wet}} mm",
+    "subtitle": "from {{wetAt | time}}",
+    "value": "{{wet}} mm",
+    "icon": "cloud.rain.fill",
+    "tint": "blue",
+    "url": "https://www.yr.no/en/forecast/daily-table/{{settings.lat | round:2}},{{settings.lon | round:2}}",
+    "state": "running"
+  },
+  "rules": [
+    {
+      "when": "temp <= 0",
+      "set": {
+        "icon": "cloud.snow.fill"
+      }
+    },
+    {
+      "when": "settings.tell and wetAt <= at4 and prev.at4 and not (prev.wetAt <= prev.at4)",
+      "alert": {
+        "title": "Rain or snow soon in {{settings.place}}",
+        "body": "{{wet}} mm from {{wetAt | time}}"
+      },
+      "cooldown": 3600
+    }
+  ]
+}

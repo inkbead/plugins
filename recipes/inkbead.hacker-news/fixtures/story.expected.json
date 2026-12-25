@@ -1,0 +1,97 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+          {
+            "history" : [
+              104
+            ],
+            "icon" : "y.square.fill",
+            "id" : "story",
+            "state" : "running",
+            "status" : "Points",
+            "subtitle" : "Comments: 71",
+            "template" : "counter",
+            "tint" : "orange",
+            "title" : "I built a clock that shows the tide",
+            "url" : "https://news.ycombinator.com/item?id=99999999",
+            "value" : "104"
+          }
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "points",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "HN points",
+                "type" : "stat",
+                "value" : "104"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Hacker News points",
+                "type" : "stat",
+                "value" : "104"
+              },
+              {
+                "lines" : 1,
+                "text" : "Comments: 71",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Hacker News points",
+                "type" : "stat",
+                "value" : "104"
+              },
+              {
+                "lines" : 1,
+                "text" : "Comments: 71",
+                "type" : "text"
+              },
+              {
+                "lines" : 1,
+                "style" : "caption",
+                "text" : "I built a clock that shows the tide",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  104
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "orange",
+          "title" : "I built a clock that shows the tide",
+          "url" : "https://news.ycombinator.com/item?id=99999999"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://hacker-news.firebaseio.com/v0/item/99999999.json"
+      }
+    }
+  ]
+}

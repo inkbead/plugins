@@ -1,0 +1,79 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "subs",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "YouTube",
+                "type" : "stat",
+                "value" : "0"
+              },
+              {
+                "text" : "subs",
+                "type" : "text"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "YouTube subscribers",
+                "type" : "stat",
+                "value" : "0"
+              },
+              {
+                "text" : "0 views",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "YouTube subscribers",
+                "type" : "stat",
+                "value" : "0"
+              },
+              {
+                "text" : "0 views",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  0
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "red",
+          "title" : "My Channel",
+          "url" : "https://www.youtube.com/channel/UCabcdefghijklmnopqrstuv"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.inkbead.app/youtube"
+      }
+    }
+  ]
+}

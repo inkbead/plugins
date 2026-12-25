@@ -1,0 +1,25 @@
+{
+  "title": "people are online",
+  "unverified": "A recorded answer with another name and other numbers.",
+  "settings": {
+    "invite": "paper-robots",
+    "showInNotch": true
+  },
+  "now": "2026-12-23T16:02:15Z",
+  "steps": [
+    {
+      "body": {
+        "type": 0,
+        "code": "paper-robots",
+        "expires_at": null,
+        "guild": {
+          "id": "100000000000000001",
+          "name": "Paper Robots",
+          "vanity_url_code": "paper-robots"
+        },
+        "approximate_member_count": 8400,
+        "approximate_presence_count": 1260
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "title": "you reach 1,600",
+  "unverified": "A recorded answer with another name and other numbers.",
+  "settings": {
+    "player": "kate",
+    "goal": 1600
+  },
+  "now": "2026-12-23T16:02:25Z",
+  "steps": [
+    {
+      "body": {
+        "id": "kate",
+        "username": "kate",
+        "perfs": {
+          "bullet": {
+            "games": 0,
+            "rating": 1500,
+            "rd": 500,
+            "prog": 0,
+            "prov": true
+          },
+          "classical": {
+            "games": 0,
+            "rating": 1500,
+            "rd": 500,
+            "prog": 0,
+            "prov": true
+          },
+          "blitz": {
+            "games": 61,
+            "rating": 1596,
+            "rd": 60,
+            "prog": 12
+          },
+          "rapid": {
+            "games": 14,
+            "rating": 1587,
+            "rd": 90,
+            "prog": 0
+          }
+        }
+      }
+    },
+    {
+      "after": 900,
+      "body": {
+        "id": "kate",
+        "username": "kate",
+        "perfs": {
+          "bullet": {
+            "games": 0,
+            "rating": 1500,
+            "rd": 500,
+            "prog": 0,
+            "prov": true
+          },
+          "classical": {
+            "games": 0,
+            "rating": 1500,
+            "rd": 500,
+            "prog": 0,
+            "prov": true
+          },
+          "blitz": {
+            "games": 61,
+            "rating": 1603,
+            "rd": 60,
+            "prog": 12
+          },
+          "rapid": {
+            "games": 14,
+            "rating": 1587,
+            "rd": 90,
+            "prog": 0
+          }
+        }
+      }
+    }
+  ]
+}

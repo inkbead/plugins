@@ -1,0 +1,53 @@
+{
+  "steps" : [
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "threw: Twitch answered 503",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "headers" : {
+            "Authorization" : "Bearer example-token",
+            "Client-Id" : "exampleclientid"
+          },
+          "method" : "GET",
+          "url" : "https://api.twitch.tv/helix/channels/followers?broadcaster_id=1001&first=20"
+        },
+        {
+          "headers" : {
+            "Authorization" : "Bearer example-token",
+            "Client-Id" : "exampleclientid"
+          },
+          "method" : "GET",
+          "url" : "https://api.twitch.tv/helix/streams?user_id=1001"
+        },
+        {
+          "headers" : {
+            "Authorization" : "OAuth example-token"
+          },
+          "method" : "GET",
+          "url" : "https://id.twitch.tv/oauth2/validate"
+        }
+      ],
+      "storage" : {
+
+      },
+      "widgets" : [
+
+      ]
+    }
+  ]
+}

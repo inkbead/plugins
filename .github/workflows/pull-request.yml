@@ -1,0 +1,79 @@
+# Checks a pull request. Anyone can open one, so this has no secret and no rights, and plugins are held against the
+# checker of the branch they want to go to, not their own. Only git and the runner's Node are used, but for the job "types",
+# so there is no other action to trust. A pull request that changes .github changes this file too: read those lines before all others.
+name: Pull request
+on: pull_request
+
+permissions: {}
+
+concurrency:
+  group: pull-request-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # The tools need Node 24, and the runner's own may be older. It carries several, so nothing has to be fetched.
+      - name: Use the newest Node of this runner
+        run: ls -d "$RUNNER_TOOL_CACHE"/node/*/x64/bin | sort -V | tail -n 1 >> "$GITHUB_PATH"
+
+      - name: Get the repository before and after
+        run: |
+          git init --quiet kit
+          git -C kit fetch --quiet --depth 2 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_SHA"
+          git -C kit worktree add --quiet --detach ../base "$GITHUB_SHA^1"
+          git -C kit worktree add --quiet --detach ../pr "$GITHUB_SHA"
+          node --version
+
+      - name: Check what changed
+        env:
+          # Whoever works from a fork may only add plugins under their own name.
+          BY: ${{ github.event.pull_request.head.repo.full_name != github.repository && github.event.pull_request.user.login || '' }}
+        run: node base/tools/gallery/check.mjs pr --base base --by "$BY"
+
+      - name: Test the tools and build the gallery, unsigned
+        run: |
+          node pr/tools/schema/build.mjs --check
+          node --test pr/tools/*/test/*.test.mjs pr/templates/*.test.mjs
+          node pr/tools/gallery/build.mjs --out "$RUNNER_TEMP/gallery"
+
+  # Strangers copy our own plugins and the templates, so what an editor says about them has to be nothing. deno has the
+  # TypeScript compiler in it and comes from npm, the only thing here that is fetched: hence a job of its own.
+  types:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Use the newest Node of this runner
+        run: ls -d "$RUNNER_TOOL_CACHE"/node/*/x64/bin | sort -V | tail -n 1 >> "$GITHUB_PATH"
+
+      - name: Get the repository
+        run: |
+          git init --quiet kit
+          git -C kit fetch --quiet --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_SHA"
+          git -C kit checkout --quiet FETCH_HEAD
+
+      - name: Check the types
+        run: |
+          npm install --global --no-fund --no-audit deno@2.8.0
+          node kit/plugin-types/check.mjs kit/plugins/inkbead.* kit/templates/*
+
+  # Only the app runs a plugin's JavaScript as the app does. This takes the released one, whose address and team are in
+  # gallery/gallery.json of the branch they want to go to, and tests what changed in it. No secret and no rights here either.
+  app:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - name: Use the newest Node of this runner
+        run: ls -d "$RUNNER_TOOL_CACHE"/node/*/arm64/bin | sort -V | tail -n 1 >> "$GITHUB_PATH"
+
+      - name: Get the repository before and after
+        run: |
+          git init --quiet kit
+          git -C kit fetch --quiet --depth 2 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_SHA"
+          git -C kit worktree add --quiet --detach ../base "$GITHUB_SHA^1"
+          git -C kit worktree add --quiet --detach ../pr "$GITHUB_SHA"
+
+      - name: Run what changed in the released app
+        run: node base/tools/gallery/app.mjs pr --base base

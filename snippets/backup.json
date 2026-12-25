@@ -1,0 +1,25 @@
+{
+  "title": "Backup",
+  "for": "Anybody who copies files to another disk or to a server",
+  "shows": "How many of the files are copied, and when it is done.",
+  "order": 2,
+  "docs": "command-line.md",
+  "card": {
+    "id": "backup",
+    "title": "Backup",
+    "value": "64%",
+    "progress": 0.64
+  },
+  "languages": [
+    {
+      "language": "sh",
+      "label": "rsync",
+      "code": "rsync -a --progress ~/Documents/ /Volumes/Backup/Documents/ |\n  inkbead pipe \"Backup\" --regex 'to-check=(?<cur>\\d+)/(?<total>\\d+)'"
+    },
+    {
+      "language": "sh",
+      "label": "Any script",
+      "code": "inkbead run --title \"Backup\" --alert-on-fail -- ./backup.sh"
+    }
+  ]
+}

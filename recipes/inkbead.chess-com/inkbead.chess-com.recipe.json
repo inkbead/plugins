@@ -1,0 +1,171 @@
+{
+  "inkbead": "recipe",
+  "v": 1,
+  "id": "inkbead.chess-com",
+  "name": "Chess rating",
+  "version": "1.0.2",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Games",
+  "description": "Chess.com: the ratings of one player, and a card when you reach your goal.",
+  "icon": "checkerboard.rectangle",
+  "settings": [
+    {
+      "key": "player",
+      "label": "Player",
+      "type": "text",
+      "required": true,
+      "placeholder": "kate",
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "help": "The name in the address of the profile: chess.com/member/yourname."
+    },
+    {
+      "key": "game",
+      "label": "Rating to follow",
+      "type": "select",
+      "default": "$.chess_rapid.last.rating",
+      "options": [
+        {
+          "value": "$.chess_rapid.last.rating",
+          "label": "Rapid"
+        },
+        {
+          "value": "$.chess_blitz.last.rating",
+          "label": "Blitz"
+        },
+        {
+          "value": "$.chess_bullet.last.rating",
+          "label": "Bullet"
+        },
+        {
+          "value": "$.chess_daily.last.rating",
+          "label": "Daily"
+        }
+      ],
+      "help": "The one that the small widget and the goal are about. \"Nothing found\" means that the player has no rated games of this kind: choose another."
+    },
+    {
+      "key": "goal",
+      "label": "Celebrate at",
+      "type": "number",
+      "min": 1,
+      "help": "A card opens when the rating reaches this number. Empty means never."
+    }
+  ],
+  "source": {
+    "type": "poll",
+    "url": "https://api.chess.com/pub/player/{{settings.player | lower}}/stats",
+    "interval": 3600,
+    "minInterval": 1800
+  },
+  "openHosts": [
+    "www.chess.com"
+  ],
+  "extract": {
+    "rating": {
+      "path": "{{settings.game}}",
+      "as": "number"
+    },
+    "rapid": {
+      "path": "$.chess_rapid.last.rating",
+      "as": "number",
+      "default": null
+    },
+    "blitz": {
+      "path": "$.chess_blitz.last.rating",
+      "as": "number",
+      "default": null
+    },
+    "bullet": {
+      "path": "$.chess_bullet.last.rating",
+      "as": "number",
+      "default": null
+    },
+    "daily": {
+      "path": "$.chess_daily.last.rating",
+      "as": "number",
+      "default": null
+    }
+  },
+  "widget": {
+    "id": "rating",
+    "title": "{{settings.player}}",
+    "size": "2x1",
+    "sizes": [
+      "1x1",
+      "2x1",
+      "2x2"
+    ],
+    "tint": "green",
+    "url": "https://www.chess.com/member/{{settings.player}}",
+    "layout": {
+      "1x1": [
+        {
+          "type": "stat",
+          "label": "Chess",
+          "value": "{{rating}}"
+        }
+      ],
+      "2x1": [
+        {
+          "type": "stat",
+          "label": "Chess.com",
+          "value": "{{rating}}"
+        },
+        {
+          "type": "text",
+          "text": "{{settings.player}}",
+          "lines": 1
+        }
+      ],
+      "2x2": [
+        {
+          "type": "stat",
+          "label": "{{settings.player}}",
+          "value": "{{rating}}"
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "title": "Rapid",
+              "value": "{{rapid | default:'–'}}"
+            },
+            {
+              "title": "Blitz",
+              "value": "{{blitz | default:'–'}}"
+            },
+            {
+              "title": "Bullet",
+              "value": "{{bullet | default:'–'}}"
+            },
+            {
+              "title": "Daily",
+              "value": "{{daily | default:'–'}}"
+            }
+          ],
+          "max_rows": 4
+        }
+      ]
+    }
+  },
+  "rules": [
+    {
+      "when": "settings.goal and prev.rating < settings.goal and rating >= settings.goal",
+      "push": {
+        "id": "goal",
+        "template": "status",
+        "title": "{{settings.player}}",
+        "subtitle": "Goal reached on Chess.com",
+        "value": "{{rating}}",
+        "status": "{{rating}}",
+        "icon": "checkerboard.rectangle",
+        "tint": "green",
+        "state": "done",
+        "priority": "high",
+        "ttl": 60
+      },
+      "cooldown": 86400
+    }
+  ]
+}

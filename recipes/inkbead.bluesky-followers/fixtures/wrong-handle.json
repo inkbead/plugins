@@ -1,0 +1,16 @@
+{
+  "title": "the handle is wrong",
+  "settings": {
+    "handle": "nobody.example.com"
+  },
+  "now": "2026-12-23T16:02:05Z",
+  "steps": [
+    {
+      "status": 400,
+      "body": {
+        "error": "InvalidRequest",
+        "message": "Profile not found"
+      }
+    }
+  ]
+}

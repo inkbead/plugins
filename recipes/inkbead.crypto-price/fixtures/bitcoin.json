@@ -1,0 +1,27 @@
+{
+  "title": "nothing special happens",
+  "settings": {
+    "currency": "eur"
+  },
+  "now": "2026-12-24T18:23:51Z",
+  "steps": [
+    {
+      "body": {
+        "data": [
+          {
+            "id": "90",
+            "symbol": "BTC",
+            "name": "Bitcoin",
+            "nameid": "bitcoin",
+            "percent_change_24h": "2.51213988519894",
+            "price": "50123.96858517856"
+          }
+        ],
+        "meta": {
+          "synced_at": "2026-12-24T18:23:01Z",
+          "currency": "EUR"
+        }
+      }
+    }
+  ]
+}

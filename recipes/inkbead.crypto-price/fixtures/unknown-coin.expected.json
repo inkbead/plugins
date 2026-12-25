@@ -1,0 +1,14 @@
+{
+  "steps" : [
+    {
+      "problem" : "Coin not found. Check: Coin number, Currency",
+      "request" : {
+        "query" : {
+          "currency" : "usd",
+          "id" : "999999999"
+        },
+        "url" : "https://api.coinlore.net/api/v2/ticker/"
+      }
+    }
+  ]
+}

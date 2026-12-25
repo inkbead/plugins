@@ -1,0 +1,14 @@
+{
+  "id": "your-name.my-plugin",
+  "name": "My plugin",
+  "version": "1.0.0",
+  "description": "What is at the top of Hacker News, and how many points it has.",
+  "author": "your-name",
+  "licence": "MIT",
+  "category": "Developer",
+  "icon": "newspaper",
+  "refresh": 300,
+  "network": { "allowedHosts": ["hacker-news.firebaseio.com"], "openHosts": ["news.ycombinator.com"] },
+  "widgets": [{ "id": "stories", "name": "Top stories", "sizes": ["2x2", "4x2"] }],
+  "settings": [{ "key": "count", "label": "Stories on the widget", "type": "slider", "min": 1, "max": 6, "step": 1, "default": 3 }]
+}

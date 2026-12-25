@@ -1,0 +1,21 @@
+{
+  "title": "Scheduled job",
+  "for": "Anybody with a job that runs at night",
+  "shows": "That it is running, how long it took and whether it worked.",
+  "order": 8,
+  "docs": "command-line.md",
+  "card": {
+    "id": "nightly-job",
+    "title": "Nightly job",
+    "subtitle": "12 min 40 s",
+    "status": "Done",
+    "state": "done"
+  },
+  "languages": [
+    {
+      "language": "cron",
+      "label": "crontab",
+      "code": "0 3 * * * /usr/local/bin/inkbead run --title \"Nightly job\" --tail 3 -- ~/job.sh"
+    }
+  ]
+}

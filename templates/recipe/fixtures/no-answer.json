@@ -1,0 +1,8 @@
+{
+  "now": "2026-12-23T12:00:00Z",
+  "settings": { "repository": "no-such-repository" },
+  "steps": [
+    { "status": 404, "body": { "message": "Not Found", "documentation_url": "https://docs.github.com/rest/repos/repos#get-a-repository", "status": "404" } },
+    { "after": 300, "status": 0 }
+  ]
+}

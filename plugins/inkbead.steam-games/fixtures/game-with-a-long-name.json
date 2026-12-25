@@ -1,0 +1,13 @@
+{
+  "title": "a game has a long name",
+  "unverified": "A recorded answer with an invented game and another number.",
+  "now": "2026-12-22T12:00:00Z",
+  "settings": { "games": ["5678 Harbour Lights: The Long Way Home Part 🚢 Two"] },
+  "steps": [
+    {
+      "responses": [
+        { "url": "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=5678", "status": 200, "body": { "response": { "player_count": 640, "result": 1 } } }
+      ]
+    }
+  ]
+}

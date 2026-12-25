@@ -1,0 +1,81 @@
+{
+  "title": "you have played",
+  "unverified": "A recorded answer with another name and other numbers.",
+  "settings": {
+    "player": "kate"
+  },
+  "now": "2026-12-23T16:02:24Z",
+  "steps": [
+    {
+      "body": {
+        "chess_daily": {
+          "last": {
+            "rating": 1420,
+            "date": 1798035672,
+            "rd": 65
+          },
+          "best": {
+            "rating": 1475,
+            "date": 1256228875,
+            "game": "https://www.chess.com/game/daily/26087202"
+          },
+          "record": {
+            "win": 64,
+            "loss": 58,
+            "draw": 9
+          }
+        },
+        "chess_rapid": {
+          "last": {
+            "rating": 1360,
+            "date": 1794242268
+          },
+          "best": {
+            "rating": 1360,
+            "date": 1647475349,
+            "game": "https://www.chess.com/game/live/41213397731"
+          },
+          "record": {
+            "win": 27,
+            "loss": 12,
+            "draw": 1
+          }
+        },
+        "chess_bullet": {
+          "last": {
+            "rating": 1180,
+            "date": 1794498230,
+            "rd": 97
+          },
+          "best": {
+            "rating": 1245,
+            "date": 1298134178,
+            "game": "https://www.chess.com/game/live/85305696"
+          },
+          "record": {
+            "win": 210,
+            "loss": 195,
+            "draw": 12
+          }
+        },
+        "chess_blitz": {
+          "last": {
+            "rating": 1290,
+            "date": 1739572600,
+            "rd": 140
+          },
+          "best": {
+            "rating": 1330,
+            "date": 1685654255,
+            "game": "https://www.chess.com/game/live/36029338373"
+          },
+          "record": {
+            "win": 120,
+            "loss": 104,
+            "draw": 33
+          }
+        }
+      }
+    }
+  ]
+}

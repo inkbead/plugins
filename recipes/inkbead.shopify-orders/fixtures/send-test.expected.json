@@ -1,0 +1,31 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+          {
+            "icon" : "cart",
+            "id" : "order-1234",
+            "state" : "done",
+            "status" : "404,95 $",
+            "subtitle" : "Order 1234",
+            "template" : "status",
+            "tint" : "green",
+            "title" : "Test order",
+            "ttl" : 30,
+            "value" : "404,95 $"
+          }
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ]
+      }
+    }
+  ]
+}

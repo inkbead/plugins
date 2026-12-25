@@ -1,0 +1,17 @@
+{
+  "settings": {
+    "owner": "octocat",
+    "repo": "no-such-repository"
+  },
+  "now": "2026-12-23T16:02:03Z",
+  "steps": [
+    {
+      "status": 404,
+      "body": {
+        "message": "Not Found",
+        "documentation_url": "https://docs.github.com/rest/repos/repos#get-a-repository",
+        "status": "404"
+      }
+    }
+  ]
+}

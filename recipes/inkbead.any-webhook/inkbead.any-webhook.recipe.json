@@ -1,0 +1,26 @@
+{
+  "inkbead": "recipe",
+  "v": 1,
+  "id": "inkbead.any-webhook",
+  "name": "Any webhook",
+  "version": "1.0.1",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Developer",
+  "description": "A card for every webhook of a service that has no plugin of its own.",
+  "icon": "bolt.horizontal.circle",
+  "settings": [
+    { "key": "titleAt", "label": "Title", "type": "text", "required": true, "placeholder": "$.event.name", "pattern": "\\$.*", "help": "Where the title is in the JSON that the service sends, such as $.event.name." },
+    { "key": "textAt", "label": "Text", "type": "text", "placeholder": "$.message", "pattern": "\\$.*", "help": "Where the text is, such as $.message." },
+    { "key": "valueAt", "label": "Value", "type": "text", "placeholder": "$.total.amount", "pattern": "\\$.*", "help": "Where a number or a short word for the closed island is, such as $.total.amount. Without one it says New." },
+    { "key": "idAt", "label": "ID", "type": "text", "placeholder": "$.id", "pattern": "\\$.*", "help": "Where the ID is, such as $.id. Webhooks with the same ID change the same card. Without one there is a single card." }
+  ],
+  "source": { "type": "webhook", "verify": { "scheme": "none" } },
+  "extract": {
+    "title": { "path": "{{settings.titleAt}}", "as": "text" },
+    "text": { "path": "{{settings.textAt}}", "as": "text", "default": null },
+    "value": { "path": "{{settings.valueAt}}", "as": "text", "default": "New" },
+    "id": { "path": "{{settings.idAt}}", "as": "text", "default": null }
+  },
+  "activity": { "id": "hook-{{id}}", "template": "status", "title": "{{title}}", "subtitle": "{{text}}", "value": "{{value}}", "status": "{{value}}", "icon": "bolt.horizontal.circle", "state": "running", "ttl": 20 }
+}

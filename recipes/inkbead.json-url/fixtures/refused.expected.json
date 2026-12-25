@@ -1,0 +1,13 @@
+{
+  "steps" : [
+    {
+      "problem" : "Bad credentials",
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.example.com/v1/stats"
+      }
+    }
+  ]
+}

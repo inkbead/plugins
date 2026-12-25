@@ -1,0 +1,64 @@
+{
+  "steps" : [
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "threw: Hacker News answered 503",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "method" : "GET",
+          "url" : "https://hacker-news.firebaseio.com/v0/topstories.json"
+        }
+      ],
+      "storage" : {
+
+      },
+      "widgets" : [
+
+      ]
+    },
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "threw: NetworkError: the fixture's request failed",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "method" : "GET",
+          "url" : "https://hacker-news.firebaseio.com/v0/topstories.json"
+        }
+      ],
+      "storage" : {
+
+      },
+      "widgets" : [
+
+      ]
+    }
+  ]
+}

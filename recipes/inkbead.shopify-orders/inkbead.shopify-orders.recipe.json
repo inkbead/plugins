@@ -1,0 +1,60 @@
+{
+  "inkbead": "recipe",
+  "v": 1,
+  "id": "inkbead.shopify-orders",
+  "name": "New orders",
+  "version": "1.0.1",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Business",
+  "description": "Your Shopify store: a card for each new order, from a webhook.",
+  "icon": "cart",
+  "secrets": [
+    {
+      "key": "clientSecret",
+      "label": "Signing secret",
+      "required": true,
+      "help": "Shopify admin, Settings, Notifications, Webhooks shows it under the list. For a webhook made by an app it is the app's client secret."
+    }
+  ],
+  "source": {
+    "type": "webhook",
+    "verify": {
+      "scheme": "shopify",
+      "secret": "clientSecret"
+    }
+  },
+  "extract": {
+    "order": "$.order_number",
+    "total": {
+      "path": "$.total_price",
+      "as": "number"
+    },
+    "currency": "$.currency",
+    "test": {
+      "path": "$.test",
+      "as": "bool",
+      "default": false
+    }
+  },
+  "activity": {
+    "id": "order-{{order}}",
+    "template": "status",
+    "title": "New order",
+    "subtitle": "Order {{order}}",
+    "value": "{{total | currency:currency}}",
+    "status": "{{total | currency:currency}}",
+    "icon": "cart",
+    "tint": "green",
+    "state": "done",
+    "ttl": 30
+  },
+  "rules": [
+    {
+      "when": "test",
+      "set": {
+        "title": "Test order"
+      }
+    }
+  ]
+}

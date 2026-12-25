@@ -1,0 +1,78 @@
+{
+  "title": "the light is on",
+  "now": "2026-12-22T12:00:00Z",
+  "settings": {
+    "host": "homeassistant.local:8123",
+    "entity": "light.kitchen",
+    "cardWhen": "On"
+  },
+  "secrets": {
+    "token": "t"
+  },
+  "steps": [
+    {
+      "responses": [
+        {
+          "url": "http://homeassistant.local:8123/api/states/light.kitchen",
+          "body": {
+            "entity_id": "light.kitchen",
+            "state": "off",
+            "attributes": {
+              "friendly_name": "Kitchen light"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "after": 5,
+      "entry": "onAction",
+      "argument": {
+        "widget": "entity",
+        "action": "toggle"
+      },
+      "responses": [
+        {
+          "method": "POST",
+          "url": "http://homeassistant.local:8123/api/services/homeassistant/toggle",
+          "body": []
+        },
+        {
+          "url": "http://homeassistant.local:8123/api/states/light.kitchen",
+          "body": {
+            "entity_id": "light.kitchen",
+            "state": "on",
+            "attributes": {
+              "friendly_name": "Kitchen light"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "after": 5,
+      "entry": "onAction",
+      "argument": {
+        "activity": "entity",
+        "action": "toggle"
+      },
+      "responses": [
+        {
+          "method": "POST",
+          "url": "http://homeassistant.local:8123/api/services/homeassistant/toggle",
+          "body": []
+        },
+        {
+          "url": "http://homeassistant.local:8123/api/states/light.kitchen",
+          "body": {
+            "entity_id": "light.kitchen",
+            "state": "off",
+            "attributes": {
+              "friendly_name": "Kitchen light"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

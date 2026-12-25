@@ -1,0 +1,261 @@
+{
+  "steps" : [
+    {
+      "activities" : [
+        {
+          "actions" : [
+            {
+              "id" : "hide",
+              "label" : "Hide"
+            }
+          ],
+          "icon" : "newspaper",
+          "id" : "top",
+          "subtitle" : "I built a clock that shows the tide",
+          "template" : "counter",
+          "tint" : "orange",
+          "title" : "Hacker News",
+          "url" : "https://news.ycombinator.com/item?id=99999999",
+          "value" : "104"
+        }
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "method" : "GET",
+          "url" : "https://hacker-news.firebaseio.com/v0/item/121003.json"
+        },
+        {
+          "method" : "GET",
+          "url" : "https://hacker-news.firebaseio.com/v0/item/126809.json"
+        },
+        {
+          "method" : "GET",
+          "url" : "https://hacker-news.firebaseio.com/v0/item/99999999.json"
+        },
+        {
+          "method" : "GET",
+          "url" : "https://hacker-news.firebaseio.com/v0/topstories.json"
+        }
+      ],
+      "storage" : {
+        "shown" : 99999999
+      },
+      "widgets" : [
+        {
+          "id" : "stories",
+          "layout" : [
+            {
+              "items" : [
+                {
+                  "title" : "I built a clock that shows the tide",
+                  "value" : "104"
+                },
+                {
+                  "title" : "Ask HN: Which paper do you draw on?",
+                  "value" : "25"
+                },
+                {
+                  "title" : "Poll: Do you name your plants?",
+                  "value" : "47"
+                }
+              ],
+              "type" : "list"
+            }
+          ],
+          "tint" : "orange",
+          "title" : "Hacker News"
+        }
+      ]
+    },
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+        {
+          "id" : "top"
+        }
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+
+      ],
+      "storage" : {
+        "hidden" : 99999999,
+        "shown" : 99999999
+      },
+      "widgets" : [
+
+      ]
+    },
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "method" : "GET",
+          "url" : "https://hacker-news.firebaseio.com/v0/item/121003.json"
+        },
+        {
+          "method" : "GET",
+          "url" : "https://hacker-news.firebaseio.com/v0/item/126809.json"
+        },
+        {
+          "method" : "GET",
+          "url" : "https://hacker-news.firebaseio.com/v0/item/99999999.json"
+        },
+        {
+          "method" : "GET",
+          "url" : "https://hacker-news.firebaseio.com/v0/topstories.json"
+        }
+      ],
+      "storage" : {
+        "hidden" : 99999999,
+        "shown" : 99999999
+      },
+      "widgets" : [
+        {
+          "id" : "stories",
+          "layout" : [
+            {
+              "items" : [
+                {
+                  "title" : "I built a clock that shows the tide",
+                  "value" : "104"
+                },
+                {
+                  "title" : "Ask HN: Which paper do you draw on?",
+                  "value" : "25"
+                },
+                {
+                  "title" : "Poll: Do you name your plants?",
+                  "value" : "47"
+                }
+              ],
+              "type" : "list"
+            }
+          ],
+          "tint" : "orange",
+          "title" : "Hacker News"
+        }
+      ]
+    },
+    {
+      "activities" : [
+        {
+          "actions" : [
+            {
+              "id" : "hide",
+              "label" : "Hide"
+            }
+          ],
+          "icon" : "newspaper",
+          "id" : "top",
+          "subtitle" : "Poll: Do you name your plants?",
+          "template" : "counter",
+          "tint" : "orange",
+          "title" : "Hacker News",
+          "url" : "https://news.ycombinator.com/item?id=126809",
+          "value" : "47"
+        }
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "method" : "GET",
+          "url" : "https://hacker-news.firebaseio.com/v0/item/121003.json"
+        },
+        {
+          "method" : "GET",
+          "url" : "https://hacker-news.firebaseio.com/v0/item/126809.json"
+        },
+        {
+          "method" : "GET",
+          "url" : "https://hacker-news.firebaseio.com/v0/item/99999999.json"
+        },
+        {
+          "method" : "GET",
+          "url" : "https://hacker-news.firebaseio.com/v0/topstories.json"
+        }
+      ],
+      "storage" : {
+        "hidden" : 99999999,
+        "shown" : 126809
+      },
+      "widgets" : [
+        {
+          "id" : "stories",
+          "layout" : [
+            {
+              "items" : [
+                {
+                  "title" : "Poll: Do you name your plants?",
+                  "value" : "47"
+                },
+                {
+                  "title" : "I built a clock that shows the tide",
+                  "value" : "104"
+                },
+                {
+                  "title" : "Ask HN: Which paper do you draw on?",
+                  "value" : "25"
+                }
+              ],
+              "type" : "list"
+            }
+          ],
+          "tint" : "orange",
+          "title" : "Hacker News"
+        }
+      ]
+    }
+  ]
+}

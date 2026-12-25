@@ -1,0 +1,40 @@
+{
+  "inkbead": "recipe",
+  "v": 1,
+  "id": "your-name.my-plugin",
+  "name": "My plugin",
+  "version": "1.0.0",
+  "description": "How many stars a repository on GitHub has.",
+  "author": "your-name",
+  "licence": "MIT",
+  "category": "Developer",
+  "icon": "star",
+  "settings": [
+    { "key": "owner", "label": "Owner", "type": "text", "required": true, "default": "swiftlang", "help": "The first name in the address on github.com." },
+    { "key": "repository", "label": "Repository", "type": "text", "required": true, "default": "swift", "help": "The second name in the address." },
+    { "key": "card", "label": "Show it in the island", "type": "toggle", "default": true }
+  ],
+  "source": { "type": "poll", "url": "https://api.github.com/repos/{{settings.owner}}/{{settings.repository}}", "interval": 300, "minInterval": 120 },
+  "openHosts": ["github.com"],
+  "extract": {
+    "name": "$.name",
+    "stars": { "path": "$.stargazers_count", "as": "number" }
+  },
+  "widget": {
+    "title": "{{name}}",
+    "size": "2x1",
+    "sizes": ["1x1", "2x1"],
+    "tint": "yellow",
+    "url": "https://github.com/{{settings.owner}}/{{settings.repository}}",
+    "layout": [{ "type": "stat", "label": "Stars", "value": "{{stars | compact}}" }]
+  },
+  "activity": {
+    "when": "settings.card",
+    "template": "counter",
+    "title": "{{name}}",
+    "value": "{{stars | compact}}",
+    "subtitle": "{{stars | number}} stars on GitHub",
+    "tint": "yellow",
+    "url": "https://github.com/{{settings.owner}}/{{settings.repository}}"
+  }
+}

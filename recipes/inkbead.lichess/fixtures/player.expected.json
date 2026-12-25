@@ -1,0 +1,88 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "rating",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Lichess",
+                "type" : "stat",
+                "value" : "1520"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Lichess",
+                "type" : "stat",
+                "value" : "1520"
+              },
+              {
+                "lines" : 1,
+                "text" : "kate",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "kate",
+                "type" : "stat",
+                "value" : "1520"
+              },
+              {
+                "items" : [
+                  {
+                    "title" : "Bullet",
+                    "value" : "1450"
+                  },
+                  {
+                    "title" : "Blitz",
+                    "value" : "1520"
+                  },
+                  {
+                    "title" : "Rapid",
+                    "value" : "1580"
+                  },
+                  {
+                    "title" : "Classical",
+                    "value" : "1640"
+                  }
+                ],
+                "max_rows" : 4,
+                "type" : "list"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "orange",
+          "title" : "kate",
+          "url" : "https://lichess.org/@/kate"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://lichess.org/api/user/kate"
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "steps" : [
+    {
+      "problem" : "The answer is not JSON.",
+      "request" : {
+        "query" : {
+          "acct" : "kate"
+        },
+        "url" : "https://www.example.com/api/v1/accounts/lookup"
+      }
+    }
+  ]
+}

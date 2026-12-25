@@ -1,0 +1,15 @@
+{
+  "unverified": "The refusal is written by hand.",
+  "now": "2026-12-23T16:05:45Z",
+  "steps": [
+    {
+      "headers": {
+        "retry-after": "1800"
+      },
+      "status": 429,
+      "body": {
+        "detail": "Request was throttled. Expected available in 1800 seconds."
+      }
+    }
+  ]
+}

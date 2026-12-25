@@ -1,0 +1,38 @@
+{
+  "title": "it passes 5,000",
+  "unverified": "Written by hand in the shape of a recorded answer.",
+  "settings": {
+    "appId": "480",
+    "label": "My Game",
+    "alertAbove": 5000
+  },
+  "now": "2026-12-22T14:02:00Z",
+  "steps": [
+    {
+      "body": {
+        "response": {
+          "player_count": 4990,
+          "result": 1
+        }
+      }
+    },
+    {
+      "after": 60,
+      "body": {
+        "response": {
+          "player_count": 5012,
+          "result": 1
+        }
+      }
+    },
+    {
+      "after": 60,
+      "body": {
+        "response": {
+          "player_count": 5030,
+          "result": 1
+        }
+      }
+    }
+  ]
+}

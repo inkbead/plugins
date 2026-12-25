@@ -1,0 +1,26 @@
+{
+  "title": "a door is unlocked",
+  "now": "2026-12-22T12:00:00Z",
+  "settings": {
+    "host": "homeassistant.local:8123",
+    "entity": "lock.front_door",
+    "cardWhen": "unlocked"
+  },
+  "secrets": {
+    "token": "t"
+  },
+  "steps": [
+    {
+      "responses": [
+        {
+          "url": "http://homeassistant.local:8123/api/states/lock.front_door",
+          "body": {
+            "entity_id": "lock.front_door",
+            "state": "unlocked",
+            "attributes": {}
+          }
+        }
+      ]
+    }
+  ]
+}

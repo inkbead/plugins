@@ -1,0 +1,46 @@
+{
+  "unverified": "The refusal is written by hand.",
+  "settings": {
+    "player": "kate"
+  },
+  "now": "2026-12-23T16:02:25Z",
+  "steps": [
+    {
+      "body": {
+        "id": "kate",
+        "username": "kate",
+        "perfs": {
+          "bullet": {
+            "games": 320,
+            "rating": 1450,
+            "rd": 45,
+            "prog": 34
+          },
+          "blitz": {
+            "games": 540,
+            "rating": 1520,
+            "rd": 45,
+            "prog": 5
+          },
+          "rapid": {
+            "games": 210,
+            "rating": 1580,
+            "rd": 45,
+            "prog": -12
+          },
+          "classical": {
+            "games": 40,
+            "rating": 1640,
+            "rd": 45,
+            "prog": -3
+          }
+        },
+        "url": "https://lichess.org/@/kate"
+      }
+    },
+    {
+      "after": 900,
+      "status": 429
+    }
+  ]
+}

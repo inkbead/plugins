@@ -1,0 +1,82 @@
+{
+  "title": "all three games are found",
+  "now": "2026-12-22T12:00:00Z",
+  "settings": {
+    "games": [
+      "480 Spacewar",
+      "5678 Harbour Lights",
+      "1234 A Quiet Farm"
+    ]
+  },
+  "steps": [
+    {
+      "responses": [
+        {
+          "url": "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=480",
+          "status": 200,
+          "body": {
+            "response": {
+              "player_count": 8200,
+              "result": 1
+            }
+          }
+        },
+        {
+          "url": "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=5678",
+          "status": 200,
+          "body": {
+            "response": {
+              "player_count": 640,
+              "result": 1
+            }
+          }
+        },
+        {
+          "url": "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1234",
+          "status": 200,
+          "body": {
+            "response": {
+              "player_count": 1250000,
+              "result": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "after": 60,
+      "responses": [
+        {
+          "url": "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=480",
+          "status": 200,
+          "body": {
+            "response": {
+              "player_count": 12480,
+              "result": 1
+            }
+          }
+        },
+        {
+          "url": "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=5678",
+          "status": 200,
+          "body": {
+            "response": {
+              "player_count": 702,
+              "result": 1
+            }
+          }
+        },
+        {
+          "url": "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=1234",
+          "status": 200,
+          "body": {
+            "response": {
+              "player_count": 1190000,
+              "result": 1
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

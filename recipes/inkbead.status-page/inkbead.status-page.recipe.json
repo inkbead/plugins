@@ -1,0 +1,185 @@
+{
+  "inkbead": "recipe",
+  "v": 1,
+  "id": "inkbead.status-page",
+  "name": "Service status",
+  "version": "1.0.1",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Developer",
+  "description": "Watches the status page of a service you depend on, and tells you when it has trouble and when that is over.",
+  "icon": "checkmark.circle.fill",
+  "settings": [
+    {
+      "key": "host",
+      "label": "Status page",
+      "type": "host",
+      "required": true,
+      "placeholder": "www.githubstatus.com",
+      "help": "Only the host name, without https://, as your browser shows it once the page is open. The page must be made with Atlassian Statuspage, as those of GitHub, Cloudflare and Discord are."
+    },
+    {
+      "key": "tell",
+      "label": "Tell me about",
+      "type": "select",
+      "default": "any",
+      "options": [
+        {
+          "value": "any",
+          "label": "Any trouble"
+        },
+        {
+          "value": "major",
+          "label": "Major trouble only"
+        },
+        {
+          "value": "nothing",
+          "label": "Nothing, just show the widget"
+        }
+      ],
+      "help": "Some large services nearly always have a small incident open. Major is the better choice for those."
+    }
+  ],
+  "source": {
+    "type": "poll",
+    "url": "https://{{settings.host}}/api/v2/summary.json",
+    "interval": 120,
+    "minInterval": 60
+  },
+  "extract": {
+    "name": "$.page.name",
+    "level": "$.status.indicator",
+    "words": "$.status.description",
+    "incident": {
+      "path": "$.incidents[0].name",
+      "default": null
+    }
+  },
+  "widget": {
+    "id": "status",
+    "title": "{{name}}",
+    "size": "2x1",
+    "sizes": [
+      "2x1",
+      "2x2"
+    ],
+    "tint": "green",
+    "layout": {
+      "2x1": [
+        {
+          "type": "header",
+          "icon": "checkmark.circle.fill",
+          "text": "{{name}}"
+        },
+        {
+          "type": "text",
+          "text": "Operational",
+          "lines": 1,
+          "style": "caption"
+        }
+      ],
+      "2x2": [
+        {
+          "type": "header",
+          "icon": "checkmark.circle.fill",
+          "text": "{{name}}"
+        },
+        {
+          "type": "text",
+          "text": "{{words}}"
+        }
+      ]
+    }
+  },
+  "activity": {
+    "when": "(settings.tell == 'any' and (level == 'minor' or level == 'major' or level == 'critical')) or (settings.tell == 'major' and (level == 'major' or level == 'critical'))",
+    "id": "trouble",
+    "template": "status",
+    "title": "{{name}}",
+    "subtitle": "{{words}}",
+    "detail": "{{incident}}",
+    "value": "Trouble",
+    "status": "Trouble",
+    "icon": "exclamationmark.triangle.fill",
+    "tint": "yellow",
+    "state": "running"
+  },
+  "rules": [
+    {
+      "when": "level == 'maintenance'",
+      "set": {
+        "tint": "blue",
+        "layout": {
+          "2x1": [
+            {
+              "type": "header",
+              "icon": "wrench.and.screwdriver.fill",
+              "text": "{{name}}"
+            },
+            {
+              "type": "text",
+              "text": "Maintenance",
+              "lines": 1,
+              "style": "caption"
+            }
+          ],
+          "2x2": [
+            {
+              "type": "header",
+              "icon": "wrench.and.screwdriver.fill",
+              "text": "{{name}}"
+            },
+            {
+              "type": "text",
+              "text": "{{words}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "when": "level == 'minor' or level == 'major' or level == 'critical'",
+      "set": {
+        "tint": "yellow",
+        "layout": [
+          {
+            "type": "header",
+            "icon": "exclamationmark.triangle.fill",
+            "text": "{{name}}"
+          },
+          {
+            "type": "text",
+            "text": "Trouble: {{level}}",
+            "lines": 1,
+            "style": "caption"
+          },
+          {
+            "type": "text",
+            "text": "{{incident | default:'No incident is described yet.'}}",
+            "lines": 4,
+            "style": "caption"
+          }
+        ]
+      }
+    },
+    {
+      "when": "level == 'major' or level == 'critical'",
+      "set": {
+        "tint": "red"
+      }
+    },
+    {
+      "when": "(settings.tell == 'any' and (level == 'minor' or level == 'major' or level == 'critical')) or (settings.tell == 'major' and (level == 'major' or level == 'critical'))",
+      "alert": {
+        "title": "{{name}} has trouble",
+        "body": "{{words}}"
+      }
+    },
+    {
+      "when": "level == 'none' and ((settings.tell == 'any' and (prev.level == 'minor' or prev.level == 'major' or prev.level == 'critical')) or (settings.tell == 'major' and (prev.level == 'major' or prev.level == 'critical')))",
+      "alert": {
+        "title": "{{name}} is back to normal"
+      }
+    }
+  ]
+}

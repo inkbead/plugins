@@ -1,0 +1,17 @@
+{
+  "id": "inkbead.youtube-live",
+  "name": "Live viewers for YouTube",
+  "version": "1.1.0",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Creators",
+  "description": "A YouTube channel: how many people are watching its live stream, while there is one.",
+  "icon": "video.fill",
+  "refresh": 60,
+  "minInterval": 60,
+  "network": { "allowedHosts": ["api.inkbead.app"], "openHosts": ["www.youtube.com"], "reasoning": "Asks for the channel's live stream and its viewer count." },
+  "settings": [
+    { "key": "channel", "label": "YouTube channel", "type": "text", "required": true, "placeholder": "@name", "help": "Its @name, or the link of the channel. Any public channel works." }
+  ],
+  "widgets": [{ "id": "viewers", "name": "Live viewers", "sizes": ["2x1", "1x1", "2x2"] }]
+}

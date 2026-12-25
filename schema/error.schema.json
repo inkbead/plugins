@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://inkbead.app/schema/error.v1.json",
+  "title": "Error",
+  "description": "The body of every refusal, on the Mac and in the cloud.",
+  "type": "object",
+  "required": [
+    "error"
+  ],
+  "properties": {
+    "error": {
+      "description": "What went wrong.",
+      "type": "object",
+      "required": [
+        "code",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "description": "What went wrong, for a program. More codes may come.",
+          "anyOf": [
+            {
+              "enum": [
+                "invalid_json",
+                "unauthorised",
+                "licence_required",
+                "forbidden",
+                "not_found",
+                "payload_too_large",
+                "invalid_field",
+                "no_delivery_route",
+                "rate_limited",
+                "too_many_live",
+                "allowance_exhausted",
+                "refused",
+                "internal"
+              ],
+              "enumDescriptions": [
+                "The body is not a JSON object.",
+                "The token or key is missing, wrong or revoked.",
+                "The trial of the app has ended.",
+                "Not allowed. reason says why.",
+                "No live card of yours has this id, or there is no such address.",
+                "The body has more than limit bytes.",
+                "A field is wrong. field says which.",
+                "A button has no url, and nothing listens for its press.",
+                "Too many requests. Wait as many seconds as the header Retry-After says.",
+                "Too many cards at a time. Waiting does not help: end one.",
+                "This month's pushes are used up. From the cloud only.",
+                "The Mac refused the card. From the cloud only.",
+                "Something went wrong on the server's side."
+              ],
+              "errorMessage": "Not a known code."
+            },
+            {
+              "type": "string",
+              "deprecationMessage": "Not a known code.",
+              "x-code": "hint"
+            }
+          ]
+        },
+        "field": {
+          "description": "The field that is wrong, such as actions[1].label.",
+          "type": "string"
+        },
+        "message": {
+          "description": "What went wrong, for a person.",
+          "type": "string"
+        },
+        "limit": {
+          "description": "The most that is allowed, where the error is about a limit.",
+          "type": "integer"
+        },
+        "reason": {
+          "description": "With the code forbidden: why. More reasons may come.",
+          "anyOf": [
+            {
+              "enum": [
+                "scope",
+                "device",
+                "source_capped",
+                "origin",
+                "host",
+                "owner_only",
+                "revoked",
+                "signature"
+              ],
+              "enumDescriptions": [
+                "The key does not have the permission.",
+                "The key cannot reach this Mac.",
+                "This kind of sender may not do it.",
+                "The request came from a web page.",
+                "The header Host names another server.",
+                "Only the app's own command may do it.",
+                "The user revoked this sender.",
+                "The signature of the webhook is missing, wrong or too old."
+              ],
+              "errorMessage": "Not a known reason."
+            },
+            {
+              "type": "string",
+              "deprecationMessage": "Not a known reason.",
+              "x-code": "hint"
+            }
+          ]
+        },
+        "errors": {
+          "description": "Every wrong field, when there are several.",
+          "type": "array",
+          "items": {
+            "description": "One wrong field.",
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "description": "What went wrong, for a program. More codes may come.",
+                "anyOf": [
+                  {
+                    "enum": [
+                      "invalid_json",
+                      "unauthorised",
+                      "licence_required",
+                      "forbidden",
+                      "not_found",
+                      "payload_too_large",
+                      "invalid_field",
+                      "no_delivery_route",
+                      "rate_limited",
+                      "too_many_live",
+                      "allowance_exhausted",
+                      "refused",
+                      "internal"
+                    ],
+                    "enumDescriptions": [
+                      "The body is not a JSON object.",
+                      "The token or key is missing, wrong or revoked.",
+                      "The trial of the app has ended.",
+                      "Not allowed. reason says why.",
+                      "No live card of yours has this id, or there is no such address.",
+                      "The body has more than limit bytes.",
+                      "A field is wrong. field says which.",
+                      "A button has no url, and nothing listens for its press.",
+                      "Too many requests. Wait as many seconds as the header Retry-After says.",
+                      "Too many cards at a time. Waiting does not help: end one.",
+                      "This month's pushes are used up. From the cloud only.",
+                      "The Mac refused the card. From the cloud only.",
+                      "Something went wrong on the server's side."
+                    ],
+                    "errorMessage": "Not a known code."
+                  },
+                  {
+                    "type": "string",
+                    "deprecationMessage": "Not a known code.",
+                    "x-code": "hint"
+                  }
+                ]
+              },
+              "field": {
+                "description": "The field that is wrong, such as actions[1].label.",
+                "type": "string"
+              },
+              "message": {
+                "description": "What went wrong, for a person.",
+                "type": "string"
+              },
+              "limit": {
+                "description": "The most that is allowed, where the error is about a limit.",
+                "type": "integer"
+              },
+              "reason": {
+                "description": "With the code forbidden: why. More reasons may come.",
+                "anyOf": [
+                  {
+                    "enum": [
+                      "scope",
+                      "device",
+                      "source_capped",
+                      "origin",
+                      "host",
+                      "owner_only",
+                      "revoked",
+                      "signature"
+                    ],
+                    "enumDescriptions": [
+                      "The key does not have the permission.",
+                      "The key cannot reach this Mac.",
+                      "This kind of sender may not do it.",
+                      "The request came from a web page.",
+                      "The header Host names another server.",
+                      "Only the app's own command may do it.",
+                      "The user revoked this sender.",
+                      "The signature of the webhook is missing, wrong or too old."
+                    ],
+                    "errorMessage": "Not a known reason."
+                  },
+                  {
+                    "type": "string",
+                    "deprecationMessage": "Not a known reason.",
+                    "x-code": "hint"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "resets_at": {
+          "description": "With allowance_exhausted: when the next month begins.",
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "error": {
+        "code": "invalid_field",
+        "field": "actions[1].label",
+        "message": "label must be 1 to 24 characters",
+        "limit": 24
+      }
+    }
+  ]
+}

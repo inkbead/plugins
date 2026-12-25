@@ -1,0 +1,21 @@
+{
+  "title": "you have followers",
+  "unverified": "A recorded answer with another name and other numbers.",
+  "settings": {
+    "handle": "kate.example.com"
+  },
+  "now": "2026-12-23T16:02:05Z",
+  "steps": [
+    {
+      "body": {
+        "did": "did:plc:example",
+        "handle": "kate.example.com",
+        "displayName": "Kate",
+        "createdAt": "2023-04-12T04:53:57.057Z",
+        "followersCount": 2400,
+        "followsCount": 72,
+        "postsCount": 310
+      }
+    }
+  ]
+}

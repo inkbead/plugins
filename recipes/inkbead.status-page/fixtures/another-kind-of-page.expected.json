@@ -1,0 +1,13 @@
+{
+  "steps" : [
+    {
+      "problem" : "The answer is not JSON.",
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://status.example.com/api/v2/summary.json"
+      }
+    }
+  ]
+}

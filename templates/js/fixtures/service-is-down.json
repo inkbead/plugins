@@ -1,0 +1,23 @@
+{
+  "now": "2026-12-23T12:00:00Z",
+  "steps": [
+    {
+      "responses": [
+        {
+          "url": "https://hacker-news.firebaseio.com/v0/topstories.json",
+          "status": 503,
+          "body": ""
+        }
+      ]
+    },
+    {
+      "after": 600,
+      "responses": [
+        {
+          "url": "https://hacker-news.firebaseio.com/v0/topstories.json",
+          "error": "NetworkError"
+        }
+      ]
+    }
+  ]
+}

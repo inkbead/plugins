@@ -1,0 +1,19 @@
+{
+  "title": "the numbers are switched off",
+  "unverified": "Written from the contract of our cloud. The names and numbers are invented.",
+  "settings": {
+    "channel": "@mychannel"
+  },
+  "now": "2026-12-24T14:02:00Z",
+  "steps": [
+    {
+      "status": 503,
+      "body": {
+        "error": {
+          "code": "not_configured",
+          "message": "YouTube's numbers are switched off at the moment."
+        }
+      }
+    }
+  ]
+}

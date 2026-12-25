@@ -1,0 +1,121 @@
+{
+  "unverified": "Written by hand. No real answer of this service has been recorded.",
+  "now": "2026-12-23T12:30:00Z",
+  "secrets": {
+    "adminKey": "example-key"
+  },
+  "steps": [
+    {
+      "responses": [
+        {
+          "url": "https://api.anthropic.com/v1/organizations/analytics/cost?starting_at=2026-12-17T00:00:00.000Z&ending_at=2026-12-23T00:00:00.000Z&time_bucket_width=1d",
+          "body": {
+            "data": [
+              {
+                "starting_at": "2026-12-18T00:00:00Z",
+                "ending_at": "2026-12-19T00:00:00Z",
+                "group": {
+                  "product": null,
+                  "model": null,
+                  "workspace_id": null,
+                  "api_key_id": null
+                },
+                "cost": {
+                  "currency": "USD",
+                  "amount": "41280.000000",
+                  "list_amount": "41280.000000",
+                  "requests": 12
+                }
+              },
+              {
+                "starting_at": "2026-12-21T00:00:00Z",
+                "ending_at": "2026-12-22T00:00:00Z",
+                "group": {
+                  "product": null,
+                  "model": null,
+                  "workspace_id": null,
+                  "api_key_id": null
+                },
+                "cost": {
+                  "currency": "USD",
+                  "amount": "990.500000",
+                  "list_amount": "990.500000",
+                  "requests": 12
+                }
+              },
+              {
+                "starting_at": "2026-12-17T00:00:00Z",
+                "ending_at": "2026-12-18T00:00:00Z",
+                "group": {
+                  "product": null,
+                  "model": null,
+                  "workspace_id": null,
+                  "api_key_id": null
+                },
+                "cost": {
+                  "currency": "USD",
+                  "amount": "310.000000",
+                  "list_amount": "310.000000",
+                  "requests": 12
+                }
+              },
+              {
+                "starting_at": "2026-12-20T00:00:00Z",
+                "ending_at": "2026-12-21T00:00:00Z",
+                "group": {
+                  "product": null,
+                  "model": null,
+                  "workspace_id": null,
+                  "api_key_id": null
+                },
+                "cost": {
+                  "currency": "USD",
+                  "amount": "120.000000",
+                  "list_amount": "120.000000",
+                  "requests": 12
+                }
+              },
+              {
+                "starting_at": "2026-12-22T00:00:00Z",
+                "ending_at": "2026-12-23T00:00:00Z",
+                "group": {
+                  "product": null,
+                  "model": null,
+                  "workspace_id": null,
+                  "api_key_id": null
+                },
+                "cost": {
+                  "currency": "USD",
+                  "amount": "45.250000",
+                  "list_amount": "45.250000",
+                  "requests": 12
+                }
+              }
+            ],
+            "has_more": false,
+            "next_page": null,
+            "data_refreshed_at": "2026-12-22T20:02:11Z"
+          }
+        },
+        {
+          "url": "https://api.anthropic.com/v1/organizations/analytics/cost?starting_at=2026-12-23T00:00:00.000Z",
+          "body": {
+            "data": [],
+            "has_more": false,
+            "next_page": null,
+            "data_refreshed_at": null
+          }
+        },
+        {
+          "url": "https://api.anthropic.com/v1/organizations/analytics/usage?starting_at=2026-12-23T00:00:00.000Z",
+          "body": {
+            "data": [],
+            "has_more": false,
+            "next_page": null,
+            "data_refreshed_at": null
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "players",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Players",
+                "type" : "stat",
+                "value" : "0"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "play.example.com",
+                "type" : "stat",
+                "value" : "0"
+              },
+              {
+                "lines" : 1,
+                "text" : "of 20 players",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "play.example.com",
+                "type" : "stat",
+                "value" : "0"
+              },
+              {
+                "lines" : 1,
+                "text" : "of 20 players",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  0
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "green",
+          "title" : "play.example.com"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.mcsrvstat.us/3/play.example.com"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+          {
+            "body" : "Players: 1",
+            "title" : "Somebody is on play.example.com"
+          }
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "players",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Players",
+                "type" : "stat",
+                "value" : "1"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "play.example.com",
+                "type" : "stat",
+                "value" : "1"
+              },
+              {
+                "lines" : 1,
+                "text" : "of 20 players",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "play.example.com",
+                "type" : "stat",
+                "value" : "1"
+              },
+              {
+                "lines" : 1,
+                "text" : "of 20 players",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  0,
+                  1
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "green",
+          "title" : "play.example.com"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.mcsrvstat.us/3/play.example.com"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "players",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Players",
+                "type" : "stat",
+                "value" : "3"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "play.example.com",
+                "type" : "stat",
+                "value" : "3"
+              },
+              {
+                "lines" : 1,
+                "text" : "of 20 players",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "play.example.com",
+                "type" : "stat",
+                "value" : "3"
+              },
+              {
+                "lines" : 1,
+                "text" : "of 20 players",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  0,
+                  1,
+                  3
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "green",
+          "title" : "play.example.com"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.mcsrvstat.us/3/play.example.com"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "inkbead.twitch",
+  "name": "Stream viewers and follows",
+  "version": "1.0.1",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Creators",
+  "description": "Your Twitch channel: how many people watch while you are live, and a card for new followers.",
+  "icon": "dot.radiowaves.left.and.right",
+  "refresh": 60,
+  "minInterval": 30,
+  "network": { "allowedHosts": ["api.twitch.tv", "id.twitch.tv"], "openHosts": ["www.twitch.tv"], "reasoning": "Reads your own stream, your followers, and whether your sign-in still holds." },
+  "oauth": { "provider": "twitch", "scopes": ["moderator:read:followers"] },
+  "settings": [
+    { "key": "follows", "label": "Show a card for new followers", "type": "toggle", "default": true }
+  ],
+  "widgets": [{ "id": "channel", "name": "Your channel", "sizes": ["2x1", "1x1", "2x2"] }]
+}

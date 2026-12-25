@@ -1,0 +1,1344 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://inkbead.app/schema/layout.v1.json",
+  "title": "Layout",
+  "description": "The pages and widgets of Home, for one or more of its three sizes. The app makes the sizes that are missing.",
+  "type": "object",
+  "required": [
+    "v",
+    "name",
+    "designed_for",
+    "sizes"
+  ],
+  "properties": {
+    "$schema": {
+      "description": "Address of this schema, for editors. The app does not use it.",
+      "type": "string"
+    },
+    "v": {
+      "description": "Version of the format. Always 1.",
+      "type": "number",
+      "maximum": 1,
+      "default": 1,
+      "errorMessage": "must be 1: a higher number is from a newer version of the app"
+    },
+    "name": {
+      "description": "The name people see, and the file's name: leave out / and :.",
+      "type": "string",
+      "minLength": 1
+    },
+    "designed_for": {
+      "description": "The size it was drawn for. The app makes the others from it.",
+      "enum": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "enumDescriptions": [
+        "6 by 2 cells.",
+        "8 by 2 cells.",
+        "10 by 3 cells."
+      ]
+    },
+    "requires": {
+      "description": "Ids of the plugins its widgets come from. The app writes them when you share a layout.",
+      "anyOf": [
+        {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "description": "A plugin's id.",
+            "type": "string"
+          }
+        },
+        {
+          "deprecationMessage": "Not a list of ids: the app skips it.",
+          "x-code": "ignored_field"
+        }
+      ]
+    },
+    "sizes": {
+      "description": "The widgets at each size you drew. At least one.",
+      "type": "object",
+      "properties": {
+        "small": {
+          "description": "The pages at small: 6 by 2 cells.",
+          "type": "object",
+          "required": [
+            "pages"
+          ],
+          "properties": {
+            "pages": {
+              "description": "The pages from left to right, at most 6 in a file you share.",
+              "type": "array",
+              "items": {
+                "description": "One page.",
+                "type": "object",
+                "required": [
+                  "widgets"
+                ],
+                "properties": {
+                  "name": {
+                    "description": "Shown when the pointer is on its symbol.",
+                    "default": "Home",
+                    "anyOf": [
+                      {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      {
+                        "deprecationMessage": "Not a value the app knows: it takes Home.",
+                        "x-code": "ignored_field"
+                      }
+                    ]
+                  },
+                  "symbol": {
+                    "description": "A system symbol name, for the row of pages.",
+                    "default": "house",
+                    "anyOf": [
+                      {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      {
+                        "deprecationMessage": "Not a value the app knows: it takes house.",
+                        "x-code": "ignored_field"
+                      }
+                    ]
+                  },
+                  "widgets": {
+                    "description": "The widgets on it. One that covers another or does not fit is moved to the nearest free place, or to a new page.",
+                    "type": "array",
+                    "items": {
+                      "description": "One widget and where it stands.",
+                      "type": "object",
+                      "required": [
+                        "kind",
+                        "x",
+                        "y",
+                        "w",
+                        "h"
+                      ],
+                      "properties": {
+                        "kind": {
+                          "description": "Which widget: one of the app's, such as inkbead.clock, or a plugin's id, a slash and the id of its widget, such as example.game-players/players.",
+                          "anyOf": [
+                            {
+                              "enum": [
+                                "inkbead.now-playing.classic",
+                                "inkbead.now-playing.scrubber",
+                                "inkbead.now-playing.artwork",
+                                "inkbead.now-playing.mini",
+                                "inkbead.sound",
+                                "inkbead.date",
+                                "inkbead.date-next-event",
+                                "inkbead.agenda",
+                                "inkbead.next-event",
+                                "inkbead.mini-month",
+                                "inkbead.weather",
+                                "inkbead.clock",
+                                "inkbead.world-clock",
+                                "inkbead.timer",
+                                "inkbead.stopwatch",
+                                "inkbead.pomodoro",
+                                "inkbead.day-countdown",
+                                "inkbead.battery",
+                                "inkbead.accessory-batteries",
+                                "inkbead.reminders",
+                                "inkbead.notes",
+                                "inkbead.clipboard",
+                                "inkbead.shortcuts",
+                                "inkbead.downloads",
+                                "inkbead.launcher",
+                                "inkbead.system-stats",
+                                "inkbead.mirror",
+                                "inkbead.tray-preview",
+                                "inkbead.live-strip",
+                                "inkbead.toggles",
+                                "inkbead.photo",
+                                "inkbead.label",
+                                "inkbead.pushed-value"
+                              ],
+                              "enumDescriptions": [
+                                "Now Playing: 4x2, 3x2.",
+                                "Now Playing with a scrubber: 4x2, 6x2.",
+                                "The artwork alone: 2x2.",
+                                "Now Playing in one row: 4x1, 2x1.",
+                                "Volume and output: 2x1, 4x1.",
+                                "Today's date: 2x2, 1x1.",
+                                "The date and the next events: 4x2, 3x2.",
+                                "The day's events: 4x2, 6x2, 4x3.",
+                                "The next event: 2x1, 2x2.",
+                                "This month: 2x2, 3x2.",
+                                "Weather: 2x2, 1x1, 2x1, 3x2, 4x2.",
+                                "Clock: 2x2, 1x1, 2x1, 3x2.",
+                                "Clocks of other places: 2x2, 4x1, 4x2.",
+                                "Timer: 2x2, 2x1.",
+                                "Stopwatch: 2x1.",
+                                "Pomodoro: 2x2, 4x1.",
+                                "Days until a date: 2x1, 1x1.",
+                                "Battery: 2x1, 1x1.",
+                                "Batteries of accessories: 2x1, 2x2, 4x1.",
+                                "Reminders: 2x2, 4x2.",
+                                "Notes: 2x2, 4x2, 4x3.",
+                                "What you copied: 2x2, 4x2.",
+                                "Shortcuts: 2x1, 1x1, 2x2.",
+                                "Downloads: 2x1, 2x2.",
+                                "Apps: 2x2, 1x1, 4x1.",
+                                "Processor, memory and more: 2x2, 1x1, 2x1, 4x1.",
+                                "The camera: 2x2, 3x2.",
+                                "The tray: 2x1, 4x1.",
+                                "What is live: 2x1, 4x1, 6x1, 8x1, 10x1.",
+                                "Switches: 2x1, 1x1, 4x1.",
+                                "A photo: 2x2, 1x1.",
+                                "Your own words: 2x1, 1x1, 1x2, 2x2, 3x1, 3x2, 4x1, 4x2, 6x1, 8x1, 10x1.",
+                                "A value your scripts send: 2x1, 1x1, 2x2."
+                              ]
+                            },
+                            {
+                              "type": "string",
+                              "pattern": "^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+/[^/]+$"
+                            },
+                            {
+                              "type": "string",
+                              "minLength": 1,
+                              "deprecationMessage": "Not a widget the app has: an empty widget with its name is drawn.",
+                              "x-code": "ignored_field"
+                            }
+                          ]
+                        },
+                        "x": {
+                          "description": "The column of its left edge. The first is 0.",
+                          "anyOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "type": "number",
+                              "deprecationMessage": "Not a whole number of cells: the app rounds it.",
+                              "x-code": "ignored_field"
+                            }
+                          ]
+                        },
+                        "y": {
+                          "description": "The row of its top edge. The first is 0.",
+                          "anyOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "type": "number",
+                              "deprecationMessage": "Not a whole number of cells: the app rounds it.",
+                              "x-code": "ignored_field"
+                            }
+                          ]
+                        },
+                        "w": {
+                          "description": "Its width in cells.",
+                          "anyOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "type": "number",
+                              "deprecationMessage": "Not a whole number of cells: the app rounds it.",
+                              "x-code": "ignored_field"
+                            }
+                          ]
+                        },
+                        "h": {
+                          "description": "Its height in cells.",
+                          "anyOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "type": "number",
+                              "deprecationMessage": "Not a whole number of cells: the app rounds it.",
+                              "x-code": "ignored_field"
+                            }
+                          ]
+                        },
+                        "config": {
+                          "description": "The widget's own settings. Leave it out for the widget's defaults.",
+                          "anyOf": [
+                            {
+                              "type": [
+                                "object",
+                                "null"
+                              ],
+                              "properties": {}
+                            },
+                            {
+                              "deprecationMessage": "Not an object: the widget takes its defaults.",
+                              "x-code": "ignored_field"
+                            }
+                          ]
+                        },
+                        "options": {
+                          "description": "Settings every widget has.",
+                          "anyOf": [
+                            {
+                              "type": [
+                                "object",
+                                "null"
+                              ],
+                              "properties": {
+                                "title": {
+                                  "description": "A title of your own.",
+                                  "anyOf": [
+                                    {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    {
+                                      "deprecationMessage": "Not text: the widget keeps its own title.",
+                                      "x-code": "ignored_field"
+                                    }
+                                  ]
+                                },
+                                "accent": {
+                                  "description": "A colour of its own, as #RRGGBB.",
+                                  "anyOf": [
+                                    {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "pattern": "^#[0-9A-Fa-f]{6}$",
+                                      "patternErrorMessage": "must be #RRGGBB"
+                                    },
+                                    {
+                                      "deprecationMessage": "Not #RRGGBB: the widget takes the theme's colour.",
+                                      "x-code": "ignored_field"
+                                    }
+                                  ]
+                                },
+                                "hide_when_empty": {
+                                  "description": "true leaves its place empty while it has nothing to show.",
+                                  "default": false,
+                                  "anyOf": [
+                                    {
+                                      "type": [
+                                        "boolean",
+                                        "null"
+                                      ]
+                                    },
+                                    {
+                                      "deprecationMessage": "Not a value the app knows: it takes false.",
+                                      "x-code": "ignored_field"
+                                    }
+                                  ]
+                                },
+                                "tap": {
+                                  "description": "What a click does instead of what the widget does by itself.",
+                                  "anyOf": [
+                                    {
+                                      "anyOf": [
+                                        {
+                                          "enum": [
+                                            "nothing",
+                                            null
+                                          ],
+                                          "enumDescriptions": [
+                                            "A click does nothing.",
+                                            "Left out: what the widget does by itself."
+                                          ]
+                                        },
+                                        {
+                                          "description": "Opens an app.",
+                                          "type": "object",
+                                          "required": [
+                                            "open_app"
+                                          ],
+                                          "properties": {
+                                            "open_app": {
+                                              "description": "The app's bundle id, such as com.apple.Music.",
+                                              "type": "string"
+                                            }
+                                          },
+                                          "additionalProperties": {
+                                            "deprecationMessage": "Not part of a click: the app leaves it out.",
+                                            "x-code": "ignored_field"
+                                          }
+                                        },
+                                        {
+                                          "description": "Opens a link.",
+                                          "type": "object",
+                                          "required": [
+                                            "open_url"
+                                          ],
+                                          "properties": {
+                                            "open_url": {
+                                              "description": "The address. In a file you share, only https is kept.",
+                                              "anyOf": [
+                                                {
+                                                  "type": "string",
+                                                  "pattern": "^https://[^\\s/?#@]+(?:[/?#]|$)"
+                                                },
+                                                {
+                                                  "type": "string",
+                                                  "deprecationMessage": "Works only in a layout of your own: the app takes it out of a file from somebody else.",
+                                                  "x-code": "hint"
+                                                }
+                                              ]
+                                            }
+                                          },
+                                          "additionalProperties": {
+                                            "deprecationMessage": "Not part of a click: the app leaves it out.",
+                                            "x-code": "ignored_field"
+                                          }
+                                        },
+                                        {
+                                          "description": "Runs a Shortcut.",
+                                          "type": "object",
+                                          "required": [
+                                            "run_shortcut"
+                                          ],
+                                          "properties": {
+                                            "run_shortcut": {
+                                              "description": "The Shortcut's name.",
+                                              "type": "string",
+                                              "deprecationMessage": "Works only in a layout of your own: the app takes it out of a file from somebody else.",
+                                              "x-code": "hint"
+                                            }
+                                          },
+                                          "additionalProperties": {
+                                            "deprecationMessage": "Not part of a click: the app leaves it out.",
+                                            "x-code": "ignored_field"
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "deprecationMessage": "Not a click the app knows: the widget does what it does by itself.",
+                                      "x-code": "ignored_field"
+                                    }
+                                  ]
+                                }
+                              },
+                              "additionalProperties": {
+                                "deprecationMessage": "Not a field this version knows: the app keeps it and does nothing with it.",
+                                "x-code": "hint"
+                              }
+                            },
+                            {
+                              "deprecationMessage": "Not an object: the widget takes the defaults.",
+                              "x-code": "ignored_field"
+                            }
+                          ]
+                        }
+                      },
+                      "additionalProperties": {
+                        "deprecationMessage": "Not a field this version knows: the app keeps it and does nothing with it.",
+                        "x-code": "hint"
+                      }
+                    }
+                  }
+                },
+                "additionalProperties": {
+                  "deprecationMessage": "Not a field this version knows: the app keeps it and does nothing with it.",
+                  "x-code": "hint"
+                }
+              }
+            }
+          },
+          "additionalProperties": {
+            "deprecationMessage": "Not a field this version knows: the app keeps it and does nothing with it.",
+            "x-code": "hint"
+          }
+        },
+        "medium": {
+          "description": "The pages at medium: 8 by 2 cells.",
+          "type": "object",
+          "required": [
+            "pages"
+          ],
+          "properties": {
+            "pages": {
+              "description": "The pages from left to right, at most 6 in a file you share.",
+              "type": "array",
+              "items": {
+                "description": "One page.",
+                "type": "object",
+                "required": [
+                  "widgets"
+                ],
+                "properties": {
+                  "name": {
+                    "description": "Shown when the pointer is on its symbol.",
+                    "default": "Home",
+                    "anyOf": [
+                      {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      {
+                        "deprecationMessage": "Not a value the app knows: it takes Home.",
+                        "x-code": "ignored_field"
+                      }
+                    ]
+                  },
+                  "symbol": {
+                    "description": "A system symbol name, for the row of pages.",
+                    "default": "house",
+                    "anyOf": [
+                      {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      {
+                        "deprecationMessage": "Not a value the app knows: it takes house.",
+                        "x-code": "ignored_field"
+                      }
+                    ]
+                  },
+                  "widgets": {
+                    "description": "The widgets on it. One that covers another or does not fit is moved to the nearest free place, or to a new page.",
+                    "type": "array",
+                    "items": {
+                      "description": "One widget and where it stands.",
+                      "type": "object",
+                      "required": [
+                        "kind",
+                        "x",
+                        "y",
+                        "w",
+                        "h"
+                      ],
+                      "properties": {
+                        "kind": {
+                          "description": "Which widget: one of the app's, such as inkbead.clock, or a plugin's id, a slash and the id of its widget, such as example.game-players/players.",
+                          "anyOf": [
+                            {
+                              "enum": [
+                                "inkbead.now-playing.classic",
+                                "inkbead.now-playing.scrubber",
+                                "inkbead.now-playing.artwork",
+                                "inkbead.now-playing.mini",
+                                "inkbead.sound",
+                                "inkbead.date",
+                                "inkbead.date-next-event",
+                                "inkbead.agenda",
+                                "inkbead.next-event",
+                                "inkbead.mini-month",
+                                "inkbead.weather",
+                                "inkbead.clock",
+                                "inkbead.world-clock",
+                                "inkbead.timer",
+                                "inkbead.stopwatch",
+                                "inkbead.pomodoro",
+                                "inkbead.day-countdown",
+                                "inkbead.battery",
+                                "inkbead.accessory-batteries",
+                                "inkbead.reminders",
+                                "inkbead.notes",
+                                "inkbead.clipboard",
+                                "inkbead.shortcuts",
+                                "inkbead.downloads",
+                                "inkbead.launcher",
+                                "inkbead.system-stats",
+                                "inkbead.mirror",
+                                "inkbead.tray-preview",
+                                "inkbead.live-strip",
+                                "inkbead.toggles",
+                                "inkbead.photo",
+                                "inkbead.label",
+                                "inkbead.pushed-value"
+                              ],
+                              "enumDescriptions": [
+                                "Now Playing: 4x2, 3x2.",
+                                "Now Playing with a scrubber: 4x2, 6x2.",
+                                "The artwork alone: 2x2.",
+                                "Now Playing in one row: 4x1, 2x1.",
+                                "Volume and output: 2x1, 4x1.",
+                                "Today's date: 2x2, 1x1.",
+                                "The date and the next events: 4x2, 3x2.",
+                                "The day's events: 4x2, 6x2, 4x3.",
+                                "The next event: 2x1, 2x2.",
+                                "This month: 2x2, 3x2.",
+                                "Weather: 2x2, 1x1, 2x1, 3x2, 4x2.",
+                                "Clock: 2x2, 1x1, 2x1, 3x2.",
+                                "Clocks of other places: 2x2, 4x1, 4x2.",
+                                "Timer: 2x2, 2x1.",
+                                "Stopwatch: 2x1.",
+                                "Pomodoro: 2x2, 4x1.",
+                                "Days until a date: 2x1, 1x1.",
+                                "Battery: 2x1, 1x1.",
+                                "Batteries of accessories: 2x1, 2x2, 4x1.",
+                                "Reminders: 2x2, 4x2.",
+                                "Notes: 2x2, 4x2, 4x3.",
+                                "What you copied: 2x2, 4x2.",
+                                "Shortcuts: 2x1, 1x1, 2x2.",
+                                "Downloads: 2x1, 2x2.",
+                                "Apps: 2x2, 1x1, 4x1.",
+                                "Processor, memory and more: 2x2, 1x1, 2x1, 4x1.",
+                                "The camera: 2x2, 3x2.",
+                                "The tray: 2x1, 4x1.",
+                                "What is live: 2x1, 4x1, 6x1, 8x1, 10x1.",
+                                "Switches: 2x1, 1x1, 4x1.",
+                                "A photo: 2x2, 1x1.",
+                                "Your own words: 2x1, 1x1, 1x2, 2x2, 3x1, 3x2, 4x1, 4x2, 6x1, 8x1, 10x1.",
+                                "A value your scripts send: 2x1, 1x1, 2x2."
+                              ]
+                            },
+                            {
+                              "type": "string",
+                              "pattern": "^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+/[^/]+$"
+                            },
+                            {
+                              "type": "string",
+                              "minLength": 1,
+                              "deprecationMessage": "Not a widget the app has: an empty widget with its name is drawn.",
+                              "x-code": "ignored_field"
+                            }
+                          ]
+                        },
+                        "x": {
+                          "description": "The column of its left edge. The first is 0.",
+                          "anyOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "type": "number",
+                              "deprecationMessage": "Not a whole number of cells: the app rounds it.",
+                              "x-code": "ignored_field"
+                            }
+                          ]
+                        },
+                        "y": {
+                          "description": "The row of its top edge. The first is 0.",
+                          "anyOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "type": "number",
+                              "deprecationMessage": "Not a whole number of cells: the app rounds it.",
+                              "x-code": "ignored_field"
+                            }
+                          ]
+                        },
+                        "w": {
+                          "description": "Its width in cells.",
+                          "anyOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "type": "number",
+                              "deprecationMessage": "Not a whole number of cells: the app rounds it.",
+                              "x-code": "ignored_field"
+                            }
+                          ]
+                        },
+                        "h": {
+                          "description": "Its height in cells.",
+                          "anyOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "type": "number",
+                              "deprecationMessage": "Not a whole number of cells: the app rounds it.",
+                              "x-code": "ignored_field"
+                            }
+                          ]
+                        },
+                        "config": {
+                          "description": "The widget's own settings. Leave it out for the widget's defaults.",
+                          "anyOf": [
+                            {
+                              "type": [
+                                "object",
+                                "null"
+                              ],
+                              "properties": {}
+                            },
+                            {
+                              "deprecationMessage": "Not an object: the widget takes its defaults.",
+                              "x-code": "ignored_field"
+                            }
+                          ]
+                        },
+                        "options": {
+                          "description": "Settings every widget has.",
+                          "anyOf": [
+                            {
+                              "type": [
+                                "object",
+                                "null"
+                              ],
+                              "properties": {
+                                "title": {
+                                  "description": "A title of your own.",
+                                  "anyOf": [
+                                    {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    {
+                                      "deprecationMessage": "Not text: the widget keeps its own title.",
+                                      "x-code": "ignored_field"
+                                    }
+                                  ]
+                                },
+                                "accent": {
+                                  "description": "A colour of its own, as #RRGGBB.",
+                                  "anyOf": [
+                                    {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "pattern": "^#[0-9A-Fa-f]{6}$",
+                                      "patternErrorMessage": "must be #RRGGBB"
+                                    },
+                                    {
+                                      "deprecationMessage": "Not #RRGGBB: the widget takes the theme's colour.",
+                                      "x-code": "ignored_field"
+                                    }
+                                  ]
+                                },
+                                "hide_when_empty": {
+                                  "description": "true leaves its place empty while it has nothing to show.",
+                                  "default": false,
+                                  "anyOf": [
+                                    {
+                                      "type": [
+                                        "boolean",
+                                        "null"
+                                      ]
+                                    },
+                                    {
+                                      "deprecationMessage": "Not a value the app knows: it takes false.",
+                                      "x-code": "ignored_field"
+                                    }
+                                  ]
+                                },
+                                "tap": {
+                                  "description": "What a click does instead of what the widget does by itself.",
+                                  "anyOf": [
+                                    {
+                                      "anyOf": [
+                                        {
+                                          "enum": [
+                                            "nothing",
+                                            null
+                                          ],
+                                          "enumDescriptions": [
+                                            "A click does nothing.",
+                                            "Left out: what the widget does by itself."
+                                          ]
+                                        },
+                                        {
+                                          "description": "Opens an app.",
+                                          "type": "object",
+                                          "required": [
+                                            "open_app"
+                                          ],
+                                          "properties": {
+                                            "open_app": {
+                                              "description": "The app's bundle id, such as com.apple.Music.",
+                                              "type": "string"
+                                            }
+                                          },
+                                          "additionalProperties": {
+                                            "deprecationMessage": "Not part of a click: the app leaves it out.",
+                                            "x-code": "ignored_field"
+                                          }
+                                        },
+                                        {
+                                          "description": "Opens a link.",
+                                          "type": "object",
+                                          "required": [
+                                            "open_url"
+                                          ],
+                                          "properties": {
+                                            "open_url": {
+                                              "description": "The address. In a file you share, only https is kept.",
+                                              "anyOf": [
+                                                {
+                                                  "type": "string",
+                                                  "pattern": "^https://[^\\s/?#@]+(?:[/?#]|$)"
+                                                },
+                                                {
+                                                  "type": "string",
+                                                  "deprecationMessage": "Works only in a layout of your own: the app takes it out of a file from somebody else.",
+                                                  "x-code": "hint"
+                                                }
+                                              ]
+                                            }
+                                          },
+                                          "additionalProperties": {
+                                            "deprecationMessage": "Not part of a click: the app leaves it out.",
+                                            "x-code": "ignored_field"
+                                          }
+                                        },
+                                        {
+                                          "description": "Runs a Shortcut.",
+                                          "type": "object",
+                                          "required": [
+                                            "run_shortcut"
+                                          ],
+                                          "properties": {
+                                            "run_shortcut": {
+                                              "description": "The Shortcut's name.",
+                                              "type": "string",
+                                              "deprecationMessage": "Works only in a layout of your own: the app takes it out of a file from somebody else.",
+                                              "x-code": "hint"
+                                            }
+                                          },
+                                          "additionalProperties": {
+                                            "deprecationMessage": "Not part of a click: the app leaves it out.",
+                                            "x-code": "ignored_field"
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "deprecationMessage": "Not a click the app knows: the widget does what it does by itself.",
+                                      "x-code": "ignored_field"
+                                    }
+                                  ]
+                                }
+                              },
+                              "additionalProperties": {
+                                "deprecationMessage": "Not a field this version knows: the app keeps it and does nothing with it.",
+                                "x-code": "hint"
+                              }
+                            },
+                            {
+                              "deprecationMessage": "Not an object: the widget takes the defaults.",
+                              "x-code": "ignored_field"
+                            }
+                          ]
+                        }
+                      },
+                      "additionalProperties": {
+                        "deprecationMessage": "Not a field this version knows: the app keeps it and does nothing with it.",
+                        "x-code": "hint"
+                      }
+                    }
+                  }
+                },
+                "additionalProperties": {
+                  "deprecationMessage": "Not a field this version knows: the app keeps it and does nothing with it.",
+                  "x-code": "hint"
+                }
+              }
+            }
+          },
+          "additionalProperties": {
+            "deprecationMessage": "Not a field this version knows: the app keeps it and does nothing with it.",
+            "x-code": "hint"
+          }
+        },
+        "large": {
+          "description": "The pages at large: 10 by 3 cells.",
+          "type": "object",
+          "required": [
+            "pages"
+          ],
+          "properties": {
+            "pages": {
+              "description": "The pages from left to right, at most 6 in a file you share.",
+              "type": "array",
+              "items": {
+                "description": "One page.",
+                "type": "object",
+                "required": [
+                  "widgets"
+                ],
+                "properties": {
+                  "name": {
+                    "description": "Shown when the pointer is on its symbol.",
+                    "default": "Home",
+                    "anyOf": [
+                      {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      {
+                        "deprecationMessage": "Not a value the app knows: it takes Home.",
+                        "x-code": "ignored_field"
+                      }
+                    ]
+                  },
+                  "symbol": {
+                    "description": "A system symbol name, for the row of pages.",
+                    "default": "house",
+                    "anyOf": [
+                      {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      {
+                        "deprecationMessage": "Not a value the app knows: it takes house.",
+                        "x-code": "ignored_field"
+                      }
+                    ]
+                  },
+                  "widgets": {
+                    "description": "The widgets on it. One that covers another or does not fit is moved to the nearest free place, or to a new page.",
+                    "type": "array",
+                    "items": {
+                      "description": "One widget and where it stands.",
+                      "type": "object",
+                      "required": [
+                        "kind",
+                        "x",
+                        "y",
+                        "w",
+                        "h"
+                      ],
+                      "properties": {
+                        "kind": {
+                          "description": "Which widget: one of the app's, such as inkbead.clock, or a plugin's id, a slash and the id of its widget, such as example.game-players/players.",
+                          "anyOf": [
+                            {
+                              "enum": [
+                                "inkbead.now-playing.classic",
+                                "inkbead.now-playing.scrubber",
+                                "inkbead.now-playing.artwork",
+                                "inkbead.now-playing.mini",
+                                "inkbead.sound",
+                                "inkbead.date",
+                                "inkbead.date-next-event",
+                                "inkbead.agenda",
+                                "inkbead.next-event",
+                                "inkbead.mini-month",
+                                "inkbead.weather",
+                                "inkbead.clock",
+                                "inkbead.world-clock",
+                                "inkbead.timer",
+                                "inkbead.stopwatch",
+                                "inkbead.pomodoro",
+                                "inkbead.day-countdown",
+                                "inkbead.battery",
+                                "inkbead.accessory-batteries",
+                                "inkbead.reminders",
+                                "inkbead.notes",
+                                "inkbead.clipboard",
+                                "inkbead.shortcuts",
+                                "inkbead.downloads",
+                                "inkbead.launcher",
+                                "inkbead.system-stats",
+                                "inkbead.mirror",
+                                "inkbead.tray-preview",
+                                "inkbead.live-strip",
+                                "inkbead.toggles",
+                                "inkbead.photo",
+                                "inkbead.label",
+                                "inkbead.pushed-value"
+                              ],
+                              "enumDescriptions": [
+                                "Now Playing: 4x2, 3x2.",
+                                "Now Playing with a scrubber: 4x2, 6x2.",
+                                "The artwork alone: 2x2.",
+                                "Now Playing in one row: 4x1, 2x1.",
+                                "Volume and output: 2x1, 4x1.",
+                                "Today's date: 2x2, 1x1.",
+                                "The date and the next events: 4x2, 3x2.",
+                                "The day's events: 4x2, 6x2, 4x3.",
+                                "The next event: 2x1, 2x2.",
+                                "This month: 2x2, 3x2.",
+                                "Weather: 2x2, 1x1, 2x1, 3x2, 4x2.",
+                                "Clock: 2x2, 1x1, 2x1, 3x2.",
+                                "Clocks of other places: 2x2, 4x1, 4x2.",
+                                "Timer: 2x2, 2x1.",
+                                "Stopwatch: 2x1.",
+                                "Pomodoro: 2x2, 4x1.",
+                                "Days until a date: 2x1, 1x1.",
+                                "Battery: 2x1, 1x1.",
+                                "Batteries of accessories: 2x1, 2x2, 4x1.",
+                                "Reminders: 2x2, 4x2.",
+                                "Notes: 2x2, 4x2, 4x3.",
+                                "What you copied: 2x2, 4x2.",
+                                "Shortcuts: 2x1, 1x1, 2x2.",
+                                "Downloads: 2x1, 2x2.",
+                                "Apps: 2x2, 1x1, 4x1.",
+                                "Processor, memory and more: 2x2, 1x1, 2x1, 4x1.",
+                                "The camera: 2x2, 3x2.",
+                                "The tray: 2x1, 4x1.",
+                                "What is live: 2x1, 4x1, 6x1, 8x1, 10x1.",
+                                "Switches: 2x1, 1x1, 4x1.",
+                                "A photo: 2x2, 1x1.",
+                                "Your own words: 2x1, 1x1, 1x2, 2x2, 3x1, 3x2, 4x1, 4x2, 6x1, 8x1, 10x1.",
+                                "A value your scripts send: 2x1, 1x1, 2x2."
+                              ]
+                            },
+                            {
+                              "type": "string",
+                              "pattern": "^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+/[^/]+$"
+                            },
+                            {
+                              "type": "string",
+                              "minLength": 1,
+                              "deprecationMessage": "Not a widget the app has: an empty widget with its name is drawn.",
+                              "x-code": "ignored_field"
+                            }
+                          ]
+                        },
+                        "x": {
+                          "description": "The column of its left edge. The first is 0.",
+                          "anyOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "type": "number",
+                              "deprecationMessage": "Not a whole number of cells: the app rounds it.",
+                              "x-code": "ignored_field"
+                            }
+                          ]
+                        },
+                        "y": {
+                          "description": "The row of its top edge. The first is 0.",
+                          "anyOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "type": "number",
+                              "deprecationMessage": "Not a whole number of cells: the app rounds it.",
+                              "x-code": "ignored_field"
+                            }
+                          ]
+                        },
+                        "w": {
+                          "description": "Its width in cells.",
+                          "anyOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "type": "number",
+                              "deprecationMessage": "Not a whole number of cells: the app rounds it.",
+                              "x-code": "ignored_field"
+                            }
+                          ]
+                        },
+                        "h": {
+                          "description": "Its height in cells.",
+                          "anyOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "type": "number",
+                              "deprecationMessage": "Not a whole number of cells: the app rounds it.",
+                              "x-code": "ignored_field"
+                            }
+                          ]
+                        },
+                        "config": {
+                          "description": "The widget's own settings. Leave it out for the widget's defaults.",
+                          "anyOf": [
+                            {
+                              "type": [
+                                "object",
+                                "null"
+                              ],
+                              "properties": {}
+                            },
+                            {
+                              "deprecationMessage": "Not an object: the widget takes its defaults.",
+                              "x-code": "ignored_field"
+                            }
+                          ]
+                        },
+                        "options": {
+                          "description": "Settings every widget has.",
+                          "anyOf": [
+                            {
+                              "type": [
+                                "object",
+                                "null"
+                              ],
+                              "properties": {
+                                "title": {
+                                  "description": "A title of your own.",
+                                  "anyOf": [
+                                    {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    {
+                                      "deprecationMessage": "Not text: the widget keeps its own title.",
+                                      "x-code": "ignored_field"
+                                    }
+                                  ]
+                                },
+                                "accent": {
+                                  "description": "A colour of its own, as #RRGGBB.",
+                                  "anyOf": [
+                                    {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "pattern": "^#[0-9A-Fa-f]{6}$",
+                                      "patternErrorMessage": "must be #RRGGBB"
+                                    },
+                                    {
+                                      "deprecationMessage": "Not #RRGGBB: the widget takes the theme's colour.",
+                                      "x-code": "ignored_field"
+                                    }
+                                  ]
+                                },
+                                "hide_when_empty": {
+                                  "description": "true leaves its place empty while it has nothing to show.",
+                                  "default": false,
+                                  "anyOf": [
+                                    {
+                                      "type": [
+                                        "boolean",
+                                        "null"
+                                      ]
+                                    },
+                                    {
+                                      "deprecationMessage": "Not a value the app knows: it takes false.",
+                                      "x-code": "ignored_field"
+                                    }
+                                  ]
+                                },
+                                "tap": {
+                                  "description": "What a click does instead of what the widget does by itself.",
+                                  "anyOf": [
+                                    {
+                                      "anyOf": [
+                                        {
+                                          "enum": [
+                                            "nothing",
+                                            null
+                                          ],
+                                          "enumDescriptions": [
+                                            "A click does nothing.",
+                                            "Left out: what the widget does by itself."
+                                          ]
+                                        },
+                                        {
+                                          "description": "Opens an app.",
+                                          "type": "object",
+                                          "required": [
+                                            "open_app"
+                                          ],
+                                          "properties": {
+                                            "open_app": {
+                                              "description": "The app's bundle id, such as com.apple.Music.",
+                                              "type": "string"
+                                            }
+                                          },
+                                          "additionalProperties": {
+                                            "deprecationMessage": "Not part of a click: the app leaves it out.",
+                                            "x-code": "ignored_field"
+                                          }
+                                        },
+                                        {
+                                          "description": "Opens a link.",
+                                          "type": "object",
+                                          "required": [
+                                            "open_url"
+                                          ],
+                                          "properties": {
+                                            "open_url": {
+                                              "description": "The address. In a file you share, only https is kept.",
+                                              "anyOf": [
+                                                {
+                                                  "type": "string",
+                                                  "pattern": "^https://[^\\s/?#@]+(?:[/?#]|$)"
+                                                },
+                                                {
+                                                  "type": "string",
+                                                  "deprecationMessage": "Works only in a layout of your own: the app takes it out of a file from somebody else.",
+                                                  "x-code": "hint"
+                                                }
+                                              ]
+                                            }
+                                          },
+                                          "additionalProperties": {
+                                            "deprecationMessage": "Not part of a click: the app leaves it out.",
+                                            "x-code": "ignored_field"
+                                          }
+                                        },
+                                        {
+                                          "description": "Runs a Shortcut.",
+                                          "type": "object",
+                                          "required": [
+                                            "run_shortcut"
+                                          ],
+                                          "properties": {
+                                            "run_shortcut": {
+                                              "description": "The Shortcut's name.",
+                                              "type": "string",
+                                              "deprecationMessage": "Works only in a layout of your own: the app takes it out of a file from somebody else.",
+                                              "x-code": "hint"
+                                            }
+                                          },
+                                          "additionalProperties": {
+                                            "deprecationMessage": "Not part of a click: the app leaves it out.",
+                                            "x-code": "ignored_field"
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "deprecationMessage": "Not a click the app knows: the widget does what it does by itself.",
+                                      "x-code": "ignored_field"
+                                    }
+                                  ]
+                                }
+                              },
+                              "additionalProperties": {
+                                "deprecationMessage": "Not a field this version knows: the app keeps it and does nothing with it.",
+                                "x-code": "hint"
+                              }
+                            },
+                            {
+                              "deprecationMessage": "Not an object: the widget takes the defaults.",
+                              "x-code": "ignored_field"
+                            }
+                          ]
+                        }
+                      },
+                      "additionalProperties": {
+                        "deprecationMessage": "Not a field this version knows: the app keeps it and does nothing with it.",
+                        "x-code": "hint"
+                      }
+                    }
+                  }
+                },
+                "additionalProperties": {
+                  "deprecationMessage": "Not a field this version knows: the app keeps it and does nothing with it.",
+                  "x-code": "hint"
+                }
+              }
+            }
+          },
+          "additionalProperties": {
+            "deprecationMessage": "Not a field this version knows: the app keeps it and does nothing with it.",
+            "x-code": "hint"
+          }
+        }
+      },
+      "additionalProperties": {
+        "deprecationMessage": "Not a field this version knows: the app keeps it and does nothing with it.",
+        "x-code": "hint"
+      },
+      "x-rule": "grid",
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "required": [
+                "small"
+              ]
+            },
+            {
+              "required": [
+                "medium"
+              ]
+            },
+            {
+              "required": [
+                "large"
+              ]
+            }
+          ],
+          "errorMessage": "needs small, medium or large with its pages"
+        }
+      ]
+    }
+  },
+  "additionalProperties": {
+    "deprecationMessage": "Not a field this version knows: the app keeps it and does nothing with it.",
+    "x-code": "hint"
+  },
+  "examples": [
+    {
+      "v": 1,
+      "name": "Classic",
+      "designed_for": "medium",
+      "sizes": {
+        "medium": {
+          "pages": [
+            {
+              "name": "Home",
+              "symbol": "house",
+              "widgets": [
+                {
+                  "kind": "inkbead.now-playing.classic",
+                  "x": 0,
+                  "y": 0,
+                  "w": 4,
+                  "h": 2,
+                  "config": {}
+                },
+                {
+                  "kind": "inkbead.date-next-event",
+                  "x": 4,
+                  "y": 0,
+                  "w": 4,
+                  "h": 2,
+                  "config": {
+                    "events": 2
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "small": {
+          "pages": [
+            {
+              "name": "Home",
+              "symbol": "house",
+              "widgets": [
+                {
+                  "kind": "inkbead.now-playing.classic",
+                  "x": 0,
+                  "y": 0,
+                  "w": 3,
+                  "h": 2,
+                  "config": {}
+                },
+                {
+                  "kind": "inkbead.date-next-event",
+                  "x": 3,
+                  "y": 0,
+                  "w": 3,
+                  "h": 2,
+                  "config": {
+                    "events": 1
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

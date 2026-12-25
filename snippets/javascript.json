@@ -1,0 +1,26 @@
+{
+  "title": "JavaScript",
+  "for": "Anybody who writes JavaScript or TypeScript",
+  "shows": "A card with its progress, or a question that waits for your answer.",
+  "order": 10,
+  "docs": "client-libraries.md",
+  "card": {
+    "id": "export",
+    "title": "Export",
+    "value": "40%",
+    "progress": 0.4
+  },
+  "languages": [
+    {
+      "language": "js",
+      "label": "A card",
+      "code": "import { Inkbead } from \"inkbead\";\n\nconst inkbead = new Inkbead();\nawait inkbead.push({ id: \"export\", title: \"Export\", progress: 0.4, value: \"40%\" });\nawait inkbead.update(\"export\", { progress: 0.9, value: \"90%\" });\nawait inkbead.end(\"export\");"
+    },
+    {
+      "language": "js",
+      "label": "A question",
+      "check": "tap=\"allow\"",
+      "code": "import { Inkbead } from \"inkbead\";\n\nif ((await new Inkbead().ask({ title: \"Deploy\", question: \"Deploy to production?\" })) === \"allow\") {\n  console.log(\"deploying\");\n}"
+    }
+  ]
+}

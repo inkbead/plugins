@@ -1,0 +1,589 @@
+{
+  "steps" : [
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "headers" : {
+            "Authorization" : "Bearer example-token",
+            "Client-Id" : "exampleclientid"
+          },
+          "method" : "GET",
+          "url" : "https://api.twitch.tv/helix/channels/followers?broadcaster_id=1001&first=20"
+        },
+        {
+          "headers" : {
+            "Authorization" : "Bearer example-token",
+            "Client-Id" : "exampleclientid"
+          },
+          "method" : "GET",
+          "url" : "https://api.twitch.tv/helix/streams?user_id=1001"
+        },
+        {
+          "headers" : {
+            "Authorization" : "OAuth example-token"
+          },
+          "method" : "GET",
+          "url" : "https://id.twitch.tv/oauth2/validate"
+        }
+      ],
+      "storage" : {
+        "channel" : {
+          "followedAt" : "2026-12-23T09:00:00Z",
+          "user" : "1001"
+        }
+      },
+      "widgets" : [
+        {
+          "id" : "channel",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Twitch",
+                "type" : "stat",
+                "value" : "3"
+              },
+              {
+                "text" : "followers",
+                "type" : "text"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Twitch followers",
+                "type" : "stat",
+                "value" : "3"
+              },
+              {
+                "text" : "Not live",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Twitch followers",
+                "type" : "stat",
+                "value" : "3"
+              },
+              {
+                "text" : "Not live",
+                "type" : "text"
+              }
+            ]
+          },
+          "tint" : "purple",
+          "title" : "Twitch",
+          "url" : "https://www.twitch.tv/examplechannel"
+        }
+      ]
+    },
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "headers" : {
+            "Authorization" : "Bearer example-token",
+            "Client-Id" : "exampleclientid"
+          },
+          "method" : "GET",
+          "url" : "https://api.twitch.tv/helix/channels/followers?broadcaster_id=1001&first=20"
+        },
+        {
+          "headers" : {
+            "Authorization" : "Bearer example-token",
+            "Client-Id" : "exampleclientid"
+          },
+          "method" : "GET",
+          "url" : "https://api.twitch.tv/helix/streams?user_id=1001"
+        },
+        {
+          "headers" : {
+            "Authorization" : "OAuth example-token"
+          },
+          "method" : "GET",
+          "url" : "https://id.twitch.tv/oauth2/validate"
+        }
+      ],
+      "storage" : {
+        "channel" : {
+          "followedAt" : "2026-12-23T09:00:00Z",
+          "user" : "1001"
+        }
+      },
+      "widgets" : [
+        {
+          "id" : "channel",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Twitch",
+                "type" : "stat",
+                "value" : "3"
+              },
+              {
+                "text" : "followers",
+                "type" : "text"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Twitch followers",
+                "type" : "stat",
+                "value" : "3"
+              },
+              {
+                "text" : "Not live",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Twitch followers",
+                "type" : "stat",
+                "value" : "3"
+              },
+              {
+                "text" : "Not live",
+                "type" : "text"
+              }
+            ]
+          },
+          "tint" : "purple",
+          "title" : "Twitch",
+          "url" : "https://www.twitch.tv/examplechannel"
+        }
+      ]
+    },
+    {
+      "activities" : [
+        {
+          "icon" : "person.badge.plus",
+          "id" : "follow-1798027290000",
+          "state" : "done",
+          "status" : "+1",
+          "subtitle" : "Viewer4",
+          "template" : "status",
+          "tint" : "purple",
+          "title" : "New Twitch follower",
+          "ttl" : 20,
+          "url" : "https://www.twitch.tv/viewer4"
+        }
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "headers" : {
+            "Authorization" : "Bearer example-token",
+            "Client-Id" : "exampleclientid"
+          },
+          "method" : "GET",
+          "url" : "https://api.twitch.tv/helix/channels/followers?broadcaster_id=1001&first=20"
+        },
+        {
+          "headers" : {
+            "Authorization" : "Bearer example-token",
+            "Client-Id" : "exampleclientid"
+          },
+          "method" : "GET",
+          "url" : "https://api.twitch.tv/helix/streams?user_id=1001"
+        },
+        {
+          "headers" : {
+            "Authorization" : "OAuth example-token"
+          },
+          "method" : "GET",
+          "url" : "https://id.twitch.tv/oauth2/validate"
+        }
+      ],
+      "storage" : {
+        "channel" : {
+          "followedAt" : "2026-12-23T12:01:30Z",
+          "user" : "1001"
+        }
+      },
+      "widgets" : [
+        {
+          "id" : "channel",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Twitch",
+                "type" : "stat",
+                "value" : "4"
+              },
+              {
+                "text" : "followers",
+                "type" : "text"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Twitch followers",
+                "type" : "stat",
+                "value" : "4"
+              },
+              {
+                "text" : "Not live",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Twitch followers",
+                "type" : "stat",
+                "value" : "4"
+              },
+              {
+                "text" : "Not live",
+                "type" : "text"
+              }
+            ]
+          },
+          "tint" : "purple",
+          "title" : "Twitch",
+          "url" : "https://www.twitch.tv/examplechannel"
+        }
+      ]
+    },
+    {
+      "activities" : [
+        {
+          "icon" : "person.badge.plus",
+          "id" : "follow-1798027329000",
+          "state" : "done",
+          "status" : "+5",
+          "subtitle" : "Viewer9, Viewer8, Viewer7 and others",
+          "template" : "status",
+          "tint" : "purple",
+          "title" : "5 new Twitch followers",
+          "ttl" : 20,
+          "url" : "https://www.twitch.tv/viewer9"
+        }
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "headers" : {
+            "Authorization" : "Bearer example-token",
+            "Client-Id" : "exampleclientid"
+          },
+          "method" : "GET",
+          "url" : "https://api.twitch.tv/helix/channels/followers?broadcaster_id=1001&first=20"
+        },
+        {
+          "headers" : {
+            "Authorization" : "Bearer example-token",
+            "Client-Id" : "exampleclientid"
+          },
+          "method" : "GET",
+          "url" : "https://api.twitch.tv/helix/streams?user_id=1001"
+        },
+        {
+          "headers" : {
+            "Authorization" : "OAuth example-token"
+          },
+          "method" : "GET",
+          "url" : "https://id.twitch.tv/oauth2/validate"
+        }
+      ],
+      "storage" : {
+        "channel" : {
+          "followedAt" : "2026-12-23T12:02:09Z",
+          "user" : "1001"
+        }
+      },
+      "widgets" : [
+        {
+          "id" : "channel",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Twitch",
+                "type" : "stat",
+                "value" : "9"
+              },
+              {
+                "text" : "followers",
+                "type" : "text"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Twitch followers",
+                "type" : "stat",
+                "value" : "9"
+              },
+              {
+                "text" : "Not live",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Twitch followers",
+                "type" : "stat",
+                "value" : "9"
+              },
+              {
+                "text" : "Not live",
+                "type" : "text"
+              }
+            ]
+          },
+          "tint" : "purple",
+          "title" : "Twitch",
+          "url" : "https://www.twitch.tv/examplechannel"
+        }
+      ]
+    },
+    {
+      "activities" : [
+        {
+          "icon" : "person.badge.plus",
+          "id" : "follow-1798027428000",
+          "state" : "done",
+          "status" : "20+",
+          "subtitle" : "Viewer48, Viewer47, Viewer46 and others",
+          "template" : "status",
+          "tint" : "purple",
+          "title" : "20+ new Twitch followers",
+          "ttl" : 20,
+          "url" : "https://www.twitch.tv/viewer48"
+        }
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "headers" : {
+            "Authorization" : "Bearer example-token",
+            "Client-Id" : "exampleclientid"
+          },
+          "method" : "GET",
+          "url" : "https://api.twitch.tv/helix/channels/followers?broadcaster_id=1001&first=20"
+        },
+        {
+          "headers" : {
+            "Authorization" : "Bearer example-token",
+            "Client-Id" : "exampleclientid"
+          },
+          "method" : "GET",
+          "url" : "https://api.twitch.tv/helix/streams?user_id=1001"
+        },
+        {
+          "headers" : {
+            "Authorization" : "OAuth example-token"
+          },
+          "method" : "GET",
+          "url" : "https://id.twitch.tv/oauth2/validate"
+        }
+      ],
+      "storage" : {
+        "channel" : {
+          "followedAt" : "2026-12-23T12:03:48Z",
+          "user" : "1001"
+        }
+      },
+      "widgets" : [
+        {
+          "id" : "channel",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Twitch",
+                "type" : "stat",
+                "value" : "48"
+              },
+              {
+                "text" : "followers",
+                "type" : "text"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Twitch followers",
+                "type" : "stat",
+                "value" : "48"
+              },
+              {
+                "text" : "Not live",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Twitch followers",
+                "type" : "stat",
+                "value" : "48"
+              },
+              {
+                "text" : "Not live",
+                "type" : "text"
+              }
+            ]
+          },
+          "tint" : "purple",
+          "title" : "Twitch",
+          "url" : "https://www.twitch.tv/examplechannel"
+        }
+      ]
+    },
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "headers" : {
+            "Authorization" : "Bearer example-token",
+            "Client-Id" : "exampleclientid"
+          },
+          "method" : "GET",
+          "url" : "https://api.twitch.tv/helix/channels/followers?broadcaster_id=1001&first=20"
+        },
+        {
+          "headers" : {
+            "Authorization" : "Bearer example-token",
+            "Client-Id" : "exampleclientid"
+          },
+          "method" : "GET",
+          "url" : "https://api.twitch.tv/helix/streams?user_id=1001"
+        },
+        {
+          "headers" : {
+            "Authorization" : "OAuth example-token"
+          },
+          "method" : "GET",
+          "url" : "https://id.twitch.tv/oauth2/validate"
+        }
+      ],
+      "storage" : {
+        "channel" : {
+          "followedAt" : "2026-12-23T12:03:48Z",
+          "user" : "1001"
+        }
+      },
+      "widgets" : [
+        {
+          "id" : "channel",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Twitch",
+                "type" : "stat",
+                "value" : "47"
+              },
+              {
+                "text" : "followers",
+                "type" : "text"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Twitch followers",
+                "type" : "stat",
+                "value" : "47"
+              },
+              {
+                "text" : "Not live",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Twitch followers",
+                "type" : "stat",
+                "value" : "47"
+              },
+              {
+                "text" : "Not live",
+                "type" : "text"
+              }
+            ]
+          },
+          "tint" : "purple",
+          "title" : "Twitch",
+          "url" : "https://www.twitch.tv/examplechannel"
+        }
+      ]
+    }
+  ]
+}

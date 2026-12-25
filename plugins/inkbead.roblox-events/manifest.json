@@ -1,0 +1,20 @@
+{
+  "id": "inkbead.roblox-events",
+  "name": "In-game events",
+  "version": "1.0.2",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Games",
+  "description": "Your Roblox game tells you about joins and purchases as they happen. Comes with the module to put in it.",
+  "icon": "bell.fill",
+  "pollClass": "cloud_push",
+  "webhook": { "verify": { "scheme": "none" } },
+  "settings": [
+    { "type": "info", "label": "Your game needs a small module", "help": "This page has the steps and a link to the module. The web address alone is not enough.", "url": "https://inkbead.app/docs/roblox" },
+    { "key": "cards", "label": "Show a card for purchases", "type": "toggle", "default": true }
+  ],
+  "widgets": [
+    { "id": "joins", "name": "Joins today", "sizes": ["2x1", "1x1"] },
+    { "id": "robux", "name": "Robux today", "sizes": ["2x1", "1x1"] }
+  ]
+}

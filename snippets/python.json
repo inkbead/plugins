@@ -1,0 +1,26 @@
+{
+  "title": "Python",
+  "for": "Anybody who writes Python",
+  "shows": "A card with its progress, or a question that waits for your answer.",
+  "order": 9,
+  "docs": "client-libraries.md",
+  "card": {
+    "id": "export",
+    "title": "Export",
+    "value": "40%",
+    "progress": 0.4
+  },
+  "languages": [
+    {
+      "language": "python",
+      "label": "A card",
+      "code": "from inkbead import Inkbead\n\ninkbead = Inkbead()\ninkbead.push(id=\"export\", title=\"Export\", progress=0.4, value=\"40%\")\ninkbead.update(\"export\", progress=0.9, value=\"90%\")\ninkbead.end(\"export\")"
+    },
+    {
+      "language": "python",
+      "label": "A question",
+      "check": "tap=\"allow\"",
+      "code": "from inkbead import Inkbead\n\nif Inkbead().ask(\"Deploy\", \"Deploy to production?\") == \"allow\":\n    print(\"deploying\")"
+    }
+  ]
+}

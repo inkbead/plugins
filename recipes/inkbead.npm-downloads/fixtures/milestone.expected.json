@@ -1,0 +1,173 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "downloads",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "npm",
+                "type" : "stat",
+                "value" : "996"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "left-turn",
+                "type" : "stat",
+                "value" : "996"
+              },
+              {
+                "lines" : 1,
+                "text" : "downloads a week",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "left-turn",
+                "type" : "stat",
+                "value" : "996"
+              },
+              {
+                "lines" : 1,
+                "text" : "downloads a week",
+                "type" : "text"
+              },
+              {
+                "lines" : 1,
+                "text" : "npm, to 2026-12-22",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  996
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "red",
+          "title" : "left-turn",
+          "url" : "https://www.npmjs.com/package/left-turn"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.npmjs.org/downloads/point/last-week/left-turn"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+          {
+            "icon" : "arrow.down.circle.fill",
+            "id" : "milestone",
+            "priority" : "high",
+            "state" : "done",
+            "status" : "1,012 a week",
+            "subtitle" : "Milestone reached",
+            "template" : "status",
+            "tint" : "red",
+            "title" : "left-turn",
+            "ttl" : 60,
+            "value" : "1,012"
+          }
+        ],
+        "widget" : {
+          "id" : "downloads",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "npm",
+                "type" : "stat",
+                "value" : "1,012"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "left-turn",
+                "type" : "stat",
+                "value" : "1,012"
+              },
+              {
+                "lines" : 1,
+                "text" : "downloads a week",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "left-turn",
+                "type" : "stat",
+                "value" : "1,012"
+              },
+              {
+                "lines" : 1,
+                "text" : "downloads a week",
+                "type" : "text"
+              },
+              {
+                "lines" : 1,
+                "text" : "npm, to 2026-12-23",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  996,
+                  1012
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "red",
+          "title" : "left-turn",
+          "url" : "https://www.npmjs.com/package/left-turn"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.npmjs.org/downloads/point/last-week/left-turn"
+      }
+    }
+  ]
+}

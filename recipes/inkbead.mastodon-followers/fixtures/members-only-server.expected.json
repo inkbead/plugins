@@ -1,0 +1,13 @@
+{
+  "steps" : [
+    {
+      "problem" : "This method requires an authenticated user",
+      "request" : {
+        "query" : {
+          "acct" : "kate"
+        },
+        "url" : "https://social.example.com/api/v1/accounts/lookup"
+      }
+    }
+  ]
+}

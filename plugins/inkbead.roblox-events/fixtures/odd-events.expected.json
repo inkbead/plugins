@@ -1,0 +1,126 @@
+{
+  "steps" : [
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+
+      ],
+      "storage" : {
+        "today" : {
+          "day" : "Tue Dec 22 2026",
+          "joins" : 0,
+          "purchases" : 1,
+          "robux" : 10
+        }
+      },
+      "widgets" : [
+        {
+          "id" : "joins",
+          "layout" : [
+            {
+              "label" : "Joins today",
+              "type" : "stat",
+              "value" : "0"
+            }
+          ],
+          "refresh" : 86400,
+          "tint" : "blue",
+          "title" : "Joins today"
+        },
+        {
+          "id" : "robux",
+          "layout" : [
+            {
+              "label" : "Robux today",
+              "type" : "stat",
+              "value" : "R$10"
+            },
+            {
+              "text" : "1 purchase",
+              "type" : "text"
+            }
+          ],
+          "refresh" : 86400,
+          "tint" : "green",
+          "title" : "Robux today"
+        }
+      ]
+    },
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+
+      ],
+      "storage" : {
+        "today" : {
+          "day" : "Tue Dec 22 2026",
+          "joins" : 0,
+          "purchases" : 1,
+          "robux" : 10
+        }
+      },
+      "widgets" : [
+        {
+          "id" : "joins",
+          "layout" : [
+            {
+              "label" : "Joins today",
+              "type" : "stat",
+              "value" : "0"
+            }
+          ],
+          "refresh" : 86400,
+          "tint" : "blue",
+          "title" : "Joins today"
+        },
+        {
+          "id" : "robux",
+          "layout" : [
+            {
+              "label" : "Robux today",
+              "type" : "stat",
+              "value" : "R$10"
+            },
+            {
+              "text" : "1 purchase",
+              "type" : "text"
+            }
+          ],
+          "refresh" : 86400,
+          "tint" : "green",
+          "title" : "Robux today"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+          {
+            "history" : [
+              1284
+            ],
+            "icon" : "curlybraces",
+            "id" : "value",
+            "state" : "running",
+            "template" : "counter",
+            "title" : "Sign-ups",
+            "value" : "1,284"
+          }
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "value",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Sign-ups",
+                "type" : "stat",
+                "value" : "1,284"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Sign-ups",
+                "type" : "stat",
+                "value" : "1,284"
+              },
+              {
+                "lines" : 1,
+                "text" : "api.example.com",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Sign-ups",
+                "type" : "stat",
+                "value" : "1,284"
+              },
+              {
+                "lines" : 1,
+                "text" : "api.example.com",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  1284
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "accent",
+          "title" : "api.example.com"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.example.com/v1/stats?range=day"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+          {
+            "history" : [
+              1284,
+              1290
+            ],
+            "icon" : "curlybraces",
+            "id" : "value",
+            "state" : "running",
+            "template" : "counter",
+            "title" : "Sign-ups",
+            "value" : "1,290"
+          }
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "value",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Sign-ups",
+                "type" : "stat",
+                "value" : "1,290"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Sign-ups",
+                "type" : "stat",
+                "value" : "1,290"
+              },
+              {
+                "lines" : 1,
+                "text" : "api.example.com",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Sign-ups",
+                "type" : "stat",
+                "value" : "1,290"
+              },
+              {
+                "lines" : 1,
+                "text" : "api.example.com",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  1284,
+                  1290
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "accent",
+          "title" : "api.example.com"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.example.com/v1/stats?range=day"
+      }
+    }
+  ]
+}

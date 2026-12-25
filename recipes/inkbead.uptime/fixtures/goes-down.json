@@ -1,0 +1,29 @@
+{
+  "title": "it goes down",
+  "settings": {
+    "host": "example.com",
+    "path": "health/live"
+  },
+  "now": "2026-12-22T14:02:00Z",
+  "steps": [
+    {
+      "status": 200
+    },
+    {
+      "after": 60,
+      "status": 503
+    },
+    {
+      "after": 60,
+      "status": 0
+    },
+    {
+      "after": 60,
+      "status": 0
+    },
+    {
+      "after": 60,
+      "status": 200
+    }
+  ]
+}

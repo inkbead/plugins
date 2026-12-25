@@ -1,0 +1,481 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://inkbead.app/schema/theme.v1.json",
+  "title": "Theme",
+  "description": "How Inkbead looks. Every field but v and name may be left out.",
+  "type": "object",
+  "required": [
+    "v",
+    "name"
+  ],
+  "properties": {
+    "$schema": {
+      "description": "Address of this schema, for editors. The app does not use it.",
+      "type": "string"
+    },
+    "v": {
+      "description": "Version of the format. Always 1.",
+      "type": "number",
+      "maximum": 1,
+      "default": 1,
+      "errorMessage": "must be 1: a higher number is from a newer version of the app"
+    },
+    "name": {
+      "description": "The name people see, and the file's name: leave out / and :.",
+      "type": "string",
+      "minLength": 1
+    },
+    "skin": {
+      "description": "What the island is made of. black unless you say otherwise.",
+      "default": "black",
+      "anyOf": [
+        {
+          "enum": [
+            "black",
+            "glass",
+            null
+          ],
+          "enumDescriptions": [
+            "Black, so that it is one with the notch.",
+            "Glass on a screen without a notch, from macOS 26. Black everywhere else.",
+            "Left out."
+          ]
+        },
+        {
+          "deprecationMessage": "Not a value the app knows: it takes black.",
+          "x-code": "ignored_field"
+        }
+      ]
+    },
+    "tint_strength": {
+      "description": "How far the colour of a card reaches. subtle unless you say otherwise.",
+      "default": "subtle",
+      "anyOf": [
+        {
+          "enum": [
+            "subtle",
+            "none",
+            "strong",
+            null
+          ],
+          "enumDescriptions": [
+            "The icon and the bars.",
+            "Nowhere: everything is white.",
+            "Also the value and the glow.",
+            "Left out."
+          ]
+        },
+        {
+          "deprecationMessage": "Not a value the app knows: it takes subtle.",
+          "x-code": "ignored_field"
+        }
+      ]
+    },
+    "glow": {
+      "description": "The light the artwork throws while music plays. soft unless you say otherwise.",
+      "default": "soft",
+      "anyOf": [
+        {
+          "enum": [
+            "soft",
+            "off",
+            "vivid",
+            null
+          ],
+          "enumDescriptions": [
+            "A soft glow.",
+            "None.",
+            "A bright glow.",
+            "Left out."
+          ]
+        },
+        {
+          "deprecationMessage": "Not a value the app knows: it takes soft.",
+          "x-code": "ignored_field"
+        }
+      ]
+    },
+    "corner_style": {
+      "description": "The shape of corners. continuous unless you say otherwise.",
+      "default": "continuous",
+      "anyOf": [
+        {
+          "enum": [
+            "continuous",
+            "round",
+            "tight",
+            null
+          ],
+          "enumDescriptions": [
+            "Smooth, as the Mac draws them.",
+            "Parts of a circle.",
+            "Small corners.",
+            "Left out."
+          ]
+        },
+        {
+          "deprecationMessage": "Not a value the app knows: it takes continuous.",
+          "x-code": "ignored_field"
+        }
+      ]
+    },
+    "corner_scale": {
+      "description": "How large corners are. From 0.7 to 1.3; 1 unless you say otherwise.",
+      "default": 1,
+      "anyOf": [
+        {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.7,
+          "maximum": 1.3
+        },
+        {
+          "type": "number",
+          "deprecationMessage": "Outside 0.7 to 1.3: the app takes the nearer end.",
+          "x-code": "ignored_field"
+        },
+        {
+          "deprecationMessage": "Not a number: the app takes 1.",
+          "x-code": "ignored_field"
+        }
+      ]
+    },
+    "pill_scale": {
+      "description": "How large the closed island is. From 0.9 to 1.15; 1 unless you say otherwise.",
+      "default": 1,
+      "anyOf": [
+        {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.9,
+          "maximum": 1.15
+        },
+        {
+          "type": "number",
+          "deprecationMessage": "Outside 0.9 to 1.15: the app takes the nearer end.",
+          "x-code": "ignored_field"
+        },
+        {
+          "deprecationMessage": "Not a number: the app takes 1.",
+          "x-code": "ignored_field"
+        }
+      ]
+    },
+    "wing_cap_left": {
+      "description": "The most points the closed island may grow to the left of the notch. From 0 to 64; 64 unless you say otherwise.",
+      "default": 64,
+      "anyOf": [
+        {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 64
+        },
+        {
+          "type": "number",
+          "deprecationMessage": "Outside 0 to 64: the app takes the nearer end.",
+          "x-code": "ignored_field"
+        },
+        {
+          "deprecationMessage": "Not a number: the app takes 64.",
+          "x-code": "ignored_field"
+        }
+      ]
+    },
+    "wing_cap_right": {
+      "description": "The most points the closed island may grow to the right of the notch. From 0 to 64; 64 unless you say otherwise.",
+      "default": 64,
+      "anyOf": [
+        {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 64
+        },
+        {
+          "type": "number",
+          "deprecationMessage": "Outside 0 to 64: the app takes the nearer end.",
+          "x-code": "ignored_field"
+        },
+        {
+          "deprecationMessage": "Not a number: the app takes 64.",
+          "x-code": "ignored_field"
+        }
+      ]
+    },
+    "grow_left_only": {
+      "description": "true if the closed island grows only to the left, away from the icons of the menu bar.",
+      "default": false,
+      "anyOf": [
+        {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        {
+          "deprecationMessage": "Not a value the app knows: it takes false.",
+          "x-code": "ignored_field"
+        }
+      ]
+    },
+    "dividers": {
+      "description": "The lines between widgets. hairline unless you say otherwise.",
+      "default": "hairline",
+      "anyOf": [
+        {
+          "enum": [
+            "hairline",
+            "none",
+            "dotted",
+            null
+          ],
+          "enumDescriptions": [
+            "A thin line.",
+            "None.",
+            "Dots.",
+            "Left out."
+          ]
+        },
+        {
+          "deprecationMessage": "Not a value the app knows: it takes hairline.",
+          "x-code": "ignored_field"
+        }
+      ]
+    },
+    "widget_backdrop": {
+      "description": "What a widget stands on. none unless you say otherwise.",
+      "default": "none",
+      "anyOf": [
+        {
+          "enum": [
+            "none",
+            "tile",
+            "outline",
+            null
+          ],
+          "enumDescriptions": [
+            "The island itself.",
+            "A soft background behind each widget.",
+            "A line round each widget.",
+            "Left out."
+          ]
+        },
+        {
+          "deprecationMessage": "Not a value the app knows: it takes none.",
+          "x-code": "ignored_field"
+        }
+      ]
+    },
+    "type_scale": {
+      "description": "The size of text. m unless you say otherwise.",
+      "default": "m",
+      "anyOf": [
+        {
+          "enum": [
+            "m",
+            "s",
+            "l",
+            "xl",
+            null
+          ],
+          "enumDescriptions": [
+            "Medium.",
+            "Small.",
+            "Large.",
+            "Very large.",
+            "Left out."
+          ]
+        },
+        {
+          "deprecationMessage": "Not a value the app knows: it takes m.",
+          "x-code": "ignored_field"
+        }
+      ]
+    },
+    "type_face": {
+      "description": "The typeface. sf_pro unless you say otherwise.",
+      "default": "sf_pro",
+      "anyOf": [
+        {
+          "enum": [
+            "sf_pro",
+            "rounded",
+            "mono",
+            null
+          ],
+          "enumDescriptions": [
+            "The Mac's own.",
+            "Rounded.",
+            "Digits of equal width.",
+            "Left out."
+          ]
+        },
+        {
+          "deprecationMessage": "Not a value the app knows: it takes sf_pro.",
+          "x-code": "ignored_field"
+        }
+      ]
+    },
+    "number_weight": {
+      "description": "How bold large numbers are. thin unless you say otherwise.",
+      "default": "thin",
+      "anyOf": [
+        {
+          "enum": [
+            "thin",
+            "light",
+            "regular",
+            null
+          ],
+          "enumDescriptions": [
+            "Thin.",
+            "Light.",
+            "Regular.",
+            "Left out."
+          ]
+        },
+        {
+          "deprecationMessage": "Not a value the app knows: it takes thin.",
+          "x-code": "ignored_field"
+        }
+      ]
+    },
+    "accent": {
+      "description": "The colour of what has none of its own: reference, system, artwork, or a colour as #RRGGBB. reference unless you say otherwise.",
+      "default": "reference",
+      "anyOf": [
+        {
+          "anyOf": [
+            {
+              "enum": [
+                "reference",
+                "system",
+                "artwork",
+                null
+              ],
+              "enumDescriptions": [
+                "Red, on the weekday.",
+                "The accent colour in System Settings.",
+                "Taken from the artwork while music plays.",
+                "Left out: reference."
+              ]
+            },
+            {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            }
+          ]
+        },
+        {
+          "deprecationMessage": "Not a value the app knows: it takes reference.",
+          "x-code": "ignored_field"
+        }
+      ]
+    },
+    "event_chips": {
+      "description": "The colour of calendar events. calendar unless you say otherwise.",
+      "default": "calendar",
+      "anyOf": [
+        {
+          "enum": [
+            "calendar",
+            "accent",
+            null
+          ],
+          "enumDescriptions": [
+            "Each calendar's own.",
+            "The accent.",
+            "Left out."
+          ]
+        },
+        {
+          "deprecationMessage": "Not a value the app knows: it takes calendar.",
+          "x-code": "ignored_field"
+        }
+      ]
+    },
+    "icon_style": {
+      "description": "How symbols are drawn. hierarchical unless you say otherwise.",
+      "default": "hierarchical",
+      "anyOf": [
+        {
+          "enum": [
+            "hierarchical",
+            "monochrome",
+            "multicolour",
+            null
+          ],
+          "enumDescriptions": [
+            "One colour in several strengths.",
+            "One colour.",
+            "Their own colours.",
+            "Left out."
+          ]
+        },
+        {
+          "deprecationMessage": "Not a value the app knows: it takes hierarchical.",
+          "x-code": "ignored_field"
+        }
+      ]
+    },
+    "shadow": {
+      "description": "The shadow under the open island. soft unless you say otherwise.",
+      "default": "soft",
+      "anyOf": [
+        {
+          "enum": [
+            "soft",
+            "off",
+            null
+          ],
+          "enumDescriptions": [
+            "A soft shadow.",
+            "None.",
+            "Left out."
+          ]
+        },
+        {
+          "deprecationMessage": "Not a value the app knows: it takes soft.",
+          "x-code": "ignored_field"
+        }
+      ]
+    }
+  },
+  "additionalProperties": {
+    "deprecationMessage": "Not a field this version knows: the app keeps it and does nothing with it.",
+    "x-code": "hint"
+  },
+  "examples": [
+    {
+      "v": 1,
+      "name": "Classic",
+      "skin": "black",
+      "tint_strength": "subtle",
+      "glow": "soft",
+      "corner_style": "continuous",
+      "corner_scale": 1,
+      "pill_scale": 1,
+      "wing_cap_left": 64,
+      "wing_cap_right": 64,
+      "grow_left_only": false,
+      "dividers": "hairline",
+      "widget_backdrop": "none",
+      "type_scale": "m",
+      "type_face": "sf_pro",
+      "number_weight": "thin",
+      "accent": "reference",
+      "event_chips": "calendar",
+      "icon_style": "hierarchical",
+      "shadow": "soft"
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "favourites",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Favourites",
+                "type" : "stat",
+                "value" : "50K"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Your game",
+                "type" : "stat",
+                "value" : "49,990"
+              },
+              {
+                "text" : "favourites",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Your game",
+                "type" : "stat",
+                "value" : "49,990"
+              },
+              {
+                "text" : "favourites",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  49990
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "yellow",
+          "title" : "Game favourites"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://games.roblox.com/v1/games/1234567890/favorites/count"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+          {
+            "icon" : "star.fill",
+            "id" : "milestone",
+            "priority" : "high",
+            "state" : "done",
+            "status" : "50K favourites",
+            "subtitle" : "Milestone reached",
+            "template" : "status",
+            "tint" : "yellow",
+            "title" : "Game favourites",
+            "ttl" : 60,
+            "value" : "50K"
+          }
+        ],
+        "widget" : {
+          "id" : "favourites",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Favourites",
+                "type" : "stat",
+                "value" : "50K"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Your game",
+                "type" : "stat",
+                "value" : "50,004"
+              },
+              {
+                "text" : "favourites",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Your game",
+                "type" : "stat",
+                "value" : "50,004"
+              },
+              {
+                "text" : "favourites",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  49990,
+                  50004
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "yellow",
+          "title" : "Game favourites"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://games.roblox.com/v1/games/1234567890/favorites/count"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "favourites",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Favourites",
+                "type" : "stat",
+                "value" : "50K"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Your game",
+                "type" : "stat",
+                "value" : "50,010"
+              },
+              {
+                "text" : "favourites",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Your game",
+                "type" : "stat",
+                "value" : "50,010"
+              },
+              {
+                "text" : "favourites",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  49990,
+                  50004,
+                  50010
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "yellow",
+          "title" : "Game favourites"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://games.roblox.com/v1/games/1234567890/favorites/count"
+      }
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "steps" : [
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "threw: Anthropic refused the key. It must be an admin key of your team.",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "headers" : {
+            "anthropic-beta" : "analytics-usage-cost-2026-08-24",
+            "anthropic-version" : "2026-10-21",
+            "x-api-key" : "{{secrets.adminKey}}"
+          },
+          "method" : "GET",
+          "url" : "https://api.anthropic.com/v1/organizations/analytics/cost?starting_at=2026-12-17T00:00:00.000Z&ending_at=2026-12-23T00:00:00.000Z&time_bucket_width=1d"
+        },
+        {
+          "headers" : {
+            "anthropic-beta" : "analytics-usage-cost-2026-08-24",
+            "anthropic-version" : "2026-10-21",
+            "x-api-key" : "{{secrets.adminKey}}"
+          },
+          "method" : "GET",
+          "url" : "https://api.anthropic.com/v1/organizations/analytics/cost?starting_at=2026-12-23T00:00:00.000Z"
+        },
+        {
+          "headers" : {
+            "anthropic-beta" : "analytics-usage-cost-2026-08-24",
+            "anthropic-version" : "2026-10-21",
+            "x-api-key" : "{{secrets.adminKey}}"
+          },
+          "method" : "GET",
+          "url" : "https://api.anthropic.com/v1/organizations/analytics/usage?starting_at=2026-12-23T00:00:00.000Z"
+        }
+      ],
+      "storage" : {
+
+      },
+      "widgets" : [
+
+      ]
+    },
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "threw: Anthropic refused the key. It must be an admin key of your team.",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "headers" : {
+            "anthropic-beta" : "analytics-usage-cost-2026-08-24",
+            "anthropic-version" : "2026-10-21",
+            "x-api-key" : "{{secrets.adminKey}}"
+          },
+          "method" : "GET",
+          "url" : "https://api.anthropic.com/v1/organizations/analytics/cost?starting_at=2026-12-17T00:00:00.000Z&ending_at=2026-12-23T00:00:00.000Z&time_bucket_width=1d"
+        },
+        {
+          "headers" : {
+            "anthropic-beta" : "analytics-usage-cost-2026-08-24",
+            "anthropic-version" : "2026-10-21",
+            "x-api-key" : "{{secrets.adminKey}}"
+          },
+          "method" : "GET",
+          "url" : "https://api.anthropic.com/v1/organizations/analytics/cost?starting_at=2026-12-23T00:00:00.000Z"
+        },
+        {
+          "headers" : {
+            "anthropic-beta" : "analytics-usage-cost-2026-08-24",
+            "anthropic-version" : "2026-10-21",
+            "x-api-key" : "{{secrets.adminKey}}"
+          },
+          "method" : "GET",
+          "url" : "https://api.anthropic.com/v1/organizations/analytics/usage?starting_at=2026-12-23T00:00:00.000Z"
+        }
+      ],
+      "storage" : {
+
+      },
+      "widgets" : [
+
+      ]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "inkbead": "recipe",
+  "v": 1,
+  "id": "inkbead.pypi-downloads",
+  "name": "PyPI downloads",
+  "version": "1.0.2",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Developer",
+  "description": "How often one Python package was downloaded in the last day, week and month, from pypistats.org.",
+  "icon": "tray.and.arrow.down.fill",
+  "settings": [
+    {
+      "key": "package",
+      "label": "Package",
+      "type": "text",
+      "required": true,
+      "placeholder": "requests",
+      "pattern": "^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?$",
+      "help": "The last part of its address: pypi.org/project/requests. Write a dot or an underscore in it as a hyphen. A new package has no number until its first day is counted."
+    },
+    {
+      "key": "milestone",
+      "label": "Celebrate at",
+      "type": "number",
+      "min": 1,
+      "help": "A card opens when the count reaches this number. Empty means never."
+    }
+  ],
+  "source": {
+    "type": "poll",
+    "url": "https://pypistats.org/api/packages/{{settings.package | lower}}/recent",
+    "interval": 86400,
+    "minInterval": 86400
+  },
+  "openHosts": [
+    "pypi.org"
+  ],
+  "extract": {
+    "day": {
+      "path": "$.data.last_day",
+      "as": "number"
+    },
+    "week": {
+      "path": "$.data.last_week",
+      "as": "number"
+    },
+    "month": {
+      "path": "$.data.last_month",
+      "as": "number"
+    }
+  },
+  "widget": {
+    "id": "downloads",
+    "title": "{{settings.package}}",
+    "size": "2x1",
+    "sizes": [
+      "1x1",
+      "2x1",
+      "2x2"
+    ],
+    "tint": "blue",
+    "url": "https://pypi.org/project/{{settings.package}}/",
+    "layout": {
+      "1x1": [
+        {
+          "type": "stat",
+          "label": "PyPI",
+          "value": "{{week | compact}}"
+        }
+      ],
+      "2x1": [
+        {
+          "type": "stat",
+          "label": "{{settings.package}}",
+          "value": "{{week | compact}}"
+        },
+        {
+          "type": "text",
+          "text": "downloads a week",
+          "lines": 1
+        }
+      ],
+      "2x2": [
+        {
+          "type": "stat",
+          "label": "{{settings.package}}",
+          "value": "{{week | compact}}"
+        },
+        {
+          "type": "text",
+          "text": "downloads a week",
+          "lines": 1
+        },
+        {
+          "type": "text",
+          "text": "Last day: {{day | compact}}",
+          "lines": 1
+        },
+        {
+          "type": "text",
+          "text": "Last month: {{month | compact}}",
+          "lines": 1
+        }
+      ]
+    }
+  },
+  "rules": [
+    {
+      "when": "settings.milestone and prev.week < settings.milestone and week >= settings.milestone",
+      "push": {
+        "id": "milestone",
+        "template": "status",
+        "title": "{{settings.package}}",
+        "subtitle": "Milestone reached",
+        "value": "{{week | compact}}",
+        "status": "{{week | compact}} a week",
+        "icon": "tray.and.arrow.down.fill",
+        "tint": "blue",
+        "state": "done",
+        "priority": "high",
+        "ttl": 60
+      },
+      "cooldown": 86400
+    }
+  ]
+}

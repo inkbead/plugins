@@ -1,0 +1,53 @@
+{
+  "unverified": "Written by hand. No real answer of this service has been recorded.",
+  "now": "2026-12-23T12:30:00Z",
+  "secrets": {
+    "adminKey": "example-key"
+  },
+  "steps": [
+    {
+      "responses": [
+        {
+          "url": "https://api.openai.com/v1/organization/costs?start_time=1797465600&bucket_width=1d&limit=7",
+          "status": 401,
+          "body": {
+            "error": {
+              "message": "example"
+            }
+          }
+        },
+        {
+          "url": "https://api.openai.com/v1/organization/usage/completions?start_time=1797984000&bucket_width=1d&limit=1",
+          "status": 401,
+          "body": {
+            "error": {
+              "message": "example"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "responses": [
+        {
+          "url": "https://api.openai.com/v1/organization/costs?start_time=1797465600&bucket_width=1d&limit=7",
+          "status": 403,
+          "body": {
+            "error": {
+              "message": "example"
+            }
+          }
+        },
+        {
+          "url": "https://api.openai.com/v1/organization/usage/completions?start_time=1797984000&bucket_width=1d&limit=1",
+          "status": 403,
+          "body": {
+            "error": {
+              "message": "example"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

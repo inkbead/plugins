@@ -1,0 +1,117 @@
+{
+  "steps" : [
+    {
+      "activities" : [
+        {
+          "icon" : "creditcard",
+          "id" : "sale-pi_9",
+          "sensitive" : true,
+          "state" : "done",
+          "status" : "KWD 12.345",
+          "template" : "status",
+          "tint" : "green",
+          "title" : "Sale",
+          "ttl" : 20,
+          "url" : "https://dashboard.stripe.com/payments/pi_9",
+          "value" : "KWD 12.345"
+        }
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "headers" : {
+            "Authorization" : "Bearer {{secrets.restrictedKey}}"
+          },
+          "method" : "GET",
+          "url" : "https://api.stripe.com/v1/payment_intents/pi_9"
+        }
+      ],
+      "storage" : {
+        "today" : {
+          "count" : 1,
+          "day" : "Tue Dec 22 2026",
+          "totals" : {
+            "kwd" : 12345
+          }
+        }
+      },
+      "widgets" : [
+        {
+          "id" : "today",
+          "layout" : [
+            {
+              "label" : "Sales on Dec 22",
+              "type" : "stat",
+              "value" : "KWD 12.345"
+            },
+            {
+              "text" : "1 sale",
+              "type" : "text"
+            }
+          ],
+          "refresh" : 86400,
+          "sensitive" : true,
+          "tint" : "green",
+          "title" : "Sales"
+        }
+      ]
+    },
+    {
+      "activities" : [
+        {
+          "icon" : "creditcard",
+          "id" : "sale-pi_9",
+          "sensitive" : true,
+          "state" : "done",
+          "status" : "KWD 12.345",
+          "template" : "status",
+          "tint" : "green",
+          "title" : "Sale",
+          "ttl" : 20,
+          "url" : "https://dashboard.stripe.com/payments/pi_9",
+          "value" : "KWD 12.345"
+        }
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "threw: The thin event does not name a payment.",
+      "problems" : [
+
+      ],
+      "requests" : [
+
+      ],
+      "storage" : {
+        "today" : {
+          "count" : 1,
+          "day" : "Tue Dec 22 2026",
+          "totals" : {
+            "kwd" : 12345
+          }
+        }
+      },
+      "widgets" : [
+
+      ]
+    }
+  ]
+}

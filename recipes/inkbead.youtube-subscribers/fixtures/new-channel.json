@@ -1,0 +1,24 @@
+{
+  "title": "nobody has subscribed yet",
+  "unverified": "Written from the contract of our cloud. The names and numbers are invented.",
+  "settings": {
+    "channel": "https://www.youtube.com/@mychannel"
+  },
+  "now": "2026-12-24T14:02:00Z",
+  "steps": [
+    {
+      "body": {
+        "channel": {
+          "id": "UCabcdefghijklmnopqrstuv",
+          "title": "My Channel",
+          "url": "https://www.youtube.com/channel/UCabcdefghijklmnopqrstuv",
+          "subscribers": 0,
+          "views": 0,
+          "videos": 84
+        },
+        "as_of": "2026-12-24T14:00:00.000Z",
+        "next": 300
+      }
+    }
+  ]
+}

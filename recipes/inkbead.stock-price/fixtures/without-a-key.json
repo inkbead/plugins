@@ -1,0 +1,15 @@
+{
+  "unverified": "A recorded answer with another name and other numbers.",
+  "settings": {
+    "symbol": "ACME"
+  },
+  "now": "2026-12-23T15:59:37Z",
+  "steps": [
+    {
+      "status": 401,
+      "body": {
+        "error": "Please use an API key."
+      }
+    }
+  ]
+}

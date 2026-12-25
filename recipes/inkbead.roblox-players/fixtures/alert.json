@@ -1,0 +1,70 @@
+{
+  "title": "it has just passed 5,000",
+  "unverified": "Written by hand in the shape of a recorded answer.",
+  "settings": {
+    "universeId": "1234567890",
+    "alertAbove": 5000
+  },
+  "now": "2026-12-22T14:02:00Z",
+  "steps": [
+    {
+      "body": {
+        "data": [
+          {
+            "id": 1234567890,
+            "rootPlaceId": 13822889,
+            "name": "My Obby",
+            "playing": 4980,
+            "visits": 1234567,
+            "maxPlayers": 20
+          }
+        ]
+      }
+    },
+    {
+      "after": 60,
+      "body": {
+        "data": [
+          {
+            "id": 1234567890,
+            "rootPlaceId": 13822889,
+            "name": "My Obby",
+            "playing": 5012,
+            "visits": 1234567,
+            "maxPlayers": 20
+          }
+        ]
+      }
+    },
+    {
+      "after": 60,
+      "body": {
+        "data": [
+          {
+            "id": 1234567890,
+            "rootPlaceId": 13822889,
+            "name": "My Obby",
+            "playing": 5100,
+            "visits": 1234567,
+            "maxPlayers": 20
+          }
+        ]
+      }
+    },
+    {
+      "after": 60,
+      "body": {
+        "data": [
+          {
+            "id": 1234567890,
+            "rootPlaceId": 13822889,
+            "name": "My Obby",
+            "playing": 4900,
+            "visits": 1234567,
+            "maxPlayers": 20
+          }
+        ]
+      }
+    }
+  ]
+}

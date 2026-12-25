@@ -1,0 +1,107 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "release",
+          "layout" : [
+            {
+              "label" : "hello-world",
+              "type" : "stat",
+              "value" : "v2.9.1"
+            },
+            {
+              "lines" : 1,
+              "text" : "3w ago",
+              "type" : "text"
+            }
+          ],
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1"
+          ],
+          "tint" : "purple",
+          "title" : "hello-world",
+          "url" : "https://github.com/octocat/hello-world/releases/latest"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.github.com/repos/octocat/hello-world/releases/latest"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+          {
+            "icon" : "shippingbox.fill",
+            "id" : "release",
+            "priority" : "high",
+            "state" : "done",
+            "status" : "v3.0.0",
+            "subtitle" : "New release",
+            "template" : "status",
+            "tint" : "purple",
+            "title" : "hello-world",
+            "ttl" : 600,
+            "url" : "https://github.com/octocat/hello-world/releases/tag/v3.0.0",
+            "value" : "v3.0.0"
+          }
+        ],
+        "widget" : {
+          "id" : "release",
+          "layout" : [
+            {
+              "label" : "hello-world",
+              "type" : "stat",
+              "value" : "v3.0.0"
+            },
+            {
+              "lines" : 1,
+              "text" : "30m ago",
+              "type" : "text"
+            }
+          ],
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1"
+          ],
+          "tint" : "purple",
+          "title" : "hello-world",
+          "url" : "https://github.com/octocat/hello-world/releases/latest"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.github.com/repos/octocat/hello-world/releases/latest"
+      }
+    }
+  ]
+}

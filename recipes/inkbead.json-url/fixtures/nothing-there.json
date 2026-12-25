@@ -1,0 +1,15 @@
+{
+  "title": "the path is wrong",
+  "settings": {
+    "host": "api.example.com",
+    "valuePath": "$.missing"
+  },
+  "now": "2026-12-22T14:02:00Z",
+  "steps": [
+    {
+      "body": {
+        "value": 3
+      }
+    }
+  ]
+}

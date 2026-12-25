@@ -1,0 +1,256 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "stars",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Stars",
+                "type" : "stat",
+                "value" : "97"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Stars · hello-world",
+                "type" : "stat",
+                "value" : "97"
+              },
+              {
+                "lines" : 1,
+                "text" : "Open issues: 1",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Stars · hello-world",
+                "type" : "stat",
+                "value" : "97"
+              },
+              {
+                "lines" : 1,
+                "text" : "Open issues: 1",
+                "type" : "text"
+              },
+              {
+                "lines" : 1,
+                "text" : "Forks: 0",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  97
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "yellow",
+          "title" : "hello-world",
+          "url" : "https://github.com/octocat/hello-world"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.github.com/repos/octocat/hello-world"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+          {
+            "body" : "+4, now 101",
+            "title" : "New stars for hello-world"
+          }
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+          {
+            "icon" : "star.circle.fill",
+            "id" : "milestone",
+            "priority" : "high",
+            "state" : "done",
+            "status" : "101 stars",
+            "subtitle" : "Milestone reached",
+            "template" : "status",
+            "tint" : "yellow",
+            "title" : "hello-world",
+            "ttl" : 60,
+            "value" : "101"
+          }
+        ],
+        "widget" : {
+          "id" : "stars",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Stars",
+                "type" : "stat",
+                "value" : "101"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Stars · hello-world",
+                "type" : "stat",
+                "value" : "101"
+              },
+              {
+                "lines" : 1,
+                "text" : "Open issues: 1",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Stars · hello-world",
+                "type" : "stat",
+                "value" : "101"
+              },
+              {
+                "lines" : 1,
+                "text" : "Open issues: 1",
+                "type" : "text"
+              },
+              {
+                "lines" : 1,
+                "text" : "Forks: 0",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  97,
+                  101
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "yellow",
+          "title" : "hello-world",
+          "url" : "https://github.com/octocat/hello-world"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.github.com/repos/octocat/hello-world"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "stars",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Stars",
+                "type" : "stat",
+                "value" : "100"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Stars · hello-world",
+                "type" : "stat",
+                "value" : "100"
+              },
+              {
+                "lines" : 1,
+                "text" : "Open issues: 2",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Stars · hello-world",
+                "type" : "stat",
+                "value" : "100"
+              },
+              {
+                "lines" : 1,
+                "text" : "Open issues: 2",
+                "type" : "text"
+              },
+              {
+                "lines" : 1,
+                "text" : "Forks: 0",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  97,
+                  101,
+                  100
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "yellow",
+          "title" : "hello-world",
+          "url" : "https://github.com/octocat/hello-world"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.github.com/repos/octocat/hello-world"
+      }
+    }
+  ]
+}

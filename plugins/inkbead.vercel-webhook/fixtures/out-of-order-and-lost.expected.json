@@ -1,0 +1,260 @@
+{
+  "steps" : [
+    {
+      "activities" : [
+        {
+          "group" : "deployments",
+          "icon" : "checkmark.circle",
+          "id" : "dpl_a",
+          "state" : "done",
+          "status" : "Ready",
+          "subtitle" : "Production",
+          "template" : "status",
+          "title" : "shop",
+          "url" : "https://vercel.com/example/shop/a"
+        }
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+
+      ],
+      "storage" : {
+        "recent" : [
+          {
+            "at" : 1798027200000,
+            "id" : "dpl_a",
+            "name" : "shop",
+            "type" : "deployment.succeeded"
+          }
+        ]
+      },
+      "widgets" : [
+        {
+          "id" : "deployments",
+          "layout" : [
+            {
+              "items" : [
+                {
+                  "icon" : "checkmark.circle",
+                  "tint" : "green",
+                  "title" : "shop",
+                  "value" : "Ready"
+                }
+              ],
+              "type" : "list"
+            }
+          ],
+          "refresh" : 86400,
+          "size" : "3x2",
+          "title" : "Vercel"
+        }
+      ]
+    },
+    {
+      "activities" : [
+        {
+          "group" : "deployments",
+          "icon" : "checkmark.circle",
+          "id" : "dpl_a",
+          "state" : "done",
+          "status" : "Ready",
+          "subtitle" : "Production",
+          "template" : "status",
+          "title" : "shop",
+          "url" : "https://vercel.com/example/shop/a"
+        }
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+
+      ],
+      "storage" : {
+        "recent" : [
+          {
+            "at" : 1798027200000,
+            "id" : "dpl_a",
+            "name" : "shop",
+            "type" : "deployment.succeeded"
+          }
+        ]
+      },
+      "widgets" : [
+
+      ]
+    },
+    {
+      "activities" : [
+        {
+          "group" : "deployments",
+          "icon" : "hammer",
+          "id" : "dpl_b",
+          "state" : "running",
+          "status" : "Building",
+          "subtitle" : "Production",
+          "template" : "status",
+          "title" : "docs",
+          "ttl" : 3600,
+          "url" : "https://vercel.com/example/docs/b"
+        }
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+
+      ],
+      "storage" : {
+        "recent" : [
+          {
+            "at" : 1798027261000,
+            "id" : "dpl_b",
+            "name" : "docs",
+            "type" : "deployment.created"
+          },
+          {
+            "at" : 1798027200000,
+            "id" : "dpl_a",
+            "name" : "shop",
+            "type" : "deployment.succeeded"
+          }
+        ]
+      },
+      "widgets" : [
+        {
+          "id" : "deployments",
+          "layout" : [
+            {
+              "items" : [
+                {
+                  "icon" : "hammer",
+                  "tint" : "yellow",
+                  "title" : "docs",
+                  "value" : "Building"
+                },
+                {
+                  "icon" : "checkmark.circle",
+                  "tint" : "green",
+                  "title" : "shop",
+                  "value" : "Ready"
+                }
+              ],
+              "type" : "list"
+            }
+          ],
+          "refresh" : 86400,
+          "size" : "3x2",
+          "title" : "Vercel"
+        }
+      ]
+    },
+    {
+      "activities" : [
+        {
+          "group" : "deployments",
+          "icon" : "hammer",
+          "id" : "dpl_c",
+          "state" : "running",
+          "status" : "Building",
+          "subtitle" : "Production",
+          "template" : "status",
+          "title" : "shop",
+          "ttl" : 3600,
+          "url" : "https://vercel.com/example/shop/c"
+        }
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+
+      ],
+      "storage" : {
+        "recent" : [
+          {
+            "at" : 1798034461000,
+            "id" : "dpl_c",
+            "name" : "shop",
+            "type" : "deployment.created"
+          },
+          {
+            "at" : 1798027200000,
+            "id" : "dpl_a",
+            "name" : "shop",
+            "type" : "deployment.succeeded"
+          }
+        ]
+      },
+      "widgets" : [
+        {
+          "id" : "deployments",
+          "layout" : [
+            {
+              "items" : [
+                {
+                  "icon" : "hammer",
+                  "tint" : "yellow",
+                  "title" : "shop",
+                  "value" : "Building"
+                },
+                {
+                  "icon" : "checkmark.circle",
+                  "tint" : "green",
+                  "title" : "shop",
+                  "value" : "Ready"
+                }
+              ],
+              "type" : "list"
+            }
+          ],
+          "refresh" : 86400,
+          "size" : "3x2",
+          "title" : "Vercel"
+        }
+      ]
+    }
+  ]
+}

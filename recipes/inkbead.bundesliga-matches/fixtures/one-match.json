@@ -1,0 +1,30 @@
+{
+  "title": "one match is coming",
+  "unverified": "Recorded, but for the next 3 weeks.",
+  "settings": {
+    "club": "40"
+  },
+  "now": "2026-12-23T16:02:55Z",
+  "steps": [
+    {
+      "body": [
+        {
+          "matchID": 83286,
+          "matchDateTimeUTC": "2027-01-09T17:30:00Z",
+          "leagueName": "1. Fußball-Bundesliga 2026/2027",
+          "matchIsFinished": false,
+          "team1": {
+            "teamId": 87,
+            "teamName": "Borussia Mönchengladbach",
+            "shortName": "Gladbach"
+          },
+          "team2": {
+            "teamId": 40,
+            "teamName": "FC Bayern München",
+            "shortName": "Bayern"
+          }
+        }
+      ]
+    }
+  ]
+}

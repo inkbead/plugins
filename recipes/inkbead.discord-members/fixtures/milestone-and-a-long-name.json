@@ -1,0 +1,42 @@
+{
+  "title": "you reach 100 members",
+  "unverified": "A recorded answer with another name and other numbers.",
+  "settings": {
+    "invite": "example",
+    "milestone": 100
+  },
+  "now": "2026-12-23T16:02:15Z",
+  "locale": "de_DE",
+  "timeZone": "Europe/Berlin",
+  "steps": [
+    {
+      "body": {
+        "type": 0,
+        "code": "example",
+        "expires_at": null,
+        "guild": {
+          "id": "100000000000000001",
+          "name": "The Long-Winded Friends of Terrible Board Games",
+          "vanity_url_code": null
+        },
+        "approximate_member_count": 98,
+        "approximate_presence_count": 11
+      }
+    },
+    {
+      "after": 300,
+      "body": {
+        "type": 0,
+        "code": "example",
+        "expires_at": null,
+        "guild": {
+          "id": "100000000000000001",
+          "name": "The Long-Winded Friends of Terrible Board Games",
+          "vanity_url_code": null
+        },
+        "approximate_member_count": 100,
+        "approximate_presence_count": 14
+      }
+    }
+  ]
+}

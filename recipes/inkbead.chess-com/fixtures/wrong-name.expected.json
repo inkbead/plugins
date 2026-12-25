@@ -1,0 +1,13 @@
+{
+  "steps" : [
+    {
+      "problem" : "User \"no-such-player-at-all-here\" not found. Check: Player",
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.chess.com/pub/player/no-such-player-at-all-here/stats"
+      }
+    }
+  ]
+}

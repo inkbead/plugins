@@ -1,0 +1,14 @@
+{
+  "id": "your-name.my-plugin",
+  "name": "My plugin",
+  "version": "1.0.0",
+  "description": "How much space is free on this Mac's disk.",
+  "author": "your-name",
+  "licence": "MIT",
+  "icon": "internaldrive",
+  "type": "script",
+  "run": "./disk.sh",
+  "interval": 60,
+  "widgets": [{ "id": "disk", "name": "Disk", "sizes": ["1x1", "2x2"] }],
+  "settings": [{ "key": "warnBelow", "label": "Turn red below", "type": "number", "min": 1, "default": 20, "help": "In gigabytes." }]
+}

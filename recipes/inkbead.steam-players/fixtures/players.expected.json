@@ -1,0 +1,75 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "players",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Playing",
+                "type" : "stat",
+                "value" : "34.6K"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Example Game",
+                "type" : "stat",
+                "value" : "34,600"
+              },
+              {
+                "text" : "playing now",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Example Game",
+                "type" : "stat",
+                "value" : "34,600"
+              },
+              {
+                "text" : "playing now",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  34600
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "blue",
+          "title" : "Example Game",
+          "url" : "https://store.steampowered.com/app/480"
+        }
+      },
+      "request" : {
+        "query" : {
+          "appid" : "480"
+        },
+        "url" : "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/"
+      }
+    }
+  ]
+}

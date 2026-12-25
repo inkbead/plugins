@@ -1,0 +1,13 @@
+{
+  "steps" : [
+    {
+      "problem" : "Record not found. Check: User name, Server",
+      "request" : {
+        "query" : {
+          "acct" : "no_such_user_here"
+        },
+        "url" : "https://mastodon.social/api/v1/accounts/lookup"
+      }
+    }
+  ]
+}

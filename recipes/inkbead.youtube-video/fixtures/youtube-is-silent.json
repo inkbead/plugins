@@ -1,0 +1,22 @@
+{
+  "title": "YouTube does not answer",
+  "unverified": "Written from the contract of our cloud. The names and numbers are invented.",
+  "settings": {
+    "video": "https://youtu.be/aaaaaaaaaaa"
+  },
+  "now": "2026-12-24T14:02:00Z",
+  "steps": [
+    {
+      "status": 503,
+      "body": {
+        "error": {
+          "code": "unavailable",
+          "message": "YouTube does not answer at the moment. Try again in a few minutes."
+        }
+      },
+      "headers": {
+        "retry-after": "60"
+      }
+    }
+  ]
+}

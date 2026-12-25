@@ -1,0 +1,17 @@
+{
+  "unverified": "Written by hand in the shape of a recorded answer.",
+  "settings": {
+    "appId": "480"
+  },
+  "now": "2026-12-22T14:02:00Z",
+  "steps": [
+    {
+      "body": {
+        "response": {
+          "player_count": 0,
+          "result": 1
+        }
+      }
+    }
+  ]
+}

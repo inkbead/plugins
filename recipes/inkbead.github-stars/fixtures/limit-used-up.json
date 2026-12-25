@@ -1,0 +1,32 @@
+{
+  "unverified": "The refusal is written from GitHub's documentation.",
+  "settings": {
+    "owner": "example",
+    "repo": "my-app"
+  },
+  "now": "2026-12-23T16:02:03Z",
+  "steps": [
+    {
+      "body": {
+        "id": 1002,
+        "name": "my-app",
+        "full_name": "example/my-app",
+        "private": false,
+        "html_url": "https://github.com/example/my-app",
+        "fork": false,
+        "stargazers_count": 1900,
+        "forks_count": 130,
+        "open_issues_count": 24,
+        "default_branch": "main"
+      }
+    },
+    {
+      "after": 600,
+      "status": 403,
+      "body": {
+        "message": "API rate limit exceeded",
+        "documentation_url": "https://docs.github.com/rest/overview/resources-in-the-rest-api#rate-limiting"
+      }
+    }
+  ]
+}

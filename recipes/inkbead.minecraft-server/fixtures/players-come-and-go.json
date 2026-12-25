@@ -1,0 +1,90 @@
+{
+  "title": "players come and go",
+  "unverified": "A recorded answer, and later ones with other numbers.",
+  "settings": {
+    "address": "play.example.net",
+    "showInNotch": true
+  },
+  "now": "2026-12-23T16:02:24Z",
+  "steps": [
+    {
+      "body": {
+        "ip": "203.0.113.7",
+        "port": 25565,
+        "hostname": "play.example.net",
+        "online": true,
+        "version": "1.21",
+        "players": {
+          "online": 860,
+          "max": 2000
+        },
+        "motd": {
+          "clean": [
+            "A quiet world for builders",
+            "Open to everybody"
+          ]
+        }
+      }
+    },
+    {
+      "after": 1800,
+      "body": {
+        "ip": "203.0.113.7",
+        "port": 25565,
+        "hostname": "play.example.net",
+        "online": true,
+        "version": "1.21",
+        "players": {
+          "online": 905,
+          "max": 2000
+        },
+        "motd": {
+          "clean": [
+            "A quiet world for builders",
+            "Open to everybody"
+          ]
+        }
+      }
+    },
+    {
+      "after": 1800,
+      "body": {
+        "ip": "203.0.113.7",
+        "port": 25565,
+        "hostname": "play.example.net",
+        "online": true,
+        "version": "1.21",
+        "players": {
+          "online": 880,
+          "max": 2000
+        },
+        "motd": {
+          "clean": [
+            "A quiet world for builders",
+            "Open to everybody"
+          ]
+        }
+      }
+    },
+    {
+      "after": 1800,
+      "body": {
+        "ip": "203.0.113.7",
+        "port": 25565,
+        "hostname": "play.example.net",
+        "online": true,
+        "version": "1.21",
+        "players": {
+          "online": 940,
+          "max": 2000
+        },
+        "motd": {
+          "clean": [
+            "A quiet world for builders",
+            "Open to everybody"
+          ]
+        }
+      }
+    }
+  ]
+}

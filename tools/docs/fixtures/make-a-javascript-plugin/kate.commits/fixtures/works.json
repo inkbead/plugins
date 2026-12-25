@@ -1,0 +1,48 @@
+{
+  "now": "2026-12-23T12:00:00Z",
+  "steps": [
+    {
+      "responses": [
+        {
+          "url": "https://api.github.com/repos/swiftlang/swift/commits?per_page=1",
+          "body": [
+            {
+              "sha": "a1b2c3",
+              "html_url": "https://github.com/swiftlang/swift/commit/a1b2c3",
+              "commit": {
+                "message": "Parse numbers with a sign\n\nMore words.",
+                "author": {
+                  "name": "Kate Example",
+                  "email": "kate@example.com",
+                  "date": "2026-12-23T11:58:00Z"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "after": 300,
+      "responses": [
+        {
+          "url": "https://api.github.com/repos/swiftlang/swift/commits?per_page=1",
+          "body": [
+            {
+              "sha": "d4e5f6",
+              "html_url": "https://github.com/swiftlang/swift/commit/d4e5f6",
+              "commit": {
+                "message": "Keep the order of the keys when a dictionary is written",
+                "author": {
+                  "name": "Kate Example",
+                  "email": "kate@example.com",
+                  "date": "2026-12-23T11:58:00Z"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

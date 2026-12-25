@@ -1,0 +1,46 @@
+{
+  "title": "Claude Code approvals",
+  "for": "Anybody who works with a coding agent",
+  "shows": "The command that the agent wants to run, with Deny and Allow once. When it has finished, the beginning of what it says.",
+  "order": 5,
+  "docs": "coding-agents.md",
+  "card": {
+    "id": "approval",
+    "title": "Claude Code",
+    "subtitle": "Run the tests",
+    "detail": "npm test",
+    "value": "Allow?",
+    "template": "approval",
+    "state": "needs_action",
+    "actions": [
+      {
+        "id": "deny",
+        "label": "Deny"
+      },
+      {
+        "id": "allow",
+        "label": "Allow once"
+      }
+    ]
+  },
+  "languages": [
+    {
+      "language": "sh",
+      "label": "Claude Code",
+      "check": "terminal=\"y\"",
+      "code": "inkbead hook install claude-code"
+    },
+    {
+      "language": "sh",
+      "label": "Codex",
+      "check": "terminal=\"y\"",
+      "code": "inkbead hook install codex"
+    },
+    {
+      "language": "sh",
+      "label": "Try it without an agent",
+      "check": "tap=\"allow\"",
+      "code": "echo '{\"session_id\": \"demo\", \"tool_name\": \"Bash\", \"tool_input\": {\"command\": \"npm test\", \"description\": \"Run the tests\"}}' \\\n  | inkbead ask --hook claude-code"
+    }
+  ]
+}

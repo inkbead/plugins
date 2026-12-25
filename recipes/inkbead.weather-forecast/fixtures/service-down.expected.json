@@ -1,0 +1,161 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "forecast",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Oslo",
+                "type" : "stat",
+                "value" : "5°"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Oslo",
+                "type" : "stat",
+                "value" : "5°"
+              },
+              {
+                "lines" : 1,
+                "text" : "0.8 mm at 4:00 PM",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Oslo",
+                "type" : "stat",
+                "value" : "5°"
+              },
+              {
+                "lines" : 1,
+                "text" : "0.8 mm at 4:00 PM",
+                "type" : "text"
+              },
+              {
+                "lines" : 1,
+                "text" : "Wind: 3.7 m/s",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  5.4,
+                  5.4,
+                  5.2,
+                  5.1,
+                  5,
+                  4.9,
+                  4.8,
+                  4.9,
+                  4.9,
+                  4.8,
+                  4.7,
+                  4.6,
+                  4.4,
+                  4.3
+                ],
+                "type" : "chart"
+              }
+            ],
+            "4x2" : [
+              {
+                "items" : [
+                  {
+                    "label" : "Oslo",
+                    "type" : "stat",
+                    "value" : "5°"
+                  },
+                  {
+                    "items" : [
+                      {
+                        "title" : "7:00 PM",
+                        "value" : "5°"
+                      },
+                      {
+                        "title" : "10:00 PM",
+                        "value" : "5°"
+                      },
+                      {
+                        "title" : "4:00 AM",
+                        "value" : "4°"
+                      }
+                    ],
+                    "max_rows" : 3,
+                    "type" : "list"
+                  }
+                ],
+                "type" : "row"
+              },
+              {
+                "lines" : 1,
+                "text" : "0.8 mm at 4:00 PM · Wind: 3.7 m/s",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  5.4,
+                  5.4,
+                  5.2,
+                  5.1,
+                  5,
+                  4.9,
+                  4.8,
+                  4.9,
+                  4.9,
+                  4.8,
+                  4.7,
+                  4.6,
+                  4.4,
+                  4.3
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x2",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2",
+            "4x2"
+          ],
+          "tint" : "cyan",
+          "title" : "Oslo",
+          "url" : "https://www.yr.no/en/forecast/daily-table/59.91,10.75"
+        }
+      },
+      "request" : {
+        "query" : {
+          "lat" : "59.91",
+          "lon" : "10.75"
+        },
+        "url" : "https://api.met.no/weatherapi/locationforecast/2.0/compact"
+      }
+    },
+    {
+      "problem" : "The service answered 503.",
+      "request" : {
+        "query" : {
+          "lat" : "59.91",
+          "lon" : "10.75"
+        },
+        "url" : "https://api.met.no/weatherapi/locationforecast/2.0/compact"
+      }
+    }
+  ]
+}

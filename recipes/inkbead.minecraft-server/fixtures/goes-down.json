@@ -1,0 +1,63 @@
+{
+  "title": "it goes down",
+  "unverified": "Recorded answers with another name and other numbers.",
+  "settings": {
+    "address": "play.example.com",
+    "alertJoin": true,
+    "alertDown": true
+  },
+  "now": "2026-12-23T16:02:24Z",
+  "steps": [
+    {
+      "body": {
+        "ip": "203.0.113.7",
+        "port": 25565,
+        "online": true,
+        "version": "1.21.4",
+        "players": {
+          "online": 4,
+          "max": 20
+        },
+        "hostname": "play.example.com"
+      }
+    },
+    {
+      "after": 300,
+      "body": {
+        "ip": "127.0.0.1",
+        "port": 25565,
+        "debug": {
+          "ping": false
+        },
+        "hostname": "play.example.com",
+        "online": false
+      }
+    },
+    {
+      "after": 300,
+      "body": {
+        "ip": "127.0.0.1",
+        "port": 25565,
+        "debug": {
+          "ping": false
+        },
+        "hostname": "play.example.com",
+        "online": false
+      }
+    },
+    {
+      "after": 300,
+      "body": {
+        "ip": "203.0.113.7",
+        "port": 25565,
+        "online": true,
+        "version": "1.21.4",
+        "players": {
+          "online": 0,
+          "max": 20
+        },
+        "hostname": "play.example.com"
+      }
+    }
+  ]
+}

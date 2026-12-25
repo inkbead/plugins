@@ -1,0 +1,13 @@
+{
+  "steps" : [
+    {
+      "problem" : "Nothing found. Check: Status page",
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://status.example.com/api/v2/summary.json"
+      }
+    }
+  ]
+}

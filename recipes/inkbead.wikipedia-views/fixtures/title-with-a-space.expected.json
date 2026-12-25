@@ -1,0 +1,103 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "views",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Views",
+                "type" : "stat",
+                "value" : "6,947"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Solar System",
+                "type" : "stat",
+                "value" : "6,947"
+              },
+              {
+                "lines" : 1,
+                "text" : "views in a day",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Solar System",
+                "type" : "stat",
+                "value" : "6,947"
+              },
+              {
+                "lines" : 1,
+                "text" : "views in a day",
+                "type" : "text"
+              },
+              {
+                "lines" : 1,
+                "text" : "Day before: 7,556",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  9179,
+                  9741,
+                  9113,
+                  9138,
+                  7798,
+                  8336,
+                  9099,
+                  9174,
+                  8929,
+                  9695,
+                  10116,
+                  8179,
+                  8250,
+                  8724,
+                  8419,
+                  8445,
+                  8000,
+                  6900,
+                  6323,
+                  7293,
+                  7556,
+                  6947
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "teal",
+          "title" : "Solar System",
+          "url" : "https://pageviews.wmcloud.org/?project=en.wikipedia.org&pages=Solar%20System"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Solar%20System/daily/20261201/20991231"
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "steps" : [
+    {
+      "problem" : "YouTube knows no such video, or it is private. Check: YouTube video",
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://api.inkbead.app/youtube"
+      }
+    }
+  ]
+}

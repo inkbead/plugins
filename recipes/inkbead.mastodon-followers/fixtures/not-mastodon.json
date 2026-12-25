@@ -1,0 +1,12 @@
+{
+  "title": "it is another kind of server",
+  "unverified": "Written by hand: another kind of server answers with a web page.",
+  "settings": {
+    "user": "kate",
+    "host": "www.example.com"
+  },
+  "now": "2026-12-23T16:02:14Z",
+  "steps": [
+    {}
+  ]
+}

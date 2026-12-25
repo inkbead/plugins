@@ -1,0 +1,211 @@
+{
+  "inkbead": "recipe",
+  "v": 1,
+  "id": "inkbead.stock-price",
+  "name": "Stock price",
+  "version": "1.0.2",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Finance",
+  "description": "The price of one share and its change today, with your own free Finnhub key. Personal use only.",
+  "icon": "chart.line.uptrend.xyaxis",
+  "settings": [
+    {
+      "key": "symbol",
+      "label": "Symbol",
+      "type": "text",
+      "required": true,
+      "placeholder": "AAPL",
+      "pattern": "^[A-Z0-9.:-]+$",
+      "help": "The ticker in capitals, such as AAPL. A free key knows shares on US exchanges only."
+    },
+    {
+      "key": "currency",
+      "label": "Currency",
+      "type": "select",
+      "default": "USD",
+      "options": [
+        {
+          "value": "USD",
+          "label": "US dollar"
+        },
+        {
+          "value": "EUR",
+          "label": "Euro"
+        },
+        {
+          "value": "GBP",
+          "label": "British pound"
+        },
+        {
+          "value": "JPY",
+          "label": "Japanese yen"
+        },
+        {
+          "value": "INR",
+          "label": "Indian rupee"
+        },
+        {
+          "value": "CAD",
+          "label": "Canadian dollar"
+        },
+        {
+          "value": "AUD",
+          "label": "Australian dollar"
+        },
+        {
+          "value": "CHF",
+          "label": "Swiss franc"
+        }
+      ],
+      "help": "The currency the share trades in. The price is not converted."
+    },
+    {
+      "key": "alertAbove",
+      "label": "Alert when the price rises above",
+      "type": "number",
+      "min": 0
+    },
+    {
+      "key": "alertBelow",
+      "label": "Alert when the price falls below",
+      "type": "number",
+      "min": 0
+    }
+  ],
+  "secrets": [
+    {
+      "key": "apiKey",
+      "label": "Finnhub API key",
+      "required": true,
+      "help": "Free at finnhub.io: sign up, then copy the key from the dashboard."
+    }
+  ],
+  "source": {
+    "type": "poll",
+    "url": "https://finnhub.io/api/v1/quote",
+    "query": {
+      "symbol": "{{settings.symbol}}"
+    },
+    "headers": {
+      "X-Finnhub-Token": "{{secrets.apiKey}}"
+    },
+    "interval": 60,
+    "minInterval": 15
+  },
+  "extract": {
+    "price": {
+      "path": "$.c",
+      "as": "number"
+    },
+    "change": {
+      "path": "$.dp",
+      "as": "number",
+      "default": 0
+    },
+    "high": {
+      "path": "$.h",
+      "as": "number",
+      "default": 0
+    },
+    "low": {
+      "path": "$.l",
+      "as": "number",
+      "default": 0
+    }
+  },
+  "widget": {
+    "id": "price",
+    "title": "{{settings.symbol}}",
+    "size": "2x1",
+    "sizes": [
+      "1x1",
+      "2x1",
+      "2x2"
+    ],
+    "tint": "green",
+    "layout": {
+      "1x1": [
+        {
+          "type": "stat",
+          "label": "{{settings.symbol}}",
+          "value": "{{price | compact}}"
+        }
+      ],
+      "2x1": [
+        {
+          "type": "stat",
+          "label": "{{settings.symbol}}",
+          "value": "{{price | currency:settings.currency}}"
+        },
+        {
+          "type": "text",
+          "text": "{{change | round:1 | sign}}% today"
+        }
+      ],
+      "2x2": [
+        {
+          "type": "stat",
+          "label": "{{settings.symbol}}",
+          "value": "{{price | currency:settings.currency}}"
+        },
+        {
+          "type": "text",
+          "text": "{{change | round:1 | sign}}% today"
+        },
+        {
+          "type": "text",
+          "text": "{{low | currency:settings.currency}} to {{high | currency:settings.currency}}"
+        },
+        {
+          "type": "chart",
+          "data": {
+            "from": "price",
+            "window": 28800
+          }
+        }
+      ]
+    }
+  },
+  "rules": [
+    {
+      "when": "change < 0",
+      "set": {
+        "tint": "red"
+      }
+    },
+    {
+      "when": "price == 0",
+      "set": {
+        "tint": "grey",
+        "layout": [
+          {
+            "type": "stat",
+            "label": "{{settings.symbol}}",
+            "value": "–"
+          },
+          {
+            "type": "text",
+            "text": "No price found"
+          }
+        ]
+      }
+    },
+    {
+      "when": "settings.alertAbove and price > settings.alertAbove",
+      "alert": {
+        "title": "{{settings.symbol}} is above {{settings.alertAbove | currency:settings.currency}}",
+        "body": "Now {{price | currency:settings.currency}}"
+      },
+      "cooldown": 3600
+    },
+    {
+      "when": "settings.alertBelow and price > 0 and price < settings.alertBelow",
+      "alert": {
+        "title": "{{settings.symbol}} is below {{settings.alertBelow | currency:settings.currency}}",
+        "body": "Now {{price | currency:settings.currency}}"
+      },
+      "cooldown": 3600
+    }
+  ]
+}

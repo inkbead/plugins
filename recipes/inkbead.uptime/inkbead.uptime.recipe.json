@@ -1,0 +1,112 @@
+{
+  "inkbead": "recipe",
+  "v": 1,
+  "id": "inkbead.uptime",
+  "name": "Uptime check",
+  "version": "1.0.1",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Developer",
+  "description": "Watches one web address and tells you when it stops answering.",
+  "icon": "waveform.path.ecg",
+  "settings": [
+    {
+      "key": "host",
+      "label": "Host",
+      "type": "host",
+      "required": true,
+      "placeholder": "example.com",
+      "help": "Only the host name, without https://, as your browser shows it once the page is open."
+    },
+    {
+      "key": "path",
+      "label": "Path",
+      "type": "text",
+      "placeholder": "health",
+      "help": "The part after the slash, without the slash: health, not /health. Leave it empty to check the home page."
+    }
+  ],
+  "source": {
+    "type": "poll",
+    "url": "https://{{settings.host}}/{{settings.path}}",
+    "interval": 60,
+    "minInterval": 30
+  },
+  "extract": {},
+  "widget": {
+    "id": "uptime",
+    "title": "{{settings.host}}",
+    "size": "2x1",
+    "sizes": [
+      "1x1",
+      "2x1"
+    ],
+    "tint": "green",
+    "layout": [
+      {
+        "type": "stat",
+        "label": "{{settings.host}}",
+        "value": "Up"
+      },
+      {
+        "type": "text",
+        "text": "Answered {{status}}"
+      }
+    ]
+  },
+  "activity": {
+    "when": "(status == 0 or status >= 400) and (prev.status == 0 or prev.status >= 400)",
+    "id": "down",
+    "template": "status",
+    "title": "{{settings.host}}",
+    "value": "Down",
+    "status": "Down",
+    "subtitle": "The last two checks failed",
+    "icon": "exclamationmark.triangle.fill",
+    "tint": "red",
+    "state": "running"
+  },
+  "rules": [
+    {
+      "when": "status >= 400",
+      "set": {
+        "tint": "red",
+        "layout": [
+          {
+            "type": "stat",
+            "label": "{{settings.host}}",
+            "value": "Down"
+          },
+          {
+            "type": "text",
+            "text": "Answered {{status}}"
+          }
+        ]
+      }
+    },
+    {
+      "when": "status == 0",
+      "set": {
+        "tint": "red",
+        "layout": [
+          {
+            "type": "stat",
+            "label": "{{settings.host}}",
+            "value": "Down"
+          },
+          {
+            "type": "text",
+            "text": "No answer"
+          }
+        ]
+      }
+    },
+    {
+      "when": "(status == 0 or status >= 400) and (prev.status == 0 or prev.status >= 400)",
+      "alert": {
+        "title": "{{settings.host}} is down",
+        "priority": "high"
+      }
+    }
+  ]
+}

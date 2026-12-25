@@ -1,0 +1,83 @@
+{
+  "unverified": "Written by hand. No real answer of this service has been recorded.",
+  "now": "2026-12-23T12:30:00Z",
+  "secrets": {
+    "adminKey": "example-key"
+  },
+  "steps": [
+    {
+      "responses": [
+        {
+          "url": "https://api.anthropic.com/v1/organizations/analytics/cost?starting_at=2026-12-17T00:00:00.000Z&ending_at=2026-12-23T00:00:00.000Z&time_bucket_width=1d",
+          "body": {
+            "type": "error",
+            "error": {
+              "type": "authentication_error",
+              "message": "example"
+            }
+          },
+          "status": 401
+        },
+        {
+          "url": "https://api.anthropic.com/v1/organizations/analytics/cost?starting_at=2026-12-23T00:00:00.000Z",
+          "body": {
+            "type": "error",
+            "error": {
+              "type": "authentication_error",
+              "message": "example"
+            }
+          },
+          "status": 401
+        },
+        {
+          "url": "https://api.anthropic.com/v1/organizations/analytics/usage?starting_at=2026-12-23T00:00:00.000Z",
+          "body": {
+            "type": "error",
+            "error": {
+              "type": "authentication_error",
+              "message": "example"
+            }
+          },
+          "status": 401
+        }
+      ]
+    },
+    {
+      "responses": [
+        {
+          "url": "https://api.anthropic.com/v1/organizations/analytics/cost?starting_at=2026-12-17T00:00:00.000Z&ending_at=2026-12-23T00:00:00.000Z&time_bucket_width=1d",
+          "body": {
+            "type": "error",
+            "error": {
+              "type": "permission_error",
+              "message": "example"
+            }
+          },
+          "status": 403
+        },
+        {
+          "url": "https://api.anthropic.com/v1/organizations/analytics/cost?starting_at=2026-12-23T00:00:00.000Z",
+          "body": {
+            "type": "error",
+            "error": {
+              "type": "permission_error",
+              "message": "example"
+            }
+          },
+          "status": 403
+        },
+        {
+          "url": "https://api.anthropic.com/v1/organizations/analytics/usage?starting_at=2026-12-23T00:00:00.000Z",
+          "body": {
+            "type": "error",
+            "error": {
+              "type": "permission_error",
+              "message": "example"
+            }
+          },
+          "status": 403
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "inkbead.anthropic-usage",
+  "name": "Token spend",
+  "version": "1.0.2",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Developer",
+  "description": "The Claude API by Anthropic: what your team spent today and in the last 7 days, and today's tokens.",
+  "icon": "gauge.with.dots.needle.33percent",
+  "refresh": 900,
+  "minInterval": 300,
+  "network": { "allowedHosts": ["api.anthropic.com"], "openHosts": ["platform.claude.com"], "reasoning": "Reads your team's costs and token counts." },
+  "secrets": [
+    { "key": "adminKey", "label": "Admin key", "required": true, "help": "Careful: an admin key can manage your team's members, workspaces and API keys, and that cannot be limited. Make one for this plugin only, with an expiry date: platform.claude.com → Admin keys. Only an admin can make one, and an account of one person must first set up a team under Settings → Organization. It starts with sk-ant-admin; a normal API key does not work." }
+  ],
+  "widgets": [{ "id": "usage", "name": "Spend and tokens", "sizes": ["2x1", "1x1", "2x2"] }]
+}

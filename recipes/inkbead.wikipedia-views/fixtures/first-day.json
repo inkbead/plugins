@@ -1,0 +1,26 @@
+{
+  "title": "the article is new",
+  "unverified": "A recorded answer with another name and number.",
+  "settings": {
+    "article": "New article",
+    "language": "en"
+  },
+  "now": "2026-12-23T16:02:53Z",
+  "steps": [
+    {
+      "body": {
+        "items": [
+          {
+            "project": "en.wikipedia",
+            "article": "New_article",
+            "granularity": "daily",
+            "timestamp": "2026120100",
+            "access": "all-access",
+            "agent": "user",
+            "views": 3
+          }
+        ]
+      }
+    }
+  ]
+}

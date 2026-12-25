@@ -1,0 +1,31 @@
+{
+  "title": "Roblox asks it to wait",
+  "unverified": "The refusal is written by hand.",
+  "settings": {
+    "community": "1000001"
+  },
+  "now": "2026-12-23T16:02:52Z",
+  "steps": [
+    {
+      "body": {
+        "id": 1000001,
+        "name": "Skyline Builders",
+        "memberCount": 24300,
+        "publicEntryAllowed": true,
+        "hasVerifiedBadge": true
+      }
+    },
+    {
+      "after": 600,
+      "status": 429,
+      "body": {
+        "errors": [
+          {
+            "code": 0,
+            "message": "Too many requests"
+          }
+        ]
+      }
+    }
+  ]
+}

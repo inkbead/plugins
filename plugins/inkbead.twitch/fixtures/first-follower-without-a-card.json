@@ -1,0 +1,83 @@
+{
+  "title": "nobody follows you yet",
+  "unverified": "Written by hand. No real answer of this service has been recorded.",
+  "now": "2026-12-23T12:00:00Z",
+  "secrets": {
+    "oauth": "example-token"
+  },
+  "settings": {
+    "follows": false
+  },
+  "steps": [
+    {
+      "responses": [
+        {
+          "url": "https://id.twitch.tv/oauth2/validate",
+          "body": {
+            "client_id": "exampleclientid",
+            "login": "examplechannel",
+            "scopes": [
+              "moderator:read:followers"
+            ],
+            "user_id": "1001",
+            "expires_in": 13000
+          }
+        },
+        {
+          "url": "https://api.twitch.tv/helix/streams?user_id=1001",
+          "body": {
+            "data": [],
+            "pagination": {}
+          }
+        },
+        {
+          "url": "https://api.twitch.tv/helix/channels/followers?broadcaster_id=1001&first=20",
+          "body": {
+            "total": 0,
+            "data": [],
+            "pagination": {}
+          }
+        }
+      ]
+    },
+    {
+      "after": 60,
+      "responses": [
+        {
+          "url": "https://id.twitch.tv/oauth2/validate",
+          "body": {
+            "client_id": "exampleclientid",
+            "login": "examplechannel",
+            "scopes": [
+              "moderator:read:followers"
+            ],
+            "user_id": "1001",
+            "expires_in": 13000
+          }
+        },
+        {
+          "url": "https://api.twitch.tv/helix/streams?user_id=1001",
+          "body": {
+            "data": [],
+            "pagination": {}
+          }
+        },
+        {
+          "url": "https://api.twitch.tv/helix/channels/followers?broadcaster_id=1001&first=20",
+          "body": {
+            "total": 1,
+            "data": [
+              {
+                "user_id": "1",
+                "user_name": "Viewer1",
+                "user_login": "viewer1",
+                "followed_at": "2026-12-23T12:00:30Z"
+              }
+            ],
+            "pagination": {}
+          }
+        }
+      ]
+    }
+  ]
+}

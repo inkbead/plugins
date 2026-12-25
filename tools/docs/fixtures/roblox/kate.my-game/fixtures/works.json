@@ -1,0 +1,11 @@
+{
+  "now": "2026-12-23T12:00:00Z",
+  "steps": [
+    {
+      "webhook": {
+        "id": "one",
+        "body": { "job": "a", "events": [{ "kind": "join", "at": 1798027200 }, { "kind": "boss", "data": { "players": 12 }, "at": 1798027201 }] }
+      }
+    }
+  ]
+}

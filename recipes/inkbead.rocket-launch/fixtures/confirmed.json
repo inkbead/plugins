@@ -1,0 +1,37 @@
+{
+  "title": "a launch is near",
+  "unverified": "A recorded answer with another name.",
+  "settings": {
+    "showInNotch": true
+  },
+  "now": "2026-12-23T16:05:45Z",
+  "steps": [
+    {
+      "body": {
+        "count": 470,
+        "results": [
+          {
+            "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
+            "name": "Example 1 | Test flight 12",
+            "status": {
+              "id": 1,
+              "name": "Go for Launch",
+              "abbrev": "Go",
+              "description": "Current T-0 confirmed by official or reliable sources."
+            },
+            "last_updated": "2026-12-23T14:47:12Z",
+            "net": "2026-12-23T20:02:00Z",
+            "net_precision": {
+              "id": 1,
+              "name": "Minute",
+              "abbrev": "MIN",
+              "description": "The T-0 is accurate to the minute."
+            },
+            "window_start": "2026-12-23T20:02:00Z",
+            "window_end": "2026-12-24T00:02:00Z"
+          }
+        ]
+      }
+    }
+  ]
+}

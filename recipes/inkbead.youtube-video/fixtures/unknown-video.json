@@ -1,0 +1,19 @@
+{
+  "title": "YouTube knows no such video",
+  "unverified": "Written from the contract of our cloud. The names and numbers are invented.",
+  "settings": {
+    "video": "https://youtu.be/aaaaaaaaaaa"
+  },
+  "now": "2026-12-24T14:02:00Z",
+  "steps": [
+    {
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "not_found",
+          "message": "YouTube knows no such video, or it is private."
+        }
+      }
+    }
+  ]
+}

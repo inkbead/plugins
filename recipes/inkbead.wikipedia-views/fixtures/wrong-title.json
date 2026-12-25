@@ -1,0 +1,21 @@
+{
+  "title": "the title is wrong",
+  "settings": {
+    "article": "No such page at all here",
+    "language": "en"
+  },
+  "now": "2026-12-23T16:02:53Z",
+  "steps": [
+    {
+      "status": 404,
+      "body": {
+        "detail": "The date(s) you used are valid, but we either do not have data for those date(s), or the project you asked for is not loaded yet. Please check documentation for more information",
+        "method": "get",
+        "status": 404,
+        "title": "Not Found",
+        "type": "about:blank",
+        "uri": "/metrics/pageviews/per-article/en.wikipedia/all-access/user/No_such_page_at_all_here/daily/20261201/20991231"
+      }
+    }
+  ]
+}

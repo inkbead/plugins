@@ -1,0 +1,70 @@
+{
+  "title": "people come and go",
+  "unverified": "A recorded answer, and later ones with other numbers.",
+  "settings": {
+    "invite": "paper-robots",
+    "showInNotch": true
+  },
+  "now": "2026-12-23T16:02:15Z",
+  "steps": [
+    {
+      "body": {
+        "type": 0,
+        "code": "paper-robots",
+        "expires_at": null,
+        "guild": {
+          "id": "100000000000000001",
+          "name": "Paper Robots",
+          "vanity_url_code": "paper-robots"
+        },
+        "approximate_member_count": 8400,
+        "approximate_presence_count": 1260
+      }
+    },
+    {
+      "after": 1800,
+      "body": {
+        "type": 0,
+        "code": "paper-robots",
+        "expires_at": null,
+        "guild": {
+          "id": "100000000000000001",
+          "name": "Paper Robots",
+          "vanity_url_code": "paper-robots"
+        },
+        "approximate_member_count": 8412,
+        "approximate_presence_count": 1310
+      }
+    },
+    {
+      "after": 1800,
+      "body": {
+        "type": 0,
+        "code": "paper-robots",
+        "expires_at": null,
+        "guild": {
+          "id": "100000000000000001",
+          "name": "Paper Robots",
+          "vanity_url_code": "paper-robots"
+        },
+        "approximate_member_count": 8425,
+        "approximate_presence_count": 1285
+      }
+    },
+    {
+      "after": 1800,
+      "body": {
+        "type": 0,
+        "code": "paper-robots",
+        "expires_at": null,
+        "guild": {
+          "id": "100000000000000001",
+          "name": "Paper Robots",
+          "vanity_url_code": "paper-robots"
+        },
+        "approximate_member_count": 8450,
+        "approximate_presence_count": 1350
+      }
+    }
+  ]
+}

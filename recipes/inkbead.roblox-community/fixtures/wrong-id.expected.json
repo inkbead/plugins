@@ -1,0 +1,13 @@
+{
+  "steps" : [
+    {
+      "problem" : "Group is invalid or does not exist.",
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://groups.roblox.com/v1/groups/999999999999"
+      }
+    }
+  ]
+}

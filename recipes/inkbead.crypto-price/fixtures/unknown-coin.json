@@ -1,0 +1,19 @@
+{
+  "title": "the coin is unknown",
+  "unverified": "From CoinLore's documentation.",
+  "settings": {
+    "coin": "999999999"
+  },
+  "now": "2026-12-24T18:23:51Z",
+  "steps": [
+    {
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "coin_not_found",
+          "message": "Coin not found."
+        }
+      }
+    }
+  ]
+}

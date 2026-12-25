@@ -1,0 +1,17 @@
+{
+  "title": "the currency is unknown",
+  "settings": {
+    "base": "EUR",
+    "quote": "XQX"
+  },
+  "now": "2026-12-23T16:05:44Z",
+  "steps": [
+    {
+      "status": 422,
+      "body": {
+        "status": 422,
+        "message": "invalid currency: XQX"
+      }
+    }
+  ]
+}

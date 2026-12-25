@@ -1,0 +1,226 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "price",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "ETH",
+                "type" : "stat",
+                "value" : "3,012"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "ETH",
+                "type" : "stat",
+                "value" : "€3,012.50"
+              },
+              {
+                "text" : "-1.2% in 24 h",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "ETH",
+                "type" : "stat",
+                "value" : "€3,012.50"
+              },
+              {
+                "text" : "-1.2% in 24 h",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  3012.5
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "red",
+          "title" : "Ethereum",
+          "url" : "https://www.coinlore.com/coin/ethereum"
+        }
+      },
+      "request" : {
+        "query" : {
+          "currency" : "eur",
+          "id" : "80"
+        },
+        "url" : "https://api.coinlore.net/api/v2/ticker/"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+          {
+            "body" : "Now €2,990.10",
+            "title" : "Ethereum is below €3,000.00"
+          }
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "price",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "ETH",
+                "type" : "stat",
+                "value" : "2,990"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "ETH",
+                "type" : "stat",
+                "value" : "€2,990.10"
+              },
+              {
+                "text" : "-1.9% in 24 h",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "ETH",
+                "type" : "stat",
+                "value" : "€2,990.10"
+              },
+              {
+                "text" : "-1.9% in 24 h",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  3012.5,
+                  2990.1
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "red",
+          "title" : "Ethereum",
+          "url" : "https://www.coinlore.com/coin/ethereum"
+        }
+      },
+      "request" : {
+        "query" : {
+          "currency" : "eur",
+          "id" : "80"
+        },
+        "url" : "https://api.coinlore.net/api/v2/ticker/"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "price",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "ETH",
+                "type" : "stat",
+                "value" : "2,985"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "ETH",
+                "type" : "stat",
+                "value" : "€2,985.00"
+              },
+              {
+                "text" : "-2% in 24 h",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "ETH",
+                "type" : "stat",
+                "value" : "€2,985.00"
+              },
+              {
+                "text" : "-2% in 24 h",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  3012.5,
+                  2990.1,
+                  2985
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "red",
+          "title" : "Ethereum",
+          "url" : "https://www.coinlore.com/coin/ethereum"
+        }
+      },
+      "request" : {
+        "query" : {
+          "currency" : "eur",
+          "id" : "80"
+        },
+        "url" : "https://api.coinlore.net/api/v2/ticker/"
+      }
+    }
+  ]
+}

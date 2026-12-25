@@ -1,0 +1,19 @@
+{
+  "title": "it was just founded",
+  "unverified": "A recorded answer with another name and other numbers.",
+  "settings": {
+    "community": "1000000"
+  },
+  "now": "2026-12-23T16:02:52Z",
+  "steps": [
+    {
+      "body": {
+        "id": 1000000,
+        "name": "Example Studio",
+        "memberCount": 1,
+        "publicEntryAllowed": true,
+        "hasVerifiedBadge": false
+      }
+    }
+  ]
+}

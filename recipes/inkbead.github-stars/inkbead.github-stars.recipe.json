@@ -1,0 +1,154 @@
+{
+  "inkbead": "recipe",
+  "v": 1,
+  "id": "inkbead.github-stars",
+  "name": "GitHub stars",
+  "version": "1.0.2",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Developer",
+  "description": "Stars, open issues and forks of one public GitHub repository.",
+  "icon": "star.circle.fill",
+  "settings": [
+    {
+      "key": "owner",
+      "label": "Owner",
+      "type": "text",
+      "required": true,
+      "placeholder": "octocat",
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "help": "The first part of the address: github.com/owner/repository."
+    },
+    {
+      "key": "repo",
+      "label": "Repository",
+      "type": "text",
+      "required": true,
+      "placeholder": "hello-world",
+      "pattern": "^[A-Za-z0-9._-]+$",
+      "help": "The second part of the address. Only public repositories work: GitHub says Not Found for a private one."
+    },
+    {
+      "key": "eachStar",
+      "label": "Alert on new stars",
+      "type": "toggle",
+      "default": false,
+      "help": "Best for a repository that gets a few stars a day."
+    },
+    {
+      "key": "milestone",
+      "label": "Celebrate at",
+      "type": "number",
+      "min": 1,
+      "help": "A card opens when the count reaches this number. Empty means never."
+    }
+  ],
+  "source": {
+    "type": "poll",
+    "url": "https://api.github.com/repos/{{settings.owner}}/{{settings.repo}}",
+    "interval": 600,
+    "minInterval": 120
+  },
+  "openHosts": [
+    "github.com"
+  ],
+  "extract": {
+    "stars": {
+      "path": "$.stargazers_count",
+      "as": "number"
+    },
+    "issues": {
+      "path": "$.open_issues_count",
+      "as": "number"
+    },
+    "forks": {
+      "path": "$.forks_count",
+      "as": "number"
+    }
+  },
+  "widget": {
+    "id": "stars",
+    "title": "{{settings.repo}}",
+    "size": "2x1",
+    "sizes": [
+      "1x1",
+      "2x1",
+      "2x2"
+    ],
+    "tint": "yellow",
+    "url": "https://github.com/{{settings.owner}}/{{settings.repo}}",
+    "layout": {
+      "1x1": [
+        {
+          "type": "stat",
+          "label": "Stars",
+          "value": "{{stars | compact}}"
+        }
+      ],
+      "2x1": [
+        {
+          "type": "stat",
+          "label": "Stars · {{settings.repo}}",
+          "value": "{{stars | compact}}"
+        },
+        {
+          "type": "text",
+          "text": "Open issues: {{issues | compact}}",
+          "lines": 1
+        }
+      ],
+      "2x2": [
+        {
+          "type": "stat",
+          "label": "Stars · {{settings.repo}}",
+          "value": "{{stars | compact}}"
+        },
+        {
+          "type": "text",
+          "text": "Open issues: {{issues | compact}}",
+          "lines": 1
+        },
+        {
+          "type": "text",
+          "text": "Forks: {{forks | compact}}",
+          "lines": 1
+        },
+        {
+          "type": "chart",
+          "data": {
+            "from": "stars",
+            "window": 604800
+          }
+        }
+      ]
+    }
+  },
+  "rules": [
+    {
+      "when": "settings.eachStar and delta.stars > 0",
+      "edge": "level",
+      "alert": {
+        "title": "New stars for {{settings.repo}}",
+        "body": "{{delta.stars | sign}}, now {{stars | number}}"
+      },
+      "cooldown": 0
+    },
+    {
+      "when": "settings.milestone and prev.stars < settings.milestone and stars >= settings.milestone",
+      "push": {
+        "id": "milestone",
+        "template": "status",
+        "title": "{{settings.repo}}",
+        "subtitle": "Milestone reached",
+        "value": "{{stars | compact}}",
+        "status": "{{stars | compact}} stars",
+        "icon": "star.circle.fill",
+        "tint": "yellow",
+        "state": "done",
+        "priority": "high",
+        "ttl": 60
+      },
+      "cooldown": 86400
+    }
+  ]
+}

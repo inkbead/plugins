@@ -1,0 +1,30 @@
+{
+  "title": "you reach 10,000",
+  "unverified": "A recorded answer with another name and other numbers.",
+  "settings": {
+    "community": "1000000",
+    "milestone": 10000
+  },
+  "now": "2026-12-23T16:02:52Z",
+  "steps": [
+    {
+      "body": {
+        "id": 1000000,
+        "name": "Example Studio",
+        "memberCount": 9980,
+        "publicEntryAllowed": true,
+        "hasVerifiedBadge": false
+      }
+    },
+    {
+      "after": 600,
+      "body": {
+        "id": 1000000,
+        "name": "Example Studio",
+        "memberCount": 10004,
+        "publicEntryAllowed": true,
+        "hasVerifiedBadge": false
+      }
+    }
+  ]
+}

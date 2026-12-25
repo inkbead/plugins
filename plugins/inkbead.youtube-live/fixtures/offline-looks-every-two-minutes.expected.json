@@ -1,0 +1,208 @@
+{
+  "steps" : [
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "body" : "{\"live\":\"@example\"}",
+          "headers" : {
+            "Content-Type" : "application/json"
+          },
+          "method" : "POST",
+          "url" : "https://api.inkbead.app/youtube"
+        }
+      ],
+      "storage" : {
+        "due" : 1798113720000
+      },
+      "widgets" : [
+        {
+          "id" : "viewers",
+          "layout" : [
+            {
+              "label" : "YouTube",
+              "type" : "stat",
+              "value" : "Offline"
+            },
+            {
+              "text" : "Not live",
+              "type" : "text"
+            }
+          ],
+          "tint" : "red",
+          "title" : "YouTube live",
+          "url" : "https://www.youtube.com/channel/UCaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+
+      ],
+      "storage" : {
+        "due" : 1798113720000
+      },
+      "widgets" : [
+
+      ]
+    },
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "body" : "{\"live\":\"@example\"}",
+          "headers" : {
+            "Content-Type" : "application/json"
+          },
+          "method" : "POST",
+          "url" : "https://api.inkbead.app/youtube"
+        }
+      ],
+      "storage" : {
+        "due" : 1798114010000
+      },
+      "widgets" : [
+        {
+          "id" : "viewers",
+          "layout" : [
+            {
+              "label" : "YouTube",
+              "type" : "stat",
+              "value" : "Offline"
+            },
+            {
+              "text" : "Not live",
+              "type" : "text"
+            }
+          ],
+          "tint" : "red",
+          "title" : "YouTube live",
+          "url" : "https://www.youtube.com/channel/UCaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+
+      ],
+      "storage" : {
+        "due" : 1798114010000
+      },
+      "widgets" : [
+
+      ]
+    },
+    {
+      "activities" : [
+
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "body" : "{\"live\":\"@example\"}",
+          "headers" : {
+            "Content-Type" : "application/json"
+          },
+          "method" : "POST",
+          "url" : "https://api.inkbead.app/youtube"
+        }
+      ],
+      "storage" : {
+        "due" : 1798114130000
+      },
+      "widgets" : [
+        {
+          "id" : "viewers",
+          "layout" : [
+            {
+              "label" : "YouTube",
+              "type" : "stat",
+              "value" : "Offline"
+            },
+            {
+              "text" : "Not live",
+              "type" : "text"
+            }
+          ],
+          "tint" : "red",
+          "title" : "YouTube live",
+          "url" : "https://www.youtube.com/channel/UCaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    }
+  ]
+}

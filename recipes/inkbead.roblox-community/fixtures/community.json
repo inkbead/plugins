@@ -1,0 +1,19 @@
+{
+  "title": "people have joined",
+  "unverified": "A recorded answer with another name and other numbers.",
+  "settings": {
+    "community": "1000001"
+  },
+  "now": "2026-12-23T16:02:52Z",
+  "steps": [
+    {
+      "body": {
+        "id": 1000001,
+        "name": "Skyline Builders",
+        "memberCount": 24300,
+        "publicEntryAllowed": true,
+        "hasVerifiedBadge": true
+      }
+    }
+  ]
+}

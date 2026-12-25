@@ -1,0 +1,41 @@
+{
+  "title": "nothing was used",
+  "unverified": "Written by hand. No real answer of this service has been recorded.",
+  "now": "2026-12-23T12:30:00Z",
+  "secrets": {
+    "adminKey": "example-key"
+  },
+  "steps": [
+    {
+      "responses": [
+        {
+          "url": "https://api.anthropic.com/v1/organizations/analytics/cost?starting_at=2026-12-17T00:00:00.000Z&ending_at=2026-12-23T00:00:00.000Z&time_bucket_width=1d",
+          "body": {
+            "data": [],
+            "has_more": false,
+            "next_page": null,
+            "data_refreshed_at": "2026-12-23T11:02:11Z"
+          }
+        },
+        {
+          "url": "https://api.anthropic.com/v1/organizations/analytics/cost?starting_at=2026-12-23T00:00:00.000Z",
+          "body": {
+            "data": [],
+            "has_more": false,
+            "next_page": null,
+            "data_refreshed_at": "2026-12-23T11:02:11Z"
+          }
+        },
+        {
+          "url": "https://api.anthropic.com/v1/organizations/analytics/usage?starting_at=2026-12-23T00:00:00.000Z",
+          "body": {
+            "data": [],
+            "has_more": false,
+            "next_page": null,
+            "data_refreshed_at": "2026-12-23T11:02:11Z"
+          }
+        }
+      ]
+    }
+  ]
+}

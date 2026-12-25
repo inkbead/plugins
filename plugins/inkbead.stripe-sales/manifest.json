@@ -1,0 +1,18 @@
+{
+  "id": "inkbead.stripe-sales",
+  "name": "Payments received",
+  "version": "1.0.2",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Business",
+  "description": "Your Stripe account: a card for each successful payment, and today's total.",
+  "icon": "creditcard",
+  "pollClass": "cloud_push",
+  "network": { "allowedHosts": ["api.stripe.com"], "openHosts": ["dashboard.stripe.com"], "reasoning": "Looks up a payment when Stripe sends only its number (thin events)." },
+  "webhook": { "verify": { "scheme": "stripe", "secret": "signingSecret" } },
+  "secrets": [
+    { "key": "signingSecret", "label": "Signing secret", "required": true, "help": "It starts with whsec_. Stripe → Workbench → Webhooks → your destination. Send it the event payment_intent.succeeded." },
+    { "key": "restrictedKey", "label": "Restricted key", "help": "Only for thin events: a key that may read PaymentIntents and nothing else." }
+  ],
+  "widgets": [{ "id": "today", "name": "Sales today", "sizes": ["2x1", "1x1", "2x2"] }]
+}

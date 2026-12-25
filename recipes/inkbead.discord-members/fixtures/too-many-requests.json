@@ -1,0 +1,35 @@
+{
+  "unverified": "The refusal is written from Discord's documentation.",
+  "settings": {
+    "invite": "paper-robots"
+  },
+  "now": "2026-12-23T16:02:15Z",
+  "steps": [
+    {
+      "body": {
+        "type": 0,
+        "code": "paper-robots",
+        "expires_at": null,
+        "guild": {
+          "id": "100000000000000001",
+          "name": "Paper Robots",
+          "vanity_url_code": "paper-robots"
+        },
+        "approximate_member_count": 8400,
+        "approximate_presence_count": 1260
+      }
+    },
+    {
+      "after": 300,
+      "headers": {
+        "retry-after": "65"
+      },
+      "status": 429,
+      "body": {
+        "message": "You are being rate limited.",
+        "retry_after": 64.57,
+        "global": false
+      }
+    }
+  ]
+}

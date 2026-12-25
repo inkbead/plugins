@@ -1,0 +1,123 @@
+{
+  "inkbead": "recipe",
+  "v": 1,
+  "id": "inkbead.wikipedia-views",
+  "name": "Article views for Wikipedia",
+  "version": "1.0.2",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Creators",
+  "description": "A Wikipedia article: how often it is read in a day, with every day since December 2026.",
+  "icon": "book.closed.fill",
+  "settings": [
+    {
+      "key": "article",
+      "label": "Article",
+      "type": "text",
+      "required": true,
+      "placeholder": "Earth",
+      "help": "The title as it stands on top of the page. Write a slash in it as %2F and a question mark as %3F. \"Nothing found\" can also mean that no views have been counted yet, as for a new article."
+    },
+    {
+      "key": "language",
+      "label": "Language",
+      "type": "text",
+      "required": true,
+      "default": "en",
+      "pattern": "^[a-z][a-z-]{1,11}$",
+      "help": "The letters before .wikipedia.org, such as en, de or fr."
+    },
+    {
+      "key": "alertAbove",
+      "label": "Alert when a day passes",
+      "type": "number",
+      "min": 1,
+      "help": "The number of views in one day."
+    }
+  ],
+  "source": {
+    "type": "poll",
+    "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/{{settings.language}}.wikipedia/all-access/user/{{settings.article}}/daily/20261201/20991231",
+    "interval": 21600,
+    "minInterval": 14400
+  },
+  "openHosts": [
+    "pageviews.wmcloud.org"
+  ],
+  "extract": {
+    "views": {
+      "path": "$.items[-1].views",
+      "as": "number"
+    },
+    "before": {
+      "path": "$.items[-2].views",
+      "as": "number",
+      "default": null
+    },
+    "days": "$.items[*].views"
+  },
+  "widget": {
+    "id": "views",
+    "title": "{{settings.article}}",
+    "size": "2x1",
+    "sizes": [
+      "1x1",
+      "2x1",
+      "2x2"
+    ],
+    "tint": "teal",
+    "url": "https://pageviews.wmcloud.org/?project={{settings.language}}.wikipedia.org&pages={{settings.article}}",
+    "layout": {
+      "1x1": [
+        {
+          "type": "stat",
+          "label": "Views",
+          "value": "{{views | compact}}"
+        }
+      ],
+      "2x1": [
+        {
+          "type": "stat",
+          "label": "{{settings.article}}",
+          "value": "{{views | compact}}"
+        },
+        {
+          "type": "text",
+          "text": "views in a day",
+          "lines": 1
+        }
+      ],
+      "2x2": [
+        {
+          "type": "stat",
+          "label": "{{settings.article}}",
+          "value": "{{views | compact}}"
+        },
+        {
+          "type": "text",
+          "text": "views in a day",
+          "lines": 1
+        },
+        {
+          "type": "text",
+          "text": "Day before: {{before | compact | default:'–'}}",
+          "lines": 1
+        },
+        {
+          "type": "chart",
+          "data": "{{days}}"
+        }
+      ]
+    }
+  },
+  "rules": [
+    {
+      "when": "settings.alertAbove and views > settings.alertAbove",
+      "alert": {
+        "title": "Many are reading {{settings.article}}",
+        "body": "{{views | number}} views in a day"
+      },
+      "cooldown": 86400
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "inkbead.github-actions",
+  "name": "Workflow runs",
+  "version": "1.0.2",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Developer",
+  "description": "GitHub Actions in your repositories: a card while a workflow runs, and whether it passed.",
+  "icon": "checkmark.seal",
+  "refresh": 30,
+  "minInterval": 30,
+  "network": { "allowedHosts": ["api.github.com"], "openHosts": ["github.com"], "reasoning": "Reads the latest workflow runs of the repositories you name." },
+  "secrets": [
+    { "key": "token", "label": "Access token", "required": true, "help": "A fine-grained token that may read Actions in the repositories you want to watch, and nothing else." }
+  ],
+  "settings": [
+    { "key": "repos", "label": "Repositories", "type": "list", "required": true, "placeholder": "owner/name", "pattern": "^[A-Za-z0-9_-]+/[A-Za-z0-9._-]+$", "help": "Write each one as owner/name. The first six are shown. \"Not found\" means a wrong name, or a repository that your token may not see." },
+    { "key": "actor", "label": "Only runs started by", "type": "text", "placeholder": "your-user-name", "pattern": "^[A-Za-z0-9_-]+$", "help": "The user name on GitHub, without the @." }
+  ],
+  "widgets": [{ "id": "runs", "name": "Latest runs", "description": "The newest run of each repository.", "sizes": ["3x2", "2x2", "2x1"] }]
+}

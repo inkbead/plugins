@@ -1,0 +1,122 @@
+{
+  "inkbead": "recipe",
+  "v": 1,
+  "id": "inkbead.npm-downloads",
+  "name": "Package downloads for npm",
+  "version": "1.0.2",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Developer",
+  "description": "An npm package: how often it was downloaded in the last seven days.",
+  "icon": "arrow.down.circle.fill",
+  "settings": [
+    {
+      "key": "package",
+      "label": "Package",
+      "type": "text",
+      "required": true,
+      "placeholder": "react",
+      "pattern": "^(@[a-z0-9~-][a-z0-9._~-]*/)?[A-Za-z0-9~-][A-Za-z0-9._~-]*$",
+      "help": "The name as npm writes it, with its scope if it has one: react or @types/node. A new package has no number until npm has counted its first day."
+    },
+    {
+      "key": "milestone",
+      "label": "Celebrate at",
+      "type": "number",
+      "min": 1,
+      "help": "A card opens when the count reaches this number. Empty means never."
+    }
+  ],
+  "source": {
+    "type": "poll",
+    "url": "https://api.npmjs.org/downloads/point/last-week/{{settings.package}}",
+    "interval": 10800,
+    "minInterval": 3600
+  },
+  "openHosts": [
+    "www.npmjs.com"
+  ],
+  "extract": {
+    "week": {
+      "path": "$.downloads",
+      "as": "number"
+    },
+    "end": "$.end"
+  },
+  "widget": {
+    "id": "downloads",
+    "title": "{{settings.package}}",
+    "size": "2x1",
+    "sizes": [
+      "1x1",
+      "2x1",
+      "2x2"
+    ],
+    "tint": "red",
+    "url": "https://www.npmjs.com/package/{{settings.package}}",
+    "layout": {
+      "1x1": [
+        {
+          "type": "stat",
+          "label": "npm",
+          "value": "{{week | compact}}"
+        }
+      ],
+      "2x1": [
+        {
+          "type": "stat",
+          "label": "{{settings.package}}",
+          "value": "{{week | compact}}"
+        },
+        {
+          "type": "text",
+          "text": "downloads a week",
+          "lines": 1
+        }
+      ],
+      "2x2": [
+        {
+          "type": "stat",
+          "label": "{{settings.package}}",
+          "value": "{{week | compact}}"
+        },
+        {
+          "type": "text",
+          "text": "downloads a week",
+          "lines": 1
+        },
+        {
+          "type": "text",
+          "text": "npm, to {{end}}",
+          "lines": 1
+        },
+        {
+          "type": "chart",
+          "data": {
+            "from": "week",
+            "window": 2592000
+          }
+        }
+      ]
+    }
+  },
+  "rules": [
+    {
+      "when": "settings.milestone and prev.week < settings.milestone and week >= settings.milestone",
+      "push": {
+        "id": "milestone",
+        "template": "status",
+        "title": "{{settings.package}}",
+        "subtitle": "Milestone reached",
+        "value": "{{week | compact}}",
+        "status": "{{week | compact}} a week",
+        "icon": "arrow.down.circle.fill",
+        "tint": "red",
+        "state": "done",
+        "priority": "high",
+        "ttl": 60
+      },
+      "cooldown": 86400
+    }
+  ]
+}

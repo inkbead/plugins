@@ -1,0 +1,56 @@
+{
+  "steps" : [
+    {
+      "activities" : [
+        {
+          "icon" : "house",
+          "id" : "entity",
+          "state" : "running",
+          "status" : "Open",
+          "template" : "status",
+          "title" : "cover.garage",
+          "ttl" : 90
+        }
+      ],
+      "alerts" : [
+
+      ],
+      "ended" : [
+
+      ],
+      "log" : [
+
+      ],
+      "outcome" : "ok",
+      "problems" : [
+
+      ],
+      "requests" : [
+        {
+          "headers" : {
+            "Authorization" : "Bearer {{secrets.token}}"
+          },
+          "method" : "GET",
+          "url" : "http://homeassistant.local:8123/api/states/cover.garage"
+        }
+      ],
+      "storage" : {
+
+      },
+      "widgets" : [
+        {
+          "id" : "entity",
+          "layout" : [
+            {
+              "label" : "cover.garage",
+              "type" : "stat",
+              "value" : "Open"
+            }
+          ],
+          "tint" : "grey",
+          "title" : "cover.garage"
+        }
+      ]
+    }
+  ]
+}

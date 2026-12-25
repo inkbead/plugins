@@ -1,0 +1,86 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "members",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Online",
+                "type" : "stat",
+                "value" : "1,260"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Paper Robots",
+                "type" : "stat",
+                "value" : "1,260"
+              },
+              {
+                "lines" : 1,
+                "text" : "online of 8,400",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Paper Robots",
+                "type" : "stat",
+                "value" : "1,260"
+              },
+              {
+                "lines" : 1,
+                "text" : "online of 8,400",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  1260
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "indigo",
+          "title" : "Paper Robots",
+          "url" : "https://discord.com/channels/100000000000000001"
+        }
+      },
+      "request" : {
+        "query" : {
+          "with_counts" : "true"
+        },
+        "url" : "https://discord.com/api/v10/invites/paper-robots"
+      }
+    },
+    {
+      "problem" : "You are being rate limited.",
+      "request" : {
+        "query" : {
+          "with_counts" : "true"
+        },
+        "url" : "https://discord.com/api/v10/invites/paper-robots"
+      }
+    }
+  ]
+}

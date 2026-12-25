@@ -1,0 +1,44 @@
+{
+  "title": "something is wrong",
+  "unverified": "A recorded answer with another name and other numbers.",
+  "settings": {
+    "host": "status.example.com"
+  },
+  "now": "2026-12-23T16:05:46Z",
+  "steps": [
+    {
+      "body": {
+        "page": {
+          "id": "examplehost1",
+          "name": "Example Host",
+          "url": "https://status.example.com",
+          "time_zone": "Etc/UTC",
+          "updated_at": "2026-12-23T15:40:53.214Z"
+        },
+        "status": {
+          "indicator": "minor",
+          "description": "Partially Degraded Service"
+        },
+        "incidents": [
+          {
+            "id": "incident0001",
+            "name": "Uploads are slow for some people in Europe",
+            "status": "investigating",
+            "impact": "minor",
+            "started_at": "2026-12-18T07:25:49.797Z",
+            "shortlink": "https://status.example.com/incidents/incident0001"
+          },
+          {
+            "id": "incident0002",
+            "name": "Some invoices arrive a day late",
+            "status": "identified",
+            "impact": "minor",
+            "started_at": "2026-11-10T01:53:58.905Z",
+            "shortlink": "https://status.example.com/incidents/incident0002"
+          }
+        ],
+        "scheduled_maintenances": []
+      }
+    }
+  ]
+}

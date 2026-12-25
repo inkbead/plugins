@@ -1,0 +1,141 @@
+{
+  "inkbead": "recipe",
+  "v": 1,
+  "id": "inkbead.hacker-news",
+  "name": "Hacker News points",
+  "version": "1.0.1",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Developer",
+  "description": "Points and comments of one Hacker News story while it climbs.",
+  "icon": "y.square.fill",
+  "settings": [
+    {
+      "key": "story",
+      "label": "Story number",
+      "type": "text",
+      "required": true,
+      "placeholder": "8863",
+      "pattern": "^[0-9]+$",
+      "help": "The number at the end of the story's address: news.ycombinator.com/item?id=8863."
+    },
+    {
+      "key": "showInNotch",
+      "label": "Keep the points in the notch",
+      "type": "toggle",
+      "default": false
+    },
+    {
+      "key": "alertAbove",
+      "label": "Alert when the points pass",
+      "type": "number",
+      "min": 1
+    }
+  ],
+  "source": {
+    "type": "poll",
+    "url": "https://hacker-news.firebaseio.com/v0/item/{{settings.story}}.json",
+    "interval": 120,
+    "minInterval": 60
+  },
+  "openHosts": [
+    "news.ycombinator.com"
+  ],
+  "extract": {
+    "title": "$.title",
+    "points": {
+      "path": "$.score",
+      "as": "number"
+    },
+    "comments": {
+      "path": "$.descendants",
+      "as": "number",
+      "default": 0
+    }
+  },
+  "widget": {
+    "id": "points",
+    "title": "{{title}}",
+    "size": "2x1",
+    "sizes": [
+      "1x1",
+      "2x1",
+      "2x2"
+    ],
+    "tint": "orange",
+    "url": "https://news.ycombinator.com/item?id={{settings.story}}",
+    "layout": {
+      "1x1": [
+        {
+          "type": "stat",
+          "label": "HN points",
+          "value": "{{points | compact}}"
+        }
+      ],
+      "2x1": [
+        {
+          "type": "stat",
+          "label": "Hacker News points",
+          "value": "{{points | compact}}"
+        },
+        {
+          "type": "text",
+          "text": "Comments: {{comments | compact}}",
+          "lines": 1
+        }
+      ],
+      "2x2": [
+        {
+          "type": "stat",
+          "label": "Hacker News points",
+          "value": "{{points | compact}}"
+        },
+        {
+          "type": "text",
+          "text": "Comments: {{comments | compact}}",
+          "lines": 1
+        },
+        {
+          "type": "text",
+          "text": "{{title}}",
+          "lines": 1,
+          "style": "caption"
+        },
+        {
+          "type": "chart",
+          "data": {
+            "from": "points",
+            "window": 86400
+          }
+        }
+      ]
+    }
+  },
+  "activity": {
+    "when": "settings.showInNotch",
+    "id": "story",
+    "template": "counter",
+    "title": "{{title}}",
+    "value": "{{points | compact}}",
+    "subtitle": "Comments: {{comments | number}}",
+    "status": "Points",
+    "icon": "y.square.fill",
+    "tint": "orange",
+    "url": "https://news.ycombinator.com/item?id={{settings.story}}",
+    "history": {
+      "from": "points",
+      "window": 86400
+    },
+    "state": "running"
+  },
+  "rules": [
+    {
+      "when": "settings.alertAbove and points > settings.alertAbove",
+      "alert": {
+        "title": "{{points | number}} points on Hacker News",
+        "body": "{{title}}"
+      },
+      "cooldown": 86400
+    }
+  ]
+}

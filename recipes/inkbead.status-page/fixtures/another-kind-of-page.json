@@ -1,0 +1,11 @@
+{
+  "title": "it is another kind of page",
+  "unverified": "Written by hand: a page that is not made with Statuspage answers with HTML.",
+  "settings": {
+    "host": "status.example.com"
+  },
+  "now": "2026-12-23T16:02:50Z",
+  "steps": [
+    {}
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "members",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Online",
+                "type" : "stat",
+                "value" : "11"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "The Long-Winded Friends…",
+                "type" : "stat",
+                "value" : "11"
+              },
+              {
+                "lines" : 1,
+                "text" : "online of 98",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "The Long-Winded Friends…",
+                "type" : "stat",
+                "value" : "11"
+              },
+              {
+                "lines" : 1,
+                "text" : "online of 98",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  11
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "indigo",
+          "title" : "The Long-Winded Friends of Terrible Boa…",
+          "url" : "https://discord.com/channels/100000000000000001"
+        }
+      },
+      "request" : {
+        "query" : {
+          "with_counts" : "true"
+        },
+        "url" : "https://discord.com/api/v10/invites/example"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+          {
+            "icon" : "bubble.left.and.bubble.right.fill",
+            "id" : "milestone",
+            "priority" : "high",
+            "state" : "done",
+            "status" : "100 members",
+            "subtitle" : "Milestone reached",
+            "template" : "status",
+            "tint" : "indigo",
+            "title" : "The Long-Winded Friends of Terrible Boa…",
+            "ttl" : 60,
+            "value" : "100"
+          }
+        ],
+        "widget" : {
+          "id" : "members",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Online",
+                "type" : "stat",
+                "value" : "14"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "The Long-Winded Friends…",
+                "type" : "stat",
+                "value" : "14"
+              },
+              {
+                "lines" : 1,
+                "text" : "online of 100",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "The Long-Winded Friends…",
+                "type" : "stat",
+                "value" : "14"
+              },
+              {
+                "lines" : 1,
+                "text" : "online of 100",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  11,
+                  14
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "indigo",
+          "title" : "The Long-Winded Friends of Terrible Boa…",
+          "url" : "https://discord.com/channels/100000000000000001"
+        }
+      },
+      "request" : {
+        "query" : {
+          "with_counts" : "true"
+        },
+        "url" : "https://discord.com/api/v10/invites/example"
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "title": "the channel hides its viewer count",
+  "unverified": "Written from the contract of our cloud. The names and numbers are invented.",
+  "settings": {
+    "channel": "@example"
+  },
+  "now": "2026-12-24T12:00:00Z",
+  "steps": [
+    {
+      "responses": [
+        {
+          "url": "https://api.inkbead.app/youtube",
+          "method": "POST",
+          "body": {
+            "channel": {
+              "id": "UCaaaaaaaaaaaaaaaaaaaaaa",
+              "title": "Example Channel",
+              "url": "https://www.youtube.com/channel/UCaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "live": {
+              "id": "live1",
+              "title": "Building a game, part 4",
+              "url": "https://www.youtube.com/watch?v=live1",
+              "viewers": null
+            },
+            "as_of": "2026-12-24T12:00:00.000Z",
+            "next": 60
+          }
+        }
+      ]
+    },
+    {
+      "after": 5,
+      "entry": "onSettingsChanged",
+      "argument": [
+        "channel"
+      ]
+    },
+    {
+      "responses": [
+        {
+          "url": "https://api.inkbead.app/youtube",
+          "method": "POST",
+          "body": {
+            "channel": {
+              "id": "UCaaaaaaaaaaaaaaaaaaaaaa",
+              "title": "Example Channel",
+              "url": "https://www.youtube.com/channel/UCaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "live": {
+              "id": "live1",
+              "title": "Building a game, part 4",
+              "url": "https://www.youtube.com/watch?v=live1",
+              "viewers": 3
+            },
+            "as_of": "2026-12-24T12:00:05.000Z",
+            "next": 60
+          }
+        }
+      ]
+    }
+  ]
+}

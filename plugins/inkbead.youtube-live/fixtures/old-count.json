@@ -1,0 +1,33 @@
+{
+  "title": "the count is old and the stream has no title",
+  "unverified": "Written from the contract of our cloud. The names and numbers are invented.",
+  "settings": {
+    "channel": "@example"
+  },
+  "now": "2026-12-24T12:00:00Z",
+  "steps": [
+    {
+      "responses": [
+        {
+          "url": "https://api.inkbead.app/youtube",
+          "method": "POST",
+          "body": {
+            "channel": {
+              "id": "UCaaaaaaaaaaaaaaaaaaaaaa",
+              "title": "Example Channel",
+              "url": "https://www.youtube.com/channel/UCaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "live": {
+              "id": "live1",
+              "title": "",
+              "url": "https://www.youtube.com/watch?v=live1",
+              "viewers": 412
+            },
+            "as_of": "2026-12-24T09:00:00.000Z",
+            "next": 1800
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "steps" : [
+    {
+      "problem" : "Not found. Check: Player",
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://lichess.org/api/user/no-such-player-at-all"
+      }
+    }
+  ]
+}

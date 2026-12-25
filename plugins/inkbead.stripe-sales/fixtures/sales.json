@@ -1,0 +1,58 @@
+{
+  "title": "somebody pays",
+  "now": "2026-12-22T10:30:00Z",
+  "secrets": {
+    "signingSecret": "whsec_example"
+  },
+  "steps": [
+    {
+      "webhook": {
+        "id": "e1",
+        "headers": {
+          "Stripe-Signature": "t=1797935400,v1=3fac6d6a385fdab22618cbea6887ec66479c3544478646de1a366f601f6aa95a"
+        },
+        "body": "{\"id\":\"evt_pi_1\",\"object\":\"event\",\"type\":\"payment_intent.succeeded\",\"livemode\":true,\"data\":{\"object\":{\"id\":\"pi_1\",\"object\":\"payment_intent\",\"amount\":4900,\"amount_received\":4900,\"currency\":\"usd\",\"description\":\"Yearly plan\",\"livemode\":true}}}"
+      }
+    },
+    {
+      "after": 60,
+      "webhook": {
+        "id": "e2",
+        "headers": {
+          "Stripe-Signature": "t=1797935460,v1=b8637cdb6821f8390e4f196695f179d06068f725e17adf241157b0cd13d6ecad"
+        },
+        "body": "{\"id\":\"evt_pi_2\",\"object\":\"event\",\"type\":\"payment_intent.succeeded\",\"livemode\":true,\"data\":{\"object\":{\"id\":\"pi_2\",\"object\":\"payment_intent\",\"amount\":123450,\"amount_received\":123450,\"currency\":\"usd\",\"description\":null,\"livemode\":true}}}"
+      }
+    },
+    {
+      "after": 60,
+      "webhook": {
+        "id": "e3",
+        "headers": {
+          "Stripe-Signature": "t=1797935520,v1=605f223c5022dcfe3a6836dda7f920c048d37103a444058cb056320186a8315d"
+        },
+        "body": "{\"id\":\"evt_pi_3\",\"object\":\"event\",\"type\":\"payment_intent.succeeded\",\"livemode\":true,\"data\":{\"object\":{\"id\":\"pi_3\",\"object\":\"payment_intent\",\"amount\":1500,\"amount_received\":1500,\"currency\":\"jpy\",\"description\":null,\"livemode\":true}}}"
+      }
+    },
+    {
+      "after": 60,
+      "webhook": {
+        "id": "e4",
+        "headers": {
+          "Stripe-Signature": "t=1797935580,v1=59a7db35e5746890792e2f1c75ef4d800040c5e23d8266539cc617aed8219f2c"
+        },
+        "body": "{\"id\":\"evt_pi_4\",\"object\":\"event\",\"type\":\"payment_intent.succeeded\",\"livemode\":false,\"data\":{\"object\":{\"id\":\"pi_4\",\"object\":\"payment_intent\",\"amount\":2500,\"amount_received\":2500,\"currency\":\"chf\",\"description\":null,\"livemode\":false}}}"
+      }
+    },
+    {
+      "after": 60,
+      "webhook": {
+        "id": "e5",
+        "headers": {
+          "Stripe-Signature": "t=1797935640,v1=3cca1c68a0a89cec2d24f7b6b70a22330a9116fd73880047437e509c987786af"
+        },
+        "body": "{\"id\":\"evt_pi_5\",\"object\":\"event\",\"type\":\"payment_intent.created\",\"livemode\":true,\"data\":{\"object\":{\"id\":\"pi_5\",\"object\":\"payment_intent\",\"amount\":100,\"amount_received\":100,\"currency\":\"usd\",\"description\":null,\"livemode\":true}}}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "title": "what you typed is no video",
+  "unverified": "Written from the contract of our cloud. The names and numbers are invented.",
+  "settings": {
+    "video": "https://example.com/"
+  },
+  "now": "2026-12-24T14:02:00Z",
+  "steps": [
+    {
+      "status": 422,
+      "body": {
+        "error": {
+          "code": "invalid_field",
+          "message": "This is not a video. Paste its link from YouTube.",
+          "field": "video"
+        }
+      }
+    }
+  ]
+}

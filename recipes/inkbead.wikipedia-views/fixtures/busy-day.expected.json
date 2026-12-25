@@ -1,0 +1,190 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "views",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Views",
+                "type" : "stat",
+                "value" : "6,395"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Earth",
+                "type" : "stat",
+                "value" : "6,395"
+              },
+              {
+                "lines" : 1,
+                "text" : "views in a day",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Earth",
+                "type" : "stat",
+                "value" : "6,395"
+              },
+              {
+                "lines" : 1,
+                "text" : "views in a day",
+                "type" : "text"
+              },
+              {
+                "lines" : 1,
+                "text" : "Day before: 5,294",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  6908,
+                  6589,
+                  6597,
+                  6387,
+                  5419,
+                  5597,
+                  6329,
+                  6642,
+                  6307,
+                  6479,
+                  6340,
+                  5357,
+                  5294,
+                  6395
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "teal",
+          "title" : "Earth",
+          "url" : "https://pageviews.wmcloud.org/?project=en.wikipedia.org&pages=Earth"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Earth/daily/20261201/20991231"
+      }
+    },
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+          {
+            "body" : "18,552 views in a day",
+            "title" : "Many are reading Earth"
+          }
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "views",
+          "layout" : {
+            "1x1" : [
+              {
+                "label" : "Views",
+                "type" : "stat",
+                "value" : "18.6K"
+              }
+            ],
+            "2x1" : [
+              {
+                "label" : "Earth",
+                "type" : "stat",
+                "value" : "18.6K"
+              },
+              {
+                "lines" : 1,
+                "text" : "views in a day",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "label" : "Earth",
+                "type" : "stat",
+                "value" : "18.6K"
+              },
+              {
+                "lines" : 1,
+                "text" : "views in a day",
+                "type" : "text"
+              },
+              {
+                "lines" : 1,
+                "text" : "Day before: 6,395",
+                "type" : "text"
+              },
+              {
+                "data" : [
+                  6908,
+                  6589,
+                  6597,
+                  6387,
+                  5419,
+                  5597,
+                  6329,
+                  6642,
+                  6307,
+                  6479,
+                  6340,
+                  5357,
+                  5294,
+                  6395,
+                  18552
+                ],
+                "type" : "chart"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "1x1",
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "teal",
+          "title" : "Earth",
+          "url" : "https://pageviews.wmcloud.org/?project=en.wikipedia.org&pages=Earth"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Earth/daily/20261201/20991231"
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "inkbead.steam-games",
+  "name": "Steam games",
+  "version": "1.0.2",
+  "author": "Inkbead",
+  "licence": "MIT",
+  "category": "Games",
+  "description": "How many people are playing each of up to six games on Steam, the busiest first.",
+  "icon": "list.bullet.rectangle.fill",
+  "refresh": 60,
+  "minInterval": 30,
+  "network": { "allowedHosts": ["api.steampowered.com"], "openHosts": ["store.steampowered.com"], "reasoning": "Reads Steam's public player counts." },
+  "settings": [
+    { "key": "games", "label": "Games", "type": "list", "required": true, "placeholder": "480 Spacewar", "pattern": "^[0-9]{1,10}( .+)?$", "help": "Write the number in the game's address on store.steampowered.com, then a name: 480 Spacewar" }
+  ],
+  "widgets": [{ "id": "players", "name": "Players", "sizes": ["3x2", "2x2", "2x1"] }]
+}

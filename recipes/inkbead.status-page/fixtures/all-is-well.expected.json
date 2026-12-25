@@ -1,0 +1,62 @@
+{
+  "steps" : [
+    {
+      "output" : {
+        "activities" : [
+
+        ],
+        "alerts" : [
+
+        ],
+        "ended" : [
+
+        ],
+        "pushes" : [
+
+        ],
+        "widget" : {
+          "id" : "status",
+          "layout" : {
+            "2x1" : [
+              {
+                "icon" : "checkmark.circle.fill",
+                "text" : "Example Host",
+                "type" : "header"
+              },
+              {
+                "lines" : 1,
+                "style" : "caption",
+                "text" : "Operational",
+                "type" : "text"
+              }
+            ],
+            "2x2" : [
+              {
+                "icon" : "checkmark.circle.fill",
+                "text" : "Example Host",
+                "type" : "header"
+              },
+              {
+                "text" : "All Systems Operational",
+                "type" : "text"
+              }
+            ]
+          },
+          "size" : "2x1",
+          "sizes" : [
+            "2x1",
+            "2x2"
+          ],
+          "tint" : "green",
+          "title" : "Example Host"
+        }
+      },
+      "request" : {
+        "query" : {
+
+        },
+        "url" : "https://status.example.com/api/v2/summary.json"
+      }
+    }
+  ]
+}

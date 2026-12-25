@@ -1,0 +1,25 @@
+{
+  "title": "people are playing",
+  "unverified": "A recorded answer with another name and other numbers.",
+  "settings": {
+    "universeId": "1234567890",
+    "showInNotch": true
+  },
+  "now": "2026-12-23T15:59:35Z",
+  "steps": [
+    {
+      "body": {
+        "data": [
+          {
+            "id": 1234567890,
+            "rootPlaceId": 100000000000001,
+            "name": "Skyline Obby",
+            "playing": 3640,
+            "visits": 184000000,
+            "maxPlayers": 12
+          }
+        ]
+      }
+    }
+  ]
+}
