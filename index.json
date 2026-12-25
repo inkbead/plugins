@@ -1,0 +1,1076 @@
+{
+  "v": 1,
+  "sequence": 1798220817,
+  "generated_at": "2026-12-25T17:46:57Z",
+  "expires_at": "2027-01-08T17:46:57Z",
+  "plugins": [
+    {
+      "id": "inkbead.anthropic-usage",
+      "tier": "js",
+      "version": "1.0.1",
+      "url": "https://inkbead.app/bundles/inkbead.anthropic-usage-1.0.1.zip",
+      "sha256": "5498390350d3e9839a072365ebbbdb02cc3e45ee31f10b973f085de1d8903635",
+      "size": 6437,
+      "changes": "Shows today's spend and tokens and the last 7 days on a widget, and how far behind the figures are.",
+      "permissions": {
+        "hosts": [
+          "api.anthropic.com"
+        ],
+        "openHosts": [
+          "platform.claude.com"
+        ],
+        "localNetwork": false,
+        "secrets": [
+          "adminKey"
+        ],
+        "oauth": null,
+        "notifications": false,
+        "webhook": false
+      },
+      "name": "Token spend",
+      "description": "The Claude API by Anthropic: what your team spent today and in the last 7 days, and today's tokens.",
+      "author": "Inkbead",
+      "icon": "gauge.with.dots.needle.33percent",
+      "category": "Developer"
+    },
+    {
+      "id": "inkbead.github-actions",
+      "tier": "js",
+      "version": "1.0.1",
+      "url": "https://inkbead.app/bundles/inkbead.github-actions-1.0.1.zip",
+      "sha256": "51621dc57cd0ba11a2e2f638abd8d12eb64a0592780c318094a57b6f06371a74",
+      "size": 6897,
+      "changes": "Shows running workflows as cards and the newest run of up to six repositories on a widget.",
+      "permissions": {
+        "hosts": [
+          "api.github.com"
+        ],
+        "openHosts": [
+          "github.com"
+        ],
+        "localNetwork": false,
+        "secrets": [
+          "token"
+        ],
+        "oauth": null,
+        "notifications": false,
+        "webhook": false
+      },
+      "name": "Workflow runs",
+      "description": "GitHub Actions in your repositories: a card while a workflow runs, and whether it passed.",
+      "author": "Inkbead",
+      "icon": "checkmark.seal",
+      "category": "Developer"
+    },
+    {
+      "id": "inkbead.home-assistant",
+      "tier": "js",
+      "version": "1.0.1",
+      "url": "https://inkbead.app/bundles/inkbead.home-assistant-1.0.1.zip",
+      "sha256": "7983131eee0394d58676285da7f364ae8ae8fde6f4e93b1d82b9da4d6d510112",
+      "size": 6269,
+      "changes": "One entity as a widget, with a switch and a card for a state you choose.",
+      "permissions": {
+        "hosts": [
+          "{settings.host}"
+        ],
+        "openHosts": [],
+        "localNetwork": true,
+        "secrets": [
+          "token"
+        ],
+        "oauth": null,
+        "notifications": false,
+        "webhook": false
+      },
+      "name": "Home Assistant",
+      "description": "One entity of your Home Assistant as a widget, with a switch if it has one, and a card while it is in a state you choose.",
+      "author": "Inkbead",
+      "icon": "house",
+      "category": "Home"
+    },
+    {
+      "id": "inkbead.openai-usage",
+      "tier": "js",
+      "version": "1.0.1",
+      "url": "https://inkbead.app/bundles/inkbead.openai-usage-1.0.1.zip",
+      "sha256": "1a766b82fc5eab89c06f08b63cd47e7a76eb5cf352666761c1978af35750bf43",
+      "size": 5587,
+      "changes": "Shows today's spend and tokens and the last 7 days on a widget.",
+      "permissions": {
+        "hosts": [
+          "api.openai.com"
+        ],
+        "openHosts": [
+          "platform.openai.com"
+        ],
+        "localNetwork": false,
+        "secrets": [
+          "adminKey"
+        ],
+        "oauth": null,
+        "notifications": false,
+        "webhook": false
+      },
+      "name": "API spend",
+      "description": "The OpenAI API: what your team spent today and in the last 7 days, and today's tokens.",
+      "author": "Inkbead",
+      "icon": "chart.bar.fill",
+      "category": "Developer"
+    },
+    {
+      "id": "inkbead.roblox-events",
+      "tier": "js",
+      "version": "1.0.1",
+      "url": "https://inkbead.app/bundles/inkbead.roblox-events-1.0.1.zip",
+      "sha256": "c94af980a08fb100145a2bf6d91667b02cc1eec58060940dd7f93268f5270fd7",
+      "size": 8242,
+      "changes": "Joins and purchases of the day, and a card for purchases. Includes the module for your game.",
+      "permissions": {
+        "hosts": [],
+        "openHosts": [],
+        "localNetwork": false,
+        "secrets": [],
+        "oauth": null,
+        "notifications": false,
+        "webhook": true
+      },
+      "name": "In-game events",
+      "description": "Your Roblox game tells you about joins and purchases as they happen. Comes with the module to put in it.",
+      "author": "Inkbead",
+      "icon": "bell.fill",
+      "category": "Games"
+    },
+    {
+      "id": "inkbead.steam-games",
+      "tier": "js",
+      "version": "1.0.1",
+      "url": "https://inkbead.app/bundles/inkbead.steam-games-1.0.1.zip",
+      "sha256": "9a934f2ab0b97d43f35f64d323932a6d3f746f0142faa0a3b2d0d397338c98d5",
+      "size": 4305,
+      "changes": "Player counts of up to six games on one widget, the busiest first.",
+      "permissions": {
+        "hosts": [
+          "api.steampowered.com"
+        ],
+        "openHosts": [
+          "store.steampowered.com"
+        ],
+        "localNetwork": false,
+        "secrets": [],
+        "oauth": null,
+        "notifications": false,
+        "webhook": false
+      },
+      "name": "Steam games",
+      "description": "How many people are playing each of up to six games on Steam, the busiest first.",
+      "author": "Inkbead",
+      "icon": "list.bullet.rectangle.fill",
+      "category": "Games"
+    },
+    {
+      "id": "inkbead.stripe-sales",
+      "tier": "js",
+      "version": "1.0.1",
+      "url": "https://inkbead.app/bundles/inkbead.stripe-sales-1.0.1.zip",
+      "sha256": "aa9a5cb42bbdf921ed6b83b2d3d20ae3914aa6cb488869d1b4a3772a2041dda9",
+      "size": 6478,
+      "changes": "A card for each successful payment and a total for the day.",
+      "permissions": {
+        "hosts": [
+          "api.stripe.com"
+        ],
+        "openHosts": [
+          "dashboard.stripe.com"
+        ],
+        "localNetwork": false,
+        "secrets": [
+          "restrictedKey",
+          "signingSecret"
+        ],
+        "oauth": null,
+        "notifications": false,
+        "webhook": true
+      },
+      "name": "Payments received",
+      "description": "Your Stripe account: a card for each successful payment, and today's total.",
+      "author": "Inkbead",
+      "icon": "creditcard",
+      "category": "Business"
+    },
+    {
+      "id": "inkbead.twitch",
+      "tier": "js",
+      "version": "1.0.1",
+      "url": "https://inkbead.app/bundles/inkbead.twitch-1.0.1.zip",
+      "sha256": "f9c7a5237e59d20bf0b0369b4dc16eda462f12d82c60bb1a7fa8028a42e35ca5",
+      "size": 7579,
+      "changes": "Shows how many people watch while you are live, a card for new followers, and your follower count on a widget.",
+      "permissions": {
+        "hosts": [
+          "api.twitch.tv",
+          "id.twitch.tv"
+        ],
+        "openHosts": [
+          "www.twitch.tv"
+        ],
+        "localNetwork": false,
+        "secrets": [],
+        "oauth": {
+          "provider": "twitch",
+          "scopes": [
+            "moderator:read:followers"
+          ]
+        },
+        "notifications": false,
+        "webhook": false
+      },
+      "name": "Stream viewers and follows",
+      "description": "Your Twitch channel: how many people watch while you are live, and a card for new followers.",
+      "author": "Inkbead",
+      "icon": "dot.radiowaves.left.and.right",
+      "category": "Creators"
+    },
+    {
+      "id": "inkbead.vercel-webhook",
+      "tier": "js",
+      "version": "1.0.1",
+      "url": "https://inkbead.app/bundles/inkbead.vercel-webhook-1.0.1.zip",
+      "sha256": "793627d2aeb89002ba49fc6eeffc87a0f57b3439f643378fb0266559da159f78",
+      "size": 5435,
+      "changes": "Shows a deployment when Vercel starts it, how it ended, and the latest four on a widget.",
+      "permissions": {
+        "hosts": [],
+        "openHosts": [
+          "vercel.com"
+        ],
+        "localNetwork": false,
+        "secrets": [
+          "signingSecret"
+        ],
+        "oauth": null,
+        "notifications": false,
+        "webhook": true
+      },
+      "name": "Deployments",
+      "description": "Vercel tells you the moment a deployment starts or ends. For teams on Vercel Pro or Enterprise.",
+      "author": "Inkbead",
+      "icon": "bolt.fill",
+      "category": "Developer"
+    },
+    {
+      "id": "inkbead.youtube-live",
+      "tier": "js",
+      "version": "1.1.0",
+      "url": "https://inkbead.app/bundles/inkbead.youtube-live-1.1.0.zip",
+      "sha256": "c45c352b20154c38e5dadb8960e93f76a679fba783df971673fc84255b6c0be5",
+      "size": 6841,
+      "changes": "The viewers of a live stream on YouTube, counted about once a minute, with a card while the channel is live.",
+      "permissions": {
+        "hosts": [
+          "api.inkbead.app"
+        ],
+        "openHosts": [
+          "www.youtube.com"
+        ],
+        "localNetwork": false,
+        "secrets": [],
+        "oauth": null,
+        "notifications": false,
+        "webhook": false
+      },
+      "name": "Live viewers for YouTube",
+      "description": "A YouTube channel: how many people are watching its live stream, while there is one.",
+      "author": "Inkbead",
+      "icon": "video.fill",
+      "category": "Creators"
+    },
+    {
+      "id": "inkbead.air-sensor",
+      "tier": "recipe",
+      "version": "1.0.1",
+      "url": "https://inkbead.app/bundles/inkbead.air-sensor-1.0.1.zip",
+      "sha256": "febfcc7e3c8e78f9352e80dd55d114ebfb3e47b9bb3cfe514bd8fc9a6b87407e",
+      "size": 4554,
+      "changes": "Fine dust from one Sensor.Community sensor, with a day's chart and an alert at a level you choose.",
+      "permissions": {
+        "hosts": [
+          "data.sensor.community"
+        ],
+        "openHosts": [
+          "maps.sensor.community"
+        ],
+        "localNetwork": false,
+        "secrets": [],
+        "oauth": null,
+        "notifications": true,
+        "webhook": false
+      },
+      "name": "Air quality nearby",
+      "description": "Fine dust in the air, from one of the sensors that people run for Sensor.Community.",
+      "author": "Inkbead",
+      "icon": "aqi.medium",
+      "category": "Home"
+    },
+    {
+      "id": "inkbead.any-webhook",
+      "tier": "recipe",
+      "version": "1.0.0",
+      "url": "https://inkbead.app/bundles/inkbead.any-webhook-1.0.0.zip",
+      "sha256": "7b1f1b5d2692fbcbe91cac1024636c68dbe36b99fd7aa5698abac4da0af99b1b",
+      "size": 3474,
+      "changes": "A card for every webhook that a service sends as JSON.",
+      "permissions": {
+        "hosts": [],
+        "openHosts": [],
+        "localNetwork": false,
+        "secrets": [],
+        "oauth": null,
+        "notifications": false,
+        "webhook": true
+      },
+      "name": "Any webhook",
+      "description": "A card for every webhook of a service that has no plugin of its own.",
+      "author": "Inkbead",
+      "icon": "bolt.horizontal.circle",
+      "category": "Developer"
+    },
+    {
+      "id": "inkbead.bluesky-followers",
+      "tier": "recipe",
+      "version": "1.0.1",
+      "url": "https://inkbead.app/bundles/inkbead.bluesky-followers-1.0.1.zip",
+      "sha256": "25c2f76b3ba9e7696b9632e775102165d19b5f12d6f6e278072013a72ad1f0da",
+      "size": 4168,
+      "changes": "Followers and posts of one Bluesky account, with a week's chart and a card at a number you choose.",
+      "permissions": {
+        "hosts": [
+          "public.api.bsky.app"
+        ],
+        "openHosts": [
+          "bsky.app"
+        ],
+        "localNetwork": false,
+        "secrets": [],
+        "oauth": null,
+        "notifications": true,
+        "webhook": false
+      },
+      "name": "Follower count for Bluesky",
+      "description": "A Bluesky account: its followers and posts, and a card at a number you choose.",
+      "author": "Inkbead",
+      "icon": "person.2.fill",
+      "category": "Creators"
+    },
+    {
+      "id": "inkbead.bundesliga-matches",
+      "tier": "recipe",
+      "version": "1.0.1",
+      "url": "https://inkbead.app/bundles/inkbead.bundesliga-matches-1.0.1.zip",
+      "sha256": "86ab6b1860b4a4be495f8395dde3b904728864c3a762a2f933e0781255f983bd",
+      "size": 9241,
+      "changes": "The next three matches of one club from the first or second Bundesliga.",
+      "permissions": {
+        "hosts": [
+          "api.openligadb.de"
+        ],
+        "openHosts": [],
+        "localNetwork": false,
+        "secrets": [],
+        "oauth": null,
+        "notifications": false,
+        "webhook": false
+      },
+      "name": "German football matches",
+      "description": "The Bundesliga, first and second: the next matches of one club, in the league, the cup and in Europe.",
+      "author": "Inkbead",
+      "icon": "soccerball",
+      "category": "Sports"
+    },
+    {
+      "id": "inkbead.chess-com",
+      "tier": "recipe",
+      "version": "1.0.1",
+      "url": "https://inkbead.app/bundles/inkbead.chess-com-1.0.1.zip",
+      "sha256": "abdd42006761ec6d29054388742820c5131463e625bfe1aa5cb03dedd1877bd2",
+      "size": 5213,
+      "changes": "The ratings of one Chess.com player on a widget, and a card when the one you follow reaches your goal.",
+      "permissions": {
+        "hosts": [
+          "api.chess.com"
+        ],
+        "openHosts": [
+          "www.chess.com"
+        ],
+        "localNetwork": false,
+        "secrets": [],
+        "oauth": null,
+        "notifications": true,
+        "webhook": false
+      },
+      "name": "Chess rating",
+      "description": "Chess.com: the ratings of one player, and a card when you reach your goal.",
+      "author": "Inkbead",
+      "icon": "checkerboard.rectangle",
+      "category": "Games"
+    },
+    {
+      "id": "inkbead.crypto-price",
+      "tier": "recipe",
+      "version": "1.1.0",
+      "url": "https://inkbead.app/bundles/inkbead.crypto-price-1.1.0.zip",
+      "sha256": "ec93f6bc2431dd73d6c973a044eecd460129dcc1c117b397971673db44c7756e",
+      "size": 6247,
+      "changes": "The price of one coin with its change over a day, and optional alerts above or below a price.",
+      "permissions": {
+        "hosts": [
+          "api.coinlore.net"
+        ],
+        "openHosts": [
+          "www.coinlore.com"
+        ],
+        "localNetwork": false,
+        "secrets": [],
+        "oauth": null,
+        "notifications": true,
+        "webhook": false
+      },
+      "name": "Crypto price",
+      "description": "The price of one coin and its change over 24 hours, from CoinLore.",
+      "author": "Inkbead",
+      "icon": "bitcoinsign.circle.fill",
+      "category": "Finance"
+    },
+    {
+      "id": "inkbead.discord-members",
+      "tier": "recipe",
+      "version": "1.0.1",
+      "url": "https://inkbead.app/bundles/inkbead.discord-members-1.0.1.zip",
+      "sha256": "b09847d97fa23b8b360f56181c482b2d94ad181d965fd6770156fdf37b5bc861",
+      "size": 5017,
+      "changes": "Members online and in all of one Discord server, with a day's chart, an optional card in the notch and a card at a number you choose.",
+      "permissions": {
+        "hosts": [
+          "discord.com"
+        ],
+        "openHosts": [],
+        "localNetwork": false,
+        "secrets": [],
+        "oauth": null,
+        "notifications": true,
+        "webhook": false
+      },
+      "name": "Chat server members",
+      "description": "Your Discord server: how many members are online, and how many there are.",
+      "author": "Inkbead",
+      "icon": "bubble.left.and.bubble.right.fill",
+      "category": "Creators"
+    },
+    {
+      "id": "inkbead.exchange-rate",
+      "tier": "recipe",
+      "version": "1.0.1",
+      "url": "https://inkbead.app/bundles/inkbead.exchange-rate-1.0.1.zip",
+      "sha256": "fd8ba1cf0bee326b5d0aab70a4625eabd8e88d296cbe8ee5f50cb455853714f6",
+      "size": 5079,
+      "changes": "One daily exchange rate with a month's chart, and optional alerts above or below a rate.",
+      "permissions": {
+        "hosts": [
+          "api.frankfurter.dev"
+        ],
+        "openHosts": [],
+        "localNetwork": false,
+        "secrets": [],
+        "oauth": null,
+        "notifications": true,
+        "webhook": false
+      },
+      "name": "Exchange rate",
+      "description": "What one currency is worth in another: an average of central bank rates, once a day.",
+      "author": "Inkbead",
+      "icon": "arrow.left.arrow.right.circle.fill",
+      "category": "Finance"
+    },
+    {
+      "id": "inkbead.github-releases",
+      "tier": "recipe",
+      "version": "1.0.1",
+      "url": "https://inkbead.app/bundles/inkbead.github-releases-1.0.1.zip",
+      "sha256": "db67b95e92ac0f6ee986ea6d864234fcb069cce7b8b3bb958cdac973a32d6a96",
+      "size": 3665,
+      "changes": "The newest release of one public repository on a widget, and a card with a link when the next one is out.",
+      "permissions": {
+        "hosts": [
+          "api.github.com"
+        ],
+        "openHosts": [
+          "github.com"
+        ],
+        "localNetwork": false,
+        "secrets": [],
+        "oauth": null,
+        "notifications": true,
+        "webhook": false
+      },
+      "name": "GitHub releases",
+      "description": "The newest release of one public GitHub repository, and a card when the next one is out.",
+      "author": "Inkbead",
+      "icon": "shippingbox.fill",
+      "category": "Developer"
+    },
+    {
+      "id": "inkbead.github-stars",
+      "tier": "recipe",
+      "version": "1.0.1",
+      "url": "https://inkbead.app/bundles/inkbead.github-stars-1.0.1.zip",
+      "sha256": "76a23134b06aa3e9cb7752ed944ed1dcb5aa409f34d99bf470436583d266180c",
+      "size": 5356,
+      "changes": "Stars, open issues and forks of one public repository, with a week's chart, an optional alert for new stars and a card at a number you choose.",
+      "permissions": {
+        "hosts": [
+          "api.github.com"
+        ],
+        "openHosts": [
+          "github.com"
+        ],
+        "localNetwork": false,
+        "secrets": [],
+        "oauth": null,
+        "notifications": true,
+        "webhook": false
+      },
+      "name": "GitHub stars",
+      "description": "Stars, open issues and forks of one public GitHub repository.",
+      "author": "Inkbead",
+      "icon": "star.circle.fill",
+      "category": "Developer"
+    },
+    {
+      "id": "inkbead.hacker-news",
+      "tier": "recipe",
+      "version": "1.0.1",
+      "url": "https://inkbead.app/bundles/inkbead.hacker-news-1.0.1.zip",
+      "sha256": "28ad58ac20b208f5ac41954d9ef786bd7cdfa89151a658b67832563d268323fa",
+      "size": 4727,
+      "changes": "Points and comments of one story, with a day's chart, an optional card in the notch and an alert at a number you choose.",
+      "permissions": {
+        "hosts": [
+          "hacker-news.firebaseio.com"
+        ],
+        "openHosts": [
+          "news.ycombinator.com"
+        ],
+        "localNetwork": false,
+        "secrets": [],
+        "oauth": null,
+        "notifications": true,
+        "webhook": false
+      },
+      "name": "Hacker News points",
+      "description": "Points and comments of one Hacker News story while it climbs.",
+      "author": "Inkbead",
+      "icon": "y.square.fill",
+      "category": "Developer"
+    },
+    {
+      "id": "inkbead.json-url",
+      "tier": "recipe",
+      "version": "1.0.1",
+      "url": "https://inkbead.app/bundles/inkbead.json-url-1.0.1.zip",
+      "sha256": "d40bca7f5308df5f223d69428713badf089e39c47f35a44a18aca724bfc78879",
+      "size": 6342,
+      "changes": "One value from any JSON address, on a widget or in the notch.",
+      "permissions": {
+        "hosts": [
+          "{settings.host}"
+        ],
+        "openHosts": [],
+        "localNetwork": false,
+        "secrets": [
+          "authorization"
+        ],
+        "oauth": null,
+        "notifications": false,
+        "webhook": false
+      },
+      "name": "Any JSON URL",
+      "description": "Shows one value from any address that answers with JSON.",
+      "author": "Inkbead",
+      "icon": "curlybraces",
+      "category": "Developer"
+    },
+    {
+      "id": "inkbead.lichess",
+      "tier": "recipe",
+      "version": "1.0.1",
+      "url": "https://inkbead.app/bundles/inkbead.lichess-1.0.1.zip",
+      "sha256": "fd3fece98dfe15eb39ff268186007c8984f418470a6f331c798357455414a485",
+      "size": 4991,
+      "changes": "The ratings of one Lichess player on a widget, and a card when the one you follow reaches your goal.",
+      "permissions": {
+        "hosts": [
+          "lichess.org"
+        ],
+        "openHosts": [],
+        "localNetwork": false,
+        "secrets": [],
+        "oauth": null,
+        "notifications": true,
+        "webhook": false
+      },
+      "name": "Lichess rating",
+      "description": "The ratings of one Lichess player, and a card when you reach your goal.",
+      "author": "Inkbead",
+      "icon": "crown.fill",
+      "category": "Games"
+    },
+    {
+      "id": "inkbead.mastodon-followers",
+      "tier": "recipe",
+      "version": "1.0.1",
+      "url": "https://inkbead.app/bundles/inkbead.mastodon-followers-1.0.1.zip",
+      "sha256": "4127990d46f8e3a2a28620d44e2dbc2ed139ccaa17f0f1b0666672be3bf9785c",
+      "size": 4645,
+      "changes": "Followers and posts of one Mastodon account on any server, with a week's chart and a card at a number you choose.",
+      "permissions": {
+        "hosts": [
+          "{settings.host}"
+        ],
+        "openHosts": [],
+        "localNetwork": false,
+        "secrets": [],
+        "oauth": null,
+        "notifications": true,
+        "webhook": false
+      },
+      "name": "Follower count for Mastodon",
+      "description": "A Mastodon account, on any server: its followers and posts, and a card at a number you choose.",
+      "author": "Inkbead",
+      "icon": "at.circle.fill",
+      "category": "Creators"
+    },
+    {
+      "id": "inkbead.minecraft-server",
+      "tier": "recipe",
+      "version": "1.0.1",
+      "url": "https://inkbead.app/bundles/inkbead.minecraft-server-1.0.1.zip",
+      "sha256": "00a9f0c2fd92ef4714291aadf2407b8b15fd3c1a468a60fc9eda8db3618d40dd",
+      "size": 6119,
+      "changes": "Players on one Java or Bedrock server, an optional card in the notch, and alerts when somebody comes online or the server goes down.",
+      "permissions": {
+        "hosts": [
+          "api.mcsrvstat.us"
+        ],
+        "openHosts": [],
+        "localNetwork": false,
+        "secrets": [],
+        "oauth": null,
+        "notifications": true,
+        "webhook": false
+      },
+      "name": "Players on a server",
+      "description": "Your Minecraft server: how many people play now, and an alert when somebody comes online or the server goes down.",
+      "author": "Inkbead",
+      "icon": "cube.fill",
+      "category": "Games"
+    },
+    {
+      "id": "inkbead.npm-downloads",
+      "tier": "recipe",
+      "version": "1.0.1",
+      "url": "https://inkbead.app/bundles/inkbead.npm-downloads-1.0.1.zip",
+      "sha256": "f9d271f9eb978cc405c49f09210c2fb4a62da21c6906a57644e7a92e548c8592",
+      "size": 4263,
+      "changes": "The downloads of one npm package in the last seven days, with a month's chart and a card at a number you choose.",
+      "permissions": {
+        "hosts": [
+          "api.npmjs.org"
+        ],
+        "openHosts": [
+          "www.npmjs.com"
+        ],
+        "localNetwork": false,
+        "secrets": [],
+        "oauth": null,
+        "notifications": true,
+        "webhook": false
+      },
+      "name": "Package downloads for npm",
+      "description": "An npm package: how often it was downloaded in the last seven days.",
+      "author": "Inkbead",
+      "icon": "arrow.down.circle.fill",
+      "category": "Developer"
+    },
+    {
+      "id": "inkbead.pypi-downloads",
+      "tier": "recipe",
+      "version": "1.0.1",
+      "url": "https://inkbead.app/bundles/inkbead.pypi-downloads-1.0.1.zip",
+      "sha256": "21db405c300b39bf793847f189ec2a34c1e9597b8479bbc4433a1835c4281a5b",
+      "size": 4429,
+      "changes": "The downloads of one Python package in the last day, week and month, and a card at a number you choose.",
+      "permissions": {
+        "hosts": [
+          "pypistats.org"
+        ],
+        "openHosts": [
+          "pypi.org"
+        ],
+        "localNetwork": false,
+        "secrets": [],
+        "oauth": null,
+        "notifications": true,
+        "webhook": false
+      },
+      "name": "PyPI downloads",
+      "description": "How often one Python package was downloaded in the last day, week and month, from pypistats.org.",
+      "author": "Inkbead",
+      "icon": "tray.and.arrow.down.fill",
+      "category": "Developer"
+    },
+    {
+      "id": "inkbead.roblox-community",
+      "tier": "recipe",
+      "version": "1.0.2",
+      "url": "https://inkbead.app/bundles/inkbead.roblox-community-1.0.2.zip",
+      "sha256": "3aaf2c92d6b6c567343561c42e2973f4f2d35cc1c7db71bc63654ad2c09dfd55",
+      "size": 3808,
+      "changes": "The members of one Roblox community, with a week's chart and a card at a number you choose.",
+      "permissions": {
+        "hosts": [
+          "groups.roblox.com"
+        ],
+        "openHosts": [
+          "www.roblox.com"
+        ],
+        "localNetwork": false,
+        "secrets": [],
+        "oauth": null,
+        "notifications": true,
+        "webhook": false
+      },
+      "name": "Community members",
+      "description": "Your Roblox community (group): how many members it has.",
+      "author": "Inkbead",
+      "icon": "person.3.fill",
+      "category": "Games"
+    },
+    {
+      "id": "inkbead.roblox-favourites",
+      "tier": "recipe",
+      "version": "1.0.2",
+      "url": "https://inkbead.app/bundles/inkbead.roblox-favourites-1.0.2.zip",
+      "sha256": "59b2ce58eb66c17d535e50e0838afed62b43259078187164e740d2c2fb8dab76",
+      "size": 4173,
+      "changes": "The favourites count of one Roblox experience, with a day's chart and an optional milestone.",
+      "permissions": {
+        "hosts": [
+          "games.roblox.com"
+        ],
+        "openHosts": [],
+        "localNetwork": false,
+        "secrets": [],
+        "oauth": null,
+        "notifications": true,
+        "webhook": false
+      },
+      "name": "Game favourites",
+      "description": "Your Roblox game: how many players have made it a favourite.",
+      "author": "Inkbead",
+      "icon": "star.fill",
+      "category": "Games"
+    },
+    {
+      "id": "inkbead.roblox-players",
+      "tier": "recipe",
+      "version": "1.0.1",
+      "url": "https://inkbead.app/bundles/inkbead.roblox-players-1.0.1.zip",
+      "sha256": "292ed8bcd96a00f7ead215553b3fa3026496b8a31468ec7fc3b7d712944b6c1e",
+      "size": 4777,
+      "changes": "Live players and visits for one Roblox experience, with an optional alert.",
+      "permissions": {
+        "hosts": [
+          "games.roblox.com"
+        ],
+        "openHosts": [
+          "www.roblox.com"
+        ],
+        "localNetwork": false,
+        "secrets": [],
+        "oauth": null,
+        "notifications": true,
+        "webhook": false
+      },
+      "name": "Players in your game",
+      "description": "Your Roblox game: how many people play right now, and its visits.",
+      "author": "Inkbead",
+      "icon": "gamecontroller.fill",
+      "category": "Games"
+    },
+    {
+      "id": "inkbead.rocket-launch",
+      "tier": "recipe",
+      "version": "1.0.1",
+      "url": "https://inkbead.app/bundles/inkbead.rocket-launch-1.0.1.zip",
+      "sha256": "fad1192dec1e8ec08c8d77838fef1542ad4d6d431fdc23af3412e081ae805223",
+      "size": 4331,
+      "changes": "The next rocket launch on a widget, an optional card in the notch, and an alert when the time changes.",
+      "permissions": {
+        "hosts": [
+          "ll.thespacedevs.com"
+        ],
+        "openHosts": [],
+        "localNetwork": false,
+        "secrets": [],
+        "oauth": null,
+        "notifications": true,
+        "webhook": false
+      },
+      "name": "Next rocket launch",
+      "description": "The next rocket launch anywhere, or of one company, and an alert when its time changes.",
+      "author": "Inkbead",
+      "icon": "flame.fill",
+      "category": "Home"
+    },
+    {
+      "id": "inkbead.shopify-orders",
+      "tier": "recipe",
+      "version": "1.0.1",
+      "url": "https://inkbead.app/bundles/inkbead.shopify-orders-1.0.1.zip",
+      "sha256": "9b68ab515864446b1e0b36ebf5a7f31f6163aa48bb5cbea83b7da0b6353dc4df",
+      "size": 2964,
+      "changes": "A card for each new order of a Shopify store, from an order creation webhook.",
+      "permissions": {
+        "hosts": [],
+        "openHosts": [],
+        "localNetwork": false,
+        "secrets": [
+          "clientSecret"
+        ],
+        "oauth": null,
+        "notifications": false,
+        "webhook": true
+      },
+      "name": "New orders",
+      "description": "Your Shopify store: a card for each new order, from a webhook.",
+      "author": "Inkbead",
+      "icon": "cart",
+      "category": "Business"
+    },
+    {
+      "id": "inkbead.status-page",
+      "tier": "recipe",
+      "version": "1.0.1",
+      "url": "https://inkbead.app/bundles/inkbead.status-page-1.0.1.zip",
+      "sha256": "cf28d871449b1aec2d33e03bb9e69ce6f007a698e4513371154046685f3f0cfc",
+      "size": 6788,
+      "changes": "The state of one status page on a widget, a card while the service has trouble, and an alert when it starts and when it is over.",
+      "permissions": {
+        "hosts": [
+          "{settings.host}"
+        ],
+        "openHosts": [],
+        "localNetwork": false,
+        "secrets": [],
+        "oauth": null,
+        "notifications": true,
+        "webhook": false
+      },
+      "name": "Service status",
+      "description": "Watches the status page of a service you depend on, and tells you when it has trouble and when that is over.",
+      "author": "Inkbead",
+      "icon": "checkmark.circle.fill",
+      "category": "Developer"
+    },
+    {
+      "id": "inkbead.steam-players",
+      "tier": "recipe",
+      "version": "1.0.2",
+      "url": "https://inkbead.app/bundles/inkbead.steam-players-1.0.2.zip",
+      "sha256": "2c1d099bdab2c573aa3c45a5b055fe32ee20f8520cdf3c072193d2c2ca9da9ca",
+      "size": 3862,
+      "changes": "Current players of one game on Steam, with a day's chart and an optional alert.",
+      "permissions": {
+        "hosts": [
+          "api.steampowered.com"
+        ],
+        "openHosts": [
+          "store.steampowered.com"
+        ],
+        "localNetwork": false,
+        "secrets": [],
+        "oauth": null,
+        "notifications": true,
+        "webhook": false
+      },
+      "name": "Steam players",
+      "description": "How many people are playing one game on Steam right now.",
+      "author": "Inkbead",
+      "icon": "gamecontroller",
+      "category": "Games"
+    },
+    {
+      "id": "inkbead.stock-price",
+      "tier": "recipe",
+      "version": "1.0.1",
+      "url": "https://inkbead.app/bundles/inkbead.stock-price-1.0.1.zip",
+      "sha256": "c7f7c0480e775b95fa478743b050663d63abf05f923d35cd930a17edf686059c",
+      "size": 6411,
+      "changes": "The price of one share with its change today, and optional alerts above or below a price.",
+      "permissions": {
+        "hosts": [
+          "finnhub.io"
+        ],
+        "openHosts": [],
+        "localNetwork": false,
+        "secrets": [
+          "apiKey"
+        ],
+        "oauth": null,
+        "notifications": true,
+        "webhook": false
+      },
+      "name": "Stock price",
+      "description": "The price of one share and its change today, with your own free Finnhub key. Personal use only.",
+      "author": "Inkbead",
+      "icon": "chart.line.uptrend.xyaxis",
+      "category": "Finance"
+    },
+    {
+      "id": "inkbead.uptime",
+      "tier": "recipe",
+      "version": "1.0.0",
+      "url": "https://inkbead.app/bundles/inkbead.uptime-1.0.0.zip",
+      "sha256": "638fb1c2cd30367be99136a7ed0a5f60cab70ae14693a895e47a39ac313cf12f",
+      "size": 4072,
+      "changes": "Checks one address each minute and alerts after two failed checks in a row.",
+      "permissions": {
+        "hosts": [
+          "{settings.host}"
+        ],
+        "openHosts": [],
+        "localNetwork": false,
+        "secrets": [],
+        "oauth": null,
+        "notifications": true,
+        "webhook": false
+      },
+      "name": "Uptime check",
+      "description": "Watches one web address and tells you when it stops answering.",
+      "author": "Inkbead",
+      "icon": "waveform.path.ecg",
+      "category": "Developer"
+    },
+    {
+      "id": "inkbead.weather-forecast",
+      "tier": "recipe",
+      "version": "1.1.0",
+      "url": "https://inkbead.app/bundles/inkbead.weather-forecast-1.1.0.zip",
+      "sha256": "43bc8309f8e7612a975e46b4129cd78e855b8927f383f1cfa83dfd6964c870cf",
+      "size": 8660,
+      "changes": "Temperature, rain and wind now and over the next two days, and an optional card and alert before rain or snow.",
+      "permissions": {
+        "hosts": [
+          "api.met.no"
+        ],
+        "openHosts": [
+          "www.yr.no"
+        ],
+        "localNetwork": false,
+        "secrets": [],
+        "oauth": null,
+        "notifications": true,
+        "webhook": false
+      },
+      "name": "Weather forecast",
+      "description": "Temperature, rain and wind now and over the next two days, from the Norwegian Meteorological Institute. In Celsius.",
+      "author": "Inkbead",
+      "icon": "cloud.sun.fill",
+      "category": "Home"
+    },
+    {
+      "id": "inkbead.wikipedia-views",
+      "tier": "recipe",
+      "version": "1.0.1",
+      "url": "https://inkbead.app/bundles/inkbead.wikipedia-views-1.0.1.zip",
+      "sha256": "548faffd0a3e33758eb815cfab8ba594a0f029f579ba8c8090a847265e3f1df1",
+      "size": 4505,
+      "changes": "The daily views of one Wikipedia article, a chart of every day since December 2026, and an alert when a day passes a number you choose.",
+      "permissions": {
+        "hosts": [
+          "wikimedia.org"
+        ],
+        "openHosts": [
+          "pageviews.wmcloud.org"
+        ],
+        "localNetwork": false,
+        "secrets": [],
+        "oauth": null,
+        "notifications": true,
+        "webhook": false
+      },
+      "name": "Article views for Wikipedia",
+      "description": "A Wikipedia article: how often it is read in a day, with every day since December 2026.",
+      "author": "Inkbead",
+      "icon": "book.closed.fill",
+      "category": "Creators"
+    },
+    {
+      "id": "inkbead.youtube-subscribers",
+      "tier": "recipe",
+      "version": "1.1.0",
+      "url": "https://inkbead.app/bundles/inkbead.youtube-subscribers-1.1.0.zip",
+      "sha256": "4ecee4a355cbe19c935ee89551dc0f831bb014d867abf9598653e220e0c2ecb9",
+      "size": 5766,
+      "changes": "Subscribers and views of one YouTube channel, with a day's chart and an optional milestone.",
+      "permissions": {
+        "hosts": [
+          "api.inkbead.app"
+        ],
+        "openHosts": [
+          "www.youtube.com"
+        ],
+        "localNetwork": false,
+        "secrets": [],
+        "oauth": null,
+        "notifications": true,
+        "webhook": false
+      },
+      "name": "Subscriber count for YouTube",
+      "description": "A YouTube channel: its subscribers and views.",
+      "author": "Inkbead",
+      "icon": "person.fill.badge.plus",
+      "category": "Creators"
+    },
+    {
+      "id": "inkbead.youtube-video",
+      "tier": "recipe",
+      "version": "1.1.0",
+      "url": "https://inkbead.app/bundles/inkbead.youtube-video-1.1.0.zip",
+      "sha256": "f43af249029616de56509e9d5b8d5aaed64e9dd40390cbd6838f4d44c0badee9",
+      "size": 6431,
+      "changes": "Views, likes and comments of one video, with a day's chart, an optional card in the notch and a card at a number you choose.",
+      "permissions": {
+        "hosts": [
+          "api.inkbead.app"
+        ],
+        "openHosts": [
+          "www.youtube.com"
+        ],
+        "localNetwork": false,
+        "secrets": [],
+        "oauth": null,
+        "notifications": true,
+        "webhook": false
+      },
+      "name": "Video views for YouTube",
+      "description": "A YouTube video: its views, likes and comments.",
+      "author": "Inkbead",
+      "icon": "eye.fill",
+      "category": "Creators"
+    }
+  ],
+  "layouts": [],
+  "themes": [],
+  "blocked": []
+}
